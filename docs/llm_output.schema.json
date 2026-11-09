@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:chronoweaver:llm-output:1.0",
+  "title": "ChronoWeaver candidate model output v1.0",
+  "description": "模型提出的候选内容；通过此Schema不代表动作获准，仍须执行technical_contract.md中的业务核验。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_summary",
+    "npc_dialogue",
+    "is_ooc_attempt",
+    "proposed_actions",
+    "memory_anchor_to_save"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "decision_summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 160,
+      "description": "简短决策说明，不请求或保存内部推理链。"
+    },
+    "npc_dialogue": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 600
+    },
+    "is_ooc_attempt": {
+      "type": "boolean"
+    },
+    "proposed_actions": {
+      "type": "array",
+      "maxItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["action"],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "show_guard_badge",
+              "bargain",
+              "unlock_forge",
+              "buy_blackmarket_pass",
+              "threaten"
+            ]
+          }
+        }
+      }
+    },
+    "memory_anchor_to_save": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["anchor_key", "summary_text", "keywords", "importance_score"],
+          "properties": {
+            "anchor_key": {
+              "type": "string",
+              "maxLength": 64,
+              "pattern": "^[a-z0-9][a-z0-9:_-]{0,63}$"
+            },
+            "summary_text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 300
+            },
+            "keywords": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "uniqueItems": true,
+              "items": {"type": "string", "minLength": 1, "maxLength": 32}
+            },
+            "importance_score": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      ]
+    }
+  }
+}

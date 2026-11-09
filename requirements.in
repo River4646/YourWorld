@@ -1,0 +1,10 @@
+# Development baseline. requirements.txt records the resolved exact versions.
+fastapi>=0.115,<1
+uvicorn[standard]>=0.30,<1
+SQLAlchemy>=2.0,<3
+PyMySQL[rsa]>=1.1,<2
+redis>=5,<8
+httpx>=0.28,<1
+pydantic>=2,<3
+pydantic-settings>=2,<3
+alembic>=1.13,<2

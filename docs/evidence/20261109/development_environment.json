@@ -1,0 +1,20 @@
+{
+  "date": "2026-11-09",
+  "scope": "local development environment; business application not implemented",
+  "python": "3.12.10",
+  "requirements_sha256": "7cfa8a41bce97bad9571028b551933f759c6d90b28dfe6e6d8b660c361577dce",
+  "dependency_imports": "passed",
+  "pip_check": "passed",
+  "fastapi_http_smoke": "passed",
+  "git": "initialized on main; origin https://github.com/River4646/YourWorld.git",
+  "docker_desktop": "4.98.0",
+  "docker_cli": "29.9.2",
+  "docker_compose": "5.6.1",
+  "wsl": "3.0.3",
+  "compose_config": "passed",
+  "windows_restart_required": true,
+  "mysql_connection": "pending_restart",
+  "redis_connection": "pending_restart",
+  "codearts_ui": "tool access not approved; workspace interpreter configuration written",
+  "maas_key_configured": false
+}
