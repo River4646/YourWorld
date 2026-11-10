@@ -2,15 +2,16 @@
 
 YourWorld 是团队的项目仓库，承载 ChronoWeaver（时织）游戏 AI NPC 服务。项目计划让 NPC 记住玩家经历、保持角色设定，并通过后端核验的动作改变游戏状态。
 
-当前阶段：**文档与本地开发环境已准备，业务程序待实现。** 数据库连通、真实模型调用、功能效果和云部署按实际进展验证，不把设计或模拟回复作为已完成成果。
+当前任务、负责人和进度统一记录在 [GitHub Issues](https://github.com/River4646/YourWorld/issues)。功能完成情况以对应版本和验收证据为准，不把设计或模拟回复作为已完成成果。
 
 ## 从哪里开始
 
 | 你要做什么 | 入口 |
 | --- | --- |
+| 让任一成员的 AI 开始工作 | 先读 [AGENTS.md](AGENTS.md)，再读实际分配的 [Issue](https://github.com/River4646/YourWorld/issues) |
 | 了解项目目标、演示故事与分工 | [项目主文档](chronoweaver_ai.md) |
 | 让文档队友的AI接手 | [成员B的AI协作说明](docs/team_b_ai_handoff.md) |
-| 编写第一版初赛材料 | [文档队友任务单](docs/documentation_assignment.md)及根目录Word原模板 |
+| 填写初赛作品信息收集表 | [任务 #2](https://github.com/River4646/YourWorld/issues/2)，分配给 guo-yanying；详见 [填表说明](docs/documentation_assignment.md)及根目录Word原模板 |
 | 配置开发环境和启动本地数据库 | [环境配置说明](docs/development_setup.md) |
 | 确认仓库成员、分支和交接流程 | [仓库协作约定](docs/team_collaboration.md) |
 | 实现接口、规则与数据模型 | [技术契约](docs/technical_contract.md)、[模型输出Schema](docs/llm_output.schema.json) |
@@ -28,7 +29,7 @@ git clone https://github.com/River4646/YourWorld.git
 cd YourWorld
 ```
 
-`guo-yanying` 和 `ImissFlysnow` 已被核实具有写入权限。每台电脑仍需实际验证拉取和分支推送，不以成员列表代替联通检查。
+`guo-yanying`（B，文档）和 `ImissFlysnow`（C，当前旁听）具有写入权限。guo 的首次分支/PR 流程已通过 [PR #1](https://github.com/River4646/YourWorld/pull/1) 验证；其他机器和业务环境分别按实际检查，不以成员列表代替联通检查。
 
 ## 本地环境
 
@@ -60,10 +61,10 @@ python3.12 -m venv .venv
 
 ## 协作
 
-- A负责主程序、公共契约、迁移、依赖与集成。
-- B优先交付 `docs/submission/` 中的文档初稿、缺项表、设计架构图与演示脚本，之后配合数据和检查脚本。
-- C当前旁听，考研后再分配独立任务。
-- 任务在各自分支推进，例如B使用 `docs/b-initial-submission`，由A审阅和合并到main。
+- A（River4646）负责主程序、公共契约、迁移、依赖与集成。
+- B（guo-yanying）首项任务是填写原 Word 模板，在 `docs/submission/` 交付草稿和缺项表；随后配合数据、验收和检查脚本。
+- C（ImissFlysnow）当前旁听，考研后再分配独立任务。
+- 以 Issue 为任务入口，从最新 main 建 `codex/issue-<编号>-<短名>` 分支，提 PR 由 A 审阅合并；main 验收后关闭任务。流程见 [协作约定](docs/team_collaboration.md)。
 - 提交明确的任务文件；`.env`、`.venv`、安装缓存、运行输出和生成的资料包已排除。
 
 初赛模板的云部署要求仍需完成。当前先本地开发，账号、积分与预算并行核对，在最小闭环跑通后安排云端试部署。材料记录真实的计划、实现与测量状态。

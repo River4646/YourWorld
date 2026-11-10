@@ -1,0 +1,28 @@
+{
+  "checked_date": "2026-11-10",
+  "repository": "https://github.com/River4646/YourWorld",
+  "confirmed_by_user": {
+    "A": "River4646",
+    "B": "guo-yanying",
+    "C": "ImissFlysnow"
+  },
+  "first_collaboration": {
+    "pull_request": 1,
+    "url": "https://github.com/River4646/YourWorld/pull/1",
+    "author": "guo-yanying",
+    "reviewed_head_sha": "803622e4526a5314e82c1fb4409c4d21a3b94674",
+    "merged": true,
+    "merge_sha": "84ea32f140f3a8134e56c1ec17bf59a8a09302f0",
+    "reviewed_files": [
+      "hello-world.html"
+    ],
+    "scope": "Independent static Hello World page; verifies branch/PR contribution and integration only"
+  },
+  "does_not_verify": [
+    "Other teammate machine setup",
+    "Database connectivity",
+    "Business implementation",
+    "Real model calls",
+    "Cloud deployment"
+  ]
+}
