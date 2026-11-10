@@ -2,6 +2,8 @@
 
 本文件适用于整个仓库。先读本文件，再读当前 GitHub 任务及其指定资料。项目仓库为 [River4646/YourWorld](https://github.com/River4646/YourWorld)。
 
+项目名称统一为 **YourWorld**；后续文档、申报材料与交接均使用此名称。
+
 ## 任务与资料
 
 - [GitHub Issues](https://github.com/River4646/YourWorld/issues) 是当前任务、负责人、进度、依赖和阻塞的唯一入口。不在其他文档维护第二张动态任务表。
