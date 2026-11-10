@@ -1,6 +1,6 @@
-# YourWorld · ChronoWeaver（时织）
+# YourWorld
 
-YourWorld 是团队的项目仓库，承载 ChronoWeaver（时织）游戏 AI NPC 服务。项目计划让 NPC 记住玩家经历、保持角色设定，并通过后端核验的动作改变游戏状态。
+YourWorld 是面向游戏开发团队的 AI NPC 服务。项目计划让 NPC 记住玩家经历、保持角色设定，并通过后端核验的动作改变游戏状态。
 
 当前任务、负责人和进度统一记录在 [GitHub Issues](https://github.com/River4646/YourWorld/issues)。功能完成情况以对应版本和验收证据为准，不把设计或模拟回复作为已完成成果。
 

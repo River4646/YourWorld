@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "urn:chronoweaver:llm-output:1.0",
-  "title": "ChronoWeaver candidate model output v1.0",
+  "title": "YourWorld candidate model output v1.0",
   "description": "模型提出的候选内容；通过此Schema不代表动作获准，仍须执行technical_contract.md中的业务核验。",
   "type": "object",
   "additionalProperties": false,

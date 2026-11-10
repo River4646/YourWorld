@@ -1,4 +1,4 @@
-# ChronoWeaver 成员B的AI协作入口
+# YourWorld 成员B的AI协作入口
 
 版本：2.0。更新日期：2026-11-10（Asia/Shanghai）。本文只说明B及其AI的角色、资料入口和交接方式；具体任务、负责人、进度、阻塞和交接时间以实际GitHub Issue为准。
 

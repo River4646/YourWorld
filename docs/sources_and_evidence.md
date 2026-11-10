@@ -1,4 +1,4 @@
-# ChronoWeaver 外部来源与证据登记
+# YourWorld 外部来源与证据登记
 
 版本：1.1；更新日期：2026-11-09（Asia/Shanghai）。本文区分外部规则、团队设计、计划目标和已经取得的证据。技术字段与接口以 [技术契约](technical_contract.md) 为准，评测以 [评测规范](benchmark_protocol.md) 为准。
 
