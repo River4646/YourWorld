@@ -1,4 +1,6 @@
-# 11 月 9 日启动会与第一周开工清单
+# 11 月 9 日启动会参考（历史计划）
+
+归档说明（2026-11-10）：下文保留 11/9 的会议建议和原计划，不表示会议结果或当前任务状态。现在按 [协作约定](team_collaboration.md) 执行，实际负责人、时限和进度统一见 [GitHub Issues](https://github.com/River4646/YourWorld/issues)；B 首项工作以最新填表任务为准。
 
 更新日期：2026-11-09（Asia/Shanghai）。今晚会议建议控制在 55 分钟；第一周以 11 月 15 日内部验收、11 月 16 日前完成首个可操作演示为目标。日期是工作计划，不代表功能已经完成。
 
@@ -6,7 +8,7 @@
 
 主仓库已确定为 [River4646/YourWorld](https://github.com/River4646/YourWorld)；guo-yanying和ImissFlysnow的写入权限已核实。今晚主要验证各自电脑的拉取、分支提交与交接，详见 [仓库协作约定](team_collaboration.md)。
 
-本清单规定本周执行顺序，不改变 [技术契约](technical_contract.md) 中的字段、接口与权限规则。完整交付要求仍见 [验收清单](acceptance_checklist.md)，正式跑分见 [评测规范](benchmark_protocol.md)。
+本清单作为历史会议参考，不改变 [技术契约](technical_contract.md) 中的字段、接口与权限规则。完整交付要求仍见 [验收清单](acceptance_checklist.md)，正式跑分见 [评测规范](benchmark_protocol.md)。
 
 ## 1. 今晚会议应得到什么
 
