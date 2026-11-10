@@ -23,6 +23,7 @@ B 按具体任务修改 `docs/submission/` 或指定的数据、检查脚本；�
 
 | 内容 | 唯一依据 |
 | --- | --- |
+| 总负责人 AI 的角色与启动（仅该角色按需读取） | [总负责人提示词](docs/project_lead_ai_prompt.md) |
 | 产品目标、范围和技术选型 | [项目说明](chronoweaver_ai.md) |
 | API、状态规则、表与事务 | [技术契约](docs/technical_contract.md) |
 | 模型输出字段 | [JSON Schema](docs/llm_output.schema.json) |

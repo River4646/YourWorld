@@ -9,6 +9,7 @@ YourWorld 是团队的项目仓库，承载 ChronoWeaver（时织）游戏 AI NP
 | 你要做什么 | 入口 |
 | --- | --- |
 | 让任一成员的 AI 开始工作 | 先读 [AGENTS.md](AGENTS.md)，再读实际分配的 [Issue](https://github.com/River4646/YourWorld/issues) |
+| 开启总负责人 AI 协调任务和验收 | [完整启动提示词](docs/project_lead_ai_prompt.md) |
 | 了解项目目标、演示故事与分工 | [项目主文档](chronoweaver_ai.md) |
 | 让文档队友的AI接手 | [成员B的AI协作说明](docs/team_b_ai_handoff.md) |
 | 填写初赛作品信息收集表 | [任务 #2](https://github.com/River4646/YourWorld/issues/2)，分配给 guo-yanying；详见 [填表说明](docs/documentation_assignment.md)及根目录Word原模板 |
