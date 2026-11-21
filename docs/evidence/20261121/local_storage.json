@@ -1,0 +1,164 @@
+{
+  "issue": 10,
+  "date": "2026-11-21",
+  "timezone": "Asia/Shanghai",
+  "base_commit": "b88817626db0f6a09e64831791278e6292f43b3a",
+  "original_project": {
+    "project": "chronoweaver",
+    "start_local_exit": 1,
+    "check_env_services_exit": 1,
+    "mysql": {
+      "configured_loopback_port": 13306,
+      "windows_excluded_range": [
+        13287,
+        13386
+      ],
+      "temporary_loopback_port": 23306,
+      "app_connection_error_at_temporary_port": 1130
+    },
+    "redis": {
+      "ping": true,
+      "version": "7.4.12"
+    },
+    "mysql_volume_created_at": "2026-11-16T13:16:34Z",
+    "mysql_initialization_interrupted_before_application_account_ready": true,
+    "old_volumes_retained": true,
+    "original_env_edited_during_initial_diagnosis": false
+  },
+  "isolated_project": {
+    "project": "yourworld-issue10-validation",
+    "loopback_ports": {
+      "mysql": 23307,
+      "redis": 26380
+    },
+    "configuration": "Separate ignored local .env with fresh credentials; independent project and volumes.",
+    "engine_version": "29.9.2",
+    "python": "3.12.10",
+    "checks": [
+      {
+        "command": "python scripts/start_local.py",
+        "run": "initial clean-volume startup",
+        "exit": 0
+      },
+      {
+        "command": "python scripts/start_local.py",
+        "run": "repeat startup",
+        "exit": 0
+      },
+      {
+        "command": "python scripts/check_env.py --services",
+        "run": "after repeat",
+        "exit": 0
+      }
+    ],
+    "services": {
+      "mysql": {
+        "ok": true,
+        "version": "8.0.46"
+      },
+      "redis": {
+        "ok": true,
+        "version": "7.4.12"
+      }
+    },
+    "observed": {
+      "mysql_select_1": 1,
+      "redis_ping": true,
+      "containers_and_named_volumes_identical_after_repeat": true
+    },
+    "resources": {
+      "mysql": {
+        "container": "b7637953076902314d6c3477b47583bfd9d988cf10bf15bea995306a750c918b",
+        "image_id": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "repo_digests": [
+          "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+        ],
+        "health": "healthy",
+        "volume": "yourworld-issue10-validation_mysql_data",
+        "volume_created_at": "2026-11-21T07:26:04Z"
+      },
+      "redis": {
+        "container": "a111fe996d623727fbe5c32378438b1db3eb1d0048ee0b67223abc41c67dda0b",
+        "image_id": "sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90",
+        "repo_digests": [
+          "redis@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90"
+        ],
+        "health": "healthy",
+        "volume": "yourworld-issue10-validation_redis_data",
+        "volume_created_at": "2026-11-21T07:26:04Z"
+      }
+    },
+    "tested_compose_sha256_lf": "3e96b2432e2a18ec1a8df577e94fe0365adce7ae21755d337a03f2d3c9bf18f3"
+  },
+  "final_project": {
+    "project": "chronoweaver",
+    "tested_compose_sha256_lf": "2aecd08bb16bcc237abf7ff892ba3f70f24e3381f72670e2fe0789b129fe6d43",
+    "local_override_keys": [
+      "MYSQL_PORT",
+      "DATABASE_URL (port only)",
+      "MYSQL_DATA_VOLUME"
+    ],
+    "loopback_ports": {
+      "mysql": 23306,
+      "redis": 16379
+    },
+    "config_source": "Pre-merge validation: task branch Compose file, original project .env, original venv and unchanged scripts. Environment selects this Compose file and original project identity explicitly.",
+    "checks": [
+      {
+        "command": "python scripts/start_local.py",
+        "run": "fresh MySQL, existing Redis",
+        "exit": 0
+      },
+      {
+        "command": "python scripts/start_local.py",
+        "run": "repeat startup",
+        "exit": 0
+      },
+      {
+        "command": "python scripts/check_env.py --services",
+        "run": "after repeat",
+        "exit": 0
+      }
+    ],
+    "services": {
+      "mysql": {
+        "ok": true,
+        "version": "8.0.46"
+      },
+      "redis": {
+        "ok": true,
+        "version": "7.4.12"
+      }
+    },
+    "observed": {
+      "mysql_select_1": 1,
+      "redis_ping": true,
+      "same_containers_and_volumes_after_repeat": true,
+      "prior_mysql_volume_preserved": "chronoweaver_mysql_data 2026-11-16T13:16:34Z",
+      "redis_kept_prior_volume": true,
+      "isolated_test_containers_stopped": true
+    },
+    "resources": {
+      "mysql": {
+        "container": "7a1292c7aa5e3fe36295560747ce5c81f1afe490702780d3da1429ac3d1e02a3",
+        "image_id": "sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b",
+        "repo_digests": [
+          "mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b"
+        ],
+        "health": "healthy",
+        "volume": "chronoweaver_mysql_data_issue10_20261121",
+        "volume_created_at": "2026-11-21T07:29:04Z"
+      },
+      "redis": {
+        "container": "cc26ff8fd9982ef275baab08ebc8fd11e64639b82005a3823b44f1f8df40343d",
+        "image_id": "sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90",
+        "repo_digests": [
+          "redis@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90"
+        ],
+        "health": "healthy",
+        "volume": "chronoweaver_redis_data",
+        "volume_created_at": "2026-11-16T13:16:34Z"
+      }
+    }
+  }
+}
