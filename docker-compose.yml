@@ -9,13 +9,16 @@ services:
       MYSQL_USER: ${MYSQL_USER:-chronoweaver}
       MYSQL_PASSWORD: ${MYSQL_PASSWORD:?Create the project .env first}
       MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Create the project .env first}
-      MYSQL_PWD: ${MYSQL_ROOT_PASSWORD:?Create the project .env first}
     ports:
       - "127.0.0.1:${MYSQL_PORT:-13306}:3306"
     volumes:
       - mysql_data:/var/lib/mysql
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u", "root", "--silent"]
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$${MYSQL_PASSWORD}" mysql --protocol=TCP --host=127.0.0.1
+          --user="$${MYSQL_USER}" --database="$${MYSQL_DATABASE}" --execute="SELECT 1"
       interval: 5s
       timeout: 5s
       retries: 30
@@ -44,4 +47,5 @@ services:
 
 volumes:
   mysql_data:
+    name: "${MYSQL_DATA_VOLUME:-${COMPOSE_PROJECT_NAME}_mysql_data}"
   redis_data:
