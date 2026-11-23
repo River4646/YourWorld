@@ -23,7 +23,7 @@ sys.path.insert(0, str(ROOT))
 
 from fastapi.testclient import TestClient
 import redis
-from sqlalchemy import select, text
+from sqlalchemy import inspect, select, text
 from sqlalchemy.exc import DBAPIError
 
 from backend import cache_redis, maas_engine
@@ -238,7 +238,16 @@ class Taverns(unittest.TestCase):
         self.assertEqual(raised.exception.orig.args[0],3819)
         rejected.append("negative_usage")
         self.assertEqual(audit_before,self.telemetry(wid))
-        self.record("DB_CONSTRAINTS",before,{"rejected_updates":rejected,"after":self.telemetry(wid)},"真实MySQL拒绝缺情绪键、bool当整数、负金币及负usage，每次独立事务回滚")
+        inspector=inspect(engine);identifier_types={};world_fks={}
+        for table in ("world_instance","world_state_ledger","npc_runtime_state","episodic_memory_archive","safety_audit_log"):
+            columns={column["name"]:str(column["type"]) for column in inspector.get_columns(table)}
+            self.assertEqual(columns["world_id"],"CHAR(36)");identifier_types[table]={"world_id":columns["world_id"]}
+            if table!="world_instance":
+                keys=[key for key in inspector.get_foreign_keys(table) if key["referred_table"]=="world_instance"]
+                self.assertEqual(len(keys),1);self.assertEqual(keys[0]["options"].get("ondelete"),"CASCADE");world_fks[table]=keys[0]["name"]
+            for column,length in (("request_id",36),("source_request_id",36),("request_hash",64)):
+                if column in columns:self.assertEqual(columns[column],f"CHAR({length})");identifier_types[table][column]=columns[column]
+        self.record("DB_CONSTRAINTS",before,{"rejected_updates":rejected,"identifier_types":identifier_types,"world_foreign_keys":world_fks,"after":self.telemetry(wid)},"真实MySQL拒绝非法情绪/数值并回滚；固定CHAR列与四个CASCADE世界外键完整")
 
     def test_F04_simulated_redis_client_failure(self):
         wid=self.world();before=self.telemetry(wid)

@@ -1,6 +1,6 @@
 from datetime import datetime, timezone
 
-from sqlalchemy import BigInteger, Boolean, CheckConstraint, ForeignKey, Index, Integer, JSON, Numeric, String, Text, UniqueConstraint, create_engine
+from sqlalchemy import CHAR, BigInteger, Boolean, CheckConstraint, ForeignKey, Index, Integer, JSON, Numeric, String, Text, UniqueConstraint, create_engine
 from sqlalchemy.dialects.mysql import DATETIME
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
@@ -40,7 +40,7 @@ class Persona(Base):
 class World(Base):
     __tablename__ = "world_instance"
     __table_args__ = (CheckConstraint("epoch >= 1 AND revision >= 0", name="ck_world_version"),)
-    world_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    world_id: Mapped[str] = mapped_column(CHAR(36), primary_key=True)
     player_id: Mapped[str] = mapped_column(String(64))
     epoch: Mapped[int] = mapped_column(BigInteger)
     revision: Mapped[int] = mapped_column(BigInteger)
@@ -53,7 +53,7 @@ class World(Base):
 class State(Base):
     __tablename__ = "world_state_ledger"
     __table_args__ = (CheckConstraint("updated_revision >= 0", name="ck_state_revision"), CheckConstraint(STATE_CHECK, name="ck_state_value"))
-    world_id: Mapped[str] = mapped_column(String(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"), primary_key=True)
+    world_id: Mapped[str] = mapped_column(CHAR(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"), primary_key=True)
     state_key: Mapped[str] = mapped_column(String(64), primary_key=True)
     state_name: Mapped[str] = mapped_column(String(128))
     state_value: Mapped[object] = mapped_column(JSON)
@@ -66,7 +66,7 @@ class State(Base):
 class Runtime(Base):
     __tablename__ = "npc_runtime_state"
     __table_args__ = (CheckConstraint("last_interaction_revision >= 0 AND updated_revision >= 0", name="ck_runtime_revision"), CheckConstraint(EMOTION_CHECK.format(column="emotion"), name="ck_runtime_emotion"))
-    world_id: Mapped[str] = mapped_column(String(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"), primary_key=True)
+    world_id: Mapped[str] = mapped_column(CHAR(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"), primary_key=True)
     npc_id: Mapped[str] = mapped_column(String(64), ForeignKey("npc_persona_config.npc_id"), primary_key=True)
     emotion: Mapped[dict] = mapped_column(JSON)
     last_interaction_revision: Mapped[int] = mapped_column(BigInteger)
@@ -83,7 +83,7 @@ class Memory(Base):
         CheckConstraint("source_kind IN ('RULE','REPORTED') AND JSON_TYPE(keywords) = 'ARRAY' AND JSON_LENGTH(keywords) BETWEEN 1 AND 8", name="ck_memory_content"),
     )
     memory_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    world_id: Mapped[str] = mapped_column(String(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"))
+    world_id: Mapped[str] = mapped_column(CHAR(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"))
     epoch: Mapped[int] = mapped_column(BigInteger)
     player_id: Mapped[str] = mapped_column(String(64))
     npc_id: Mapped[str] = mapped_column(String(64), ForeignKey("npc_persona_config.npc_id"))
@@ -92,7 +92,7 @@ class Memory(Base):
     keywords: Mapped[list] = mapped_column(JSON)
     importance_score: Mapped[float] = mapped_column(Numeric(3, 2))
     source_kind: Mapped[str] = mapped_column(String(16))
-    source_request_id: Mapped[str] = mapped_column(String(36))
+    source_request_id: Mapped[str] = mapped_column(CHAR(36))
     created_revision: Mapped[int] = mapped_column(BigInteger)
     created_at: Mapped[datetime] = mapped_column(DATETIME(fsp=6), default=utcnow)
 
@@ -105,10 +105,10 @@ class Audit(Base):
         CheckConstraint("(prompt_tokens IS NULL OR prompt_tokens >= 0) AND (completion_tokens IS NULL OR completion_tokens >= 0) AND (tokens_saved_estimate IS NULL OR tokens_saved_estimate >= 0)", name="ck_audit_usage"),
     )
     log_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    world_id: Mapped[str] = mapped_column(String(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"))
+    world_id: Mapped[str] = mapped_column(CHAR(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"))
     epoch: Mapped[int] = mapped_column(BigInteger)
-    request_id: Mapped[str] = mapped_column(String(36))
-    request_hash: Mapped[str] = mapped_column(String(64))
+    request_id: Mapped[str] = mapped_column(CHAR(36))
+    request_hash: Mapped[str] = mapped_column(CHAR(64))
     revision: Mapped[int] = mapped_column(BigInteger)
     player_id: Mapped[str] = mapped_column(String(64))
     npc_id: Mapped[str] = mapped_column(String(64), ForeignKey("npc_persona_config.npc_id"))
