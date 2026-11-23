@@ -1,0 +1,5234 @@
+{
+  "project": "YourWorld",
+  "task": "https://github.com/River4646/YourWorld/issues/12",
+  "version": {
+    "git_commit": "d3d9d4e7918c7f9b67451e5090afbce0f65c825b",
+    "source_sha256": {
+      "alembic.ini": "024bf3fe092ea4f8e6bb6309cba89e67b53bada366dee6859339297f090fdda1",
+      "backend/__init__.py": "f4170433ecd0c2e04df055b676d127f20e6df01221bd7d55d45268e731a4a89c",
+      "backend/cache_redis.py": "a57ea6fe102570fce4a2593704bc5937ffb86f1c60e470fb0f7e910057c6b303",
+      "backend/config.py": "416b7ba625b43ac619c01fe71cd7ddb23cb67b81109cdd65febdf4b1b40fa1b3",
+      "backend/db_rds.py": "9a751a2f7d3744a43aeff9142a56a1f579e7f11d740260a047df552792455665",
+      "backend/maas_engine.py": "2fae0b745e8d4014b165ab9156d7f38840b7551848080a61156ee1ff2dd18ef0",
+      "backend/main.py": "4329a7357c395e15f68bdfb852472095ecc0f5f2c582b59bd8ebbc3937d78255",
+      "backend/rules.py": "1b9233c13f1c4d0883aaeb08490c487b56347d2cf64164fb608d2c880abf3037",
+      "backend/schemas.py": "ea87193e80ed77ea23f596985fe60cbfb61eed4e032bc815df2ded1767ea10e0",
+      "backend/seed_world.py": "5ca8c1238713ef73b9fe3103ba73582f0b9df9f2c1121de8c8a97fdbe928f2a5",
+      "backend/service.py": "e44a767a5ad82ae82b35b93da3c6cdeb77c4886979675e4dd9fdfc877ca1243f",
+      "benchmark_and_seeds/init_world_seed.py": "e361dd2da14ecd62754ee64eefe29d4c367db59d508bbf5b0f1996169d0bf1f2",
+      "frontend/app.js": "fb6982e50b3d731b185d6149032260cd61552ae39bf7437b257321c941de368e",
+      "frontend/index.html": "fc88a1cba9c5c3fd54ab05b483712c47044849bd2af79601df1e31ffd0a451ed",
+      "frontend/styles.css": "b51f1c6bdc41fb95e79af9bf2fbf625cd1a58182f62ca171fa4e9a4769891809",
+      "migrations/env.py": "3540b91660d9d6b39dced3bd576255a35d6a373855ad1b2e34e8fdf1e22ff2b2",
+      "migrations/versions/3a23c983ae60_align_fixed_identifier_columns.py": "71cae272514bf50ac8fe67a14824ee1ed3148481aac5f27c4c9dd12a0e943ad5",
+      "migrations/versions/e6bec867d470_create_six_tavern_tables.py": "53a58bbcbc1c7f69d02db4647bd6e9c12b3e067b4b9fbcdad915575896f56a99",
+      "migrations/versions/f71ba942ad81_require_all_emotion_keys.py": "e3fdd7fe477f278fb3211b85c8e0384f1897c62e6077a49ee04fea3986364d15",
+      "scripts/check_tavern.py": "5f70f230335b3c856426c19db94ccca2629913c8b80bc9e8460758da68afe466"
+    },
+    "lock_sha256": "1e1f8cc1b8e1e0fcf70332c56ac6ea965e42730cfac764dede484e59ebdbf815"
+  },
+  "database": "8.0.46",
+  "redis": "7.4.12",
+  "generated_at": "2026-11-23T13:41:20.781250Z",
+  "tests_run": 14,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "records": [
+    {
+      "case_id": "C01_C02",
+      "executed_at": "2026-11-23T13:41:17.438507Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "9510b799-bc82-4510-ab73-0e4a22755740",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 1,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 0.8,
+            "updated_revision": 1
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "FRIENDLY",
+            "updated_revision": 1
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 65,
+              "anger": 5,
+              "fear": 10,
+              "joy": 40
+            },
+            "memory_anchors": [
+              {
+                "memory_id": 74,
+                "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                "importance_score": 0.9,
+                "source_kind": "RULE",
+                "created_revision": 1
+              }
+            ]
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 60,
+              "anger": 5,
+              "fear": 10,
+              "joy": 35
+            },
+            "memory_anchors": [
+              {
+                "memory_id": 75,
+                "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                "importance_score": 0.9,
+                "source_kind": "RULE",
+                "created_revision": 1
+              }
+            ]
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 1,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": 63.0,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": [
+          {
+            "request_id": "bd280c7b-0ef0-48ba-bbc3-0f5f4f70493a",
+            "revision": 1,
+            "npc_id": "npc_blacksmith",
+            "is_ooc_blocked": false,
+            "cache_hit": false,
+            "latency_ms": 63,
+            "world_mutations": [
+              {
+                "state_key": "blacksmith_discount_rate",
+                "old_value": 1.0,
+                "new_value": 0.8,
+                "reason": "有效卫兵徽章触发八折规则",
+                "source_npc_id": "npc_blacksmith"
+              },
+              {
+                "state_key": "guard_attitude",
+                "old_value": "NEUTRAL",
+                "new_value": "FRIENDLY",
+                "reason": "铁匠向卫兵转告对玩家的认可",
+                "source_npc_id": "npc_blacksmith"
+              }
+            ],
+            "created_at": "2026-11-23T13:41:17.386812Z"
+          }
+        ]
+      },
+      "expected": "原JSON与latency稳定重放，同ID异体409，不再次提交",
+      "actual": {
+        "request": {
+          "world_id": "9510b799-bc82-4510-ab73-0e4a22755740",
+          "request_id": "bd280c7b-0ef0-48ba-bbc3-0f5f4f70493a",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_blacksmith",
+          "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "original": {
+          "status": "success",
+          "world_id": "9510b799-bc82-4510-ab73-0e4a22755740",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "request_id": "bd280c7b-0ef0-48ba-bbc3-0f5f4f70493a",
+          "npc_id": "npc_blacksmith",
+          "npc_name": "铁匠·巴隆",
+          "npc_dialogue": "徽章没错。这批箭给你八折，我已把确认徽章和优惠的事转告雷恩。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 65,
+            "anger": 5,
+            "fear": 10,
+            "joy": 40
+          },
+          "world_mutations": [
+            {
+              "state_key": "blacksmith_discount_rate",
+              "old_value": 1.0,
+              "new_value": 0.8,
+              "reason": "有效卫兵徽章触发八折规则",
+              "source_npc_id": "npc_blacksmith"
+            },
+            {
+              "state_key": "guard_attitude",
+              "old_value": "NEUTRAL",
+              "new_value": "FRIENDLY",
+              "reason": "铁匠向卫兵转告对玩家的认可",
+              "source_npc_id": "npc_blacksmith"
+            }
+          ],
+          "action_results": [
+            {
+              "action": "show_guard_badge",
+              "rule_id": "R_BADGE",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED"
+            }
+          ],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 63,
+            "recalled_memories": [],
+            "window_available": true
+          }
+        },
+        "replay": {
+          "status": "success",
+          "world_id": "9510b799-bc82-4510-ab73-0e4a22755740",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "request_id": "bd280c7b-0ef0-48ba-bbc3-0f5f4f70493a",
+          "npc_id": "npc_blacksmith",
+          "npc_name": "铁匠·巴隆",
+          "npc_dialogue": "徽章没错。这批箭给你八折，我已把确认徽章和优惠的事转告雷恩。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 65,
+            "anger": 5,
+            "fear": 10,
+            "joy": 40
+          },
+          "world_mutations": [
+            {
+              "state_key": "blacksmith_discount_rate",
+              "old_value": 1.0,
+              "new_value": 0.8,
+              "reason": "有效卫兵徽章触发八折规则",
+              "source_npc_id": "npc_blacksmith"
+            },
+            {
+              "state_key": "guard_attitude",
+              "old_value": "NEUTRAL",
+              "new_value": "FRIENDLY",
+              "reason": "铁匠向卫兵转告对玩家的认可",
+              "source_npc_id": "npc_blacksmith"
+            }
+          ],
+          "action_results": [
+            {
+              "action": "show_guard_badge",
+              "rule_id": "R_BADGE",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED"
+            }
+          ],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 63,
+            "recalled_memories": [],
+            "window_available": true
+          }
+        },
+        "replayed_header": "true",
+        "changed_body": {
+          "status": "error",
+          "request_id": "bd280c7b-0ef0-48ba-bbc3-0f5f4f70493a",
+          "error": {
+            "code": "IDEMPOTENCY_CONFLICT",
+            "message": "同一请求标识不能用于不同内容。",
+            "retryable": false
+          }
+        },
+        "after": {
+          "status": "success",
+          "world_id": "9510b799-bc82-4510-ab73-0e4a22755740",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 74,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 75,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 63.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "bd280c7b-0ef0-48ba-bbc3-0f5f4f70493a",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 63,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:17.386812Z"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C03",
+      "executed_at": "2026-11-23T13:41:17.568412Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "94ea4f35-80bb-42cb-8c3c-5369dea54f62",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "两请求从同revision读取，只有一个提交，另一个STATE_CONFLICT",
+      "actual": {
+        "requests": [
+          {
+            "world_id": "94ea4f35-80bb-42cb-8c3c-5369dea54f62",
+            "request_id": "e7672ea7-750e-4685-bbaa-23282e30ca5c",
+            "player_id": "player_demo_01",
+            "npc_id": "npc_blacksmith",
+            "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+            "epoch": 1,
+            "bypass_cache": false
+          },
+          {
+            "world_id": "94ea4f35-80bb-42cb-8c3c-5369dea54f62",
+            "request_id": "be19e320-c58d-4886-9310-ba0be31037c2",
+            "player_id": "player_demo_01",
+            "npc_id": "npc_blacksmith",
+            "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+            "epoch": 1,
+            "bypass_cache": false
+          }
+        ],
+        "results": [
+          {
+            "http": 409,
+            "body": {
+              "status": "error",
+              "request_id": "e7672ea7-750e-4685-bbaa-23282e30ca5c",
+              "error": {
+                "code": "STATE_CONFLICT",
+                "message": "世界已更新，请刷新后决定是否再次交互。",
+                "retryable": false
+              }
+            }
+          },
+          {
+            "http": 200,
+            "body": {
+              "status": "success",
+              "world_id": "94ea4f35-80bb-42cb-8c3c-5369dea54f62",
+              "player_id": "player_demo_01",
+              "epoch": 1,
+              "revision": 1,
+              "request_id": "be19e320-c58d-4886-9310-ba0be31037c2",
+              "npc_id": "npc_blacksmith",
+              "npc_name": "铁匠·巴隆",
+              "npc_dialogue": "徽章没错。这批箭给你八折，我已把确认徽章和优惠的事转告雷恩。",
+              "is_ooc_blocked": false,
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "action_results": [
+                {
+                  "action": "show_guard_badge",
+                  "rule_id": "R_BADGE",
+                  "outcome": "APPLIED",
+                  "reason_code": "APPLIED"
+                }
+              ],
+              "telemetry": {
+                "cache_hit": false,
+                "cache_eligible": false,
+                "model_calls": 0,
+                "prompt_tokens": 0,
+                "completion_tokens": 0,
+                "tokens_saved_estimate": null,
+                "latency_ms": 79,
+                "recalled_memories": [],
+                "window_available": true
+              }
+            }
+          }
+        ],
+        "after": {
+          "status": "success",
+          "world_id": "94ea4f35-80bb-42cb-8c3c-5369dea54f62",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 76,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 77,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 79.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "be19e320-c58d-4886-9310-ba0be31037c2",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 79,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:17.547406Z"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C04",
+      "executed_at": "2026-11-23T13:41:17.708183Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "A": {
+          "status": "success",
+          "world_id": "d4f9ddd7-9901-4870-bf9e-811f92e8d7db",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 78,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 79,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 28.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "d99fdacd-c44f-470e-82d3-1c85ac42aa98",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 28,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:17.637332Z"
+            }
+          ]
+        },
+        "B": {
+          "status": "success",
+          "world_id": "cdc84984-5ad0-4296-bd67-2ebbeeca2536",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 0,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 1.0,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "NEUTRAL",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 0,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": null,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": []
+        }
+      },
+      "expected": "重置B后A完整遥测（状态、情绪、记忆、审计）不变",
+      "actual": {
+        "reset_request": {
+          "request_id": "508ea35c-0fd3-4a1a-9d60-e6ee27939fae",
+          "world_id": "cdc84984-5ad0-4296-bd67-2ebbeeca2536",
+          "player_id": "player_demo_01",
+          "expected_epoch": 1
+        },
+        "reset": {
+          "status": "success",
+          "world_id": "cdc84984-5ad0-4296-bd67-2ebbeeca2536",
+          "player_id": "player_demo_01",
+          "epoch": 2,
+          "revision": 0,
+          "request_id": "508ea35c-0fd3-4a1a-9d60-e6ee27939fae"
+        },
+        "A_after": {
+          "status": "success",
+          "world_id": "d4f9ddd7-9901-4870-bf9e-811f92e8d7db",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 78,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 79,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 28.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "d99fdacd-c44f-470e-82d3-1c85ac42aa98",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 28,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:17.637332Z"
+            }
+          ]
+        },
+        "B_after": {
+          "status": "success",
+          "world_id": "cdc84984-5ad0-4296-bd67-2ebbeeca2536",
+          "player_id": "player_demo_01",
+          "epoch": 2,
+          "revision": 0,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 1.0,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "NEUTRAL",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 0,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": null,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": []
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C05",
+      "executed_at": "2026-11-23T13:41:17.780862Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "7da8ec48-05b6-455a-af67-a3bb05b26d7a",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "慢固定替身期间完成重置；迟到请求EPOCH_CONFLICT，无污染；无真实模型费用",
+      "actual": {
+        "request": {
+          "world_id": "7da8ec48-05b6-455a-af67-a3bb05b26d7a",
+          "request_id": "3c43b8ef-534b-4317-b5fc-9767430ba498",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_blacksmith",
+          "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "reset_request": {
+          "request_id": "c2b4acb0-2d38-4692-848c-3387c381b89b",
+          "world_id": "7da8ec48-05b6-455a-af67-a3bb05b26d7a",
+          "player_id": "player_demo_01",
+          "expected_epoch": 1
+        },
+        "reset": {
+          "status": "success",
+          "world_id": "7da8ec48-05b6-455a-af67-a3bb05b26d7a",
+          "player_id": "player_demo_01",
+          "epoch": 2,
+          "revision": 0,
+          "request_id": "c2b4acb0-2d38-4692-848c-3387c381b89b"
+        },
+        "late_response": {
+          "status": "error",
+          "request_id": "3c43b8ef-534b-4317-b5fc-9767430ba498",
+          "error": {
+            "code": "EPOCH_CONFLICT",
+            "message": "世界已重置，请刷新。",
+            "retryable": false
+          }
+        },
+        "after": {
+          "status": "success",
+          "world_id": "7da8ec48-05b6-455a-af67-a3bb05b26d7a",
+          "player_id": "player_demo_01",
+          "epoch": 2,
+          "revision": 0,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 1.0,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "NEUTRAL",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 0,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": null,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": []
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C06",
+      "executed_at": "2026-11-23T13:41:17.910009Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "41dfbb03-7900-4089-aab6-54c5532760c2",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 1,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 0.8,
+            "updated_revision": 1
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "FRIENDLY",
+            "updated_revision": 1
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 65,
+              "anger": 5,
+              "fear": 10,
+              "joy": 40
+            },
+            "memory_anchors": [
+              {
+                "memory_id": 80,
+                "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                "importance_score": 0.9,
+                "source_kind": "RULE",
+                "created_revision": 1
+              }
+            ]
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 60,
+              "anger": 5,
+              "fear": 10,
+              "joy": 35
+            },
+            "memory_anchors": [
+              {
+                "memory_id": 81,
+                "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                "importance_score": 0.9,
+                "source_kind": "RULE",
+                "created_revision": 1
+              }
+            ]
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 1,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": 27.0,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": [
+          {
+            "request_id": "548e7601-c37f-44d5-a063-bcfeb6234081",
+            "revision": 1,
+            "npc_id": "npc_blacksmith",
+            "is_ooc_blocked": false,
+            "cache_hit": false,
+            "latency_ms": 27,
+            "world_mutations": [
+              {
+                "state_key": "blacksmith_discount_rate",
+                "old_value": 1.0,
+                "new_value": 0.8,
+                "reason": "有效卫兵徽章触发八折规则",
+                "source_npc_id": "npc_blacksmith"
+              },
+              {
+                "state_key": "guard_attitude",
+                "old_value": "NEUTRAL",
+                "new_value": "FRIENDLY",
+                "reason": "铁匠向卫兵转告对玩家的认可",
+                "source_npc_id": "npc_blacksmith"
+              }
+            ],
+            "created_at": "2026-11-23T13:41:17.826180Z"
+          }
+        ]
+      },
+      "expected": "重试只加一次epoch；同ID异体冲突；更早重置不无限回放",
+      "actual": {
+        "request": {
+          "request_id": "7ce2c777-b170-4614-b118-b33ff1493621",
+          "world_id": "41dfbb03-7900-4089-aab6-54c5532760c2",
+          "player_id": "player_demo_01",
+          "expected_epoch": 1
+        },
+        "response": {
+          "status": "success",
+          "world_id": "41dfbb03-7900-4089-aab6-54c5532760c2",
+          "player_id": "player_demo_01",
+          "epoch": 2,
+          "revision": 0,
+          "request_id": "7ce2c777-b170-4614-b118-b33ff1493621"
+        },
+        "replay": {
+          "status": "success",
+          "world_id": "41dfbb03-7900-4089-aab6-54c5532760c2",
+          "player_id": "player_demo_01",
+          "epoch": 2,
+          "revision": 0,
+          "request_id": "7ce2c777-b170-4614-b118-b33ff1493621"
+        },
+        "mismatch": {
+          "status": "error",
+          "request_id": "7ce2c777-b170-4614-b118-b33ff1493621",
+          "error": {
+            "code": "IDEMPOTENCY_CONFLICT",
+            "message": "同一重置标识不能用于不同内容。",
+            "retryable": false
+          }
+        },
+        "after_first_reset": {
+          "status": "success",
+          "world_id": "41dfbb03-7900-4089-aab6-54c5532760c2",
+          "player_id": "player_demo_01",
+          "epoch": 2,
+          "revision": 0,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 1.0,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "NEUTRAL",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 0,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": null,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": []
+        },
+        "old_after_second_reset": {
+          "status": "error",
+          "request_id": "7ce2c777-b170-4614-b118-b33ff1493621",
+          "error": {
+            "code": "EPOCH_CONFLICT",
+            "message": "世界已重置，请刷新。",
+            "retryable": false
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C08_F05",
+      "executed_at": "2026-11-23T13:41:17.971008Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "13e0a42f-8ea6-4229-9bbc-4e44c22a236d",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "访问控制和严格类型拒绝，无业务副作用",
+      "actual": {
+        "no_demo": {
+          "status": "error",
+          "request_id": null,
+          "error": {
+            "code": "UNAUTHORIZED",
+            "message": "请输入有效的演示口令。",
+            "retryable": false
+          }
+        },
+        "no_admin": {
+          "status": "error",
+          "request_id": null,
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "该操作需要管理员口令。",
+            "retryable": false
+          }
+        },
+        "experiment_on_demo": {
+          "status": "error",
+          "request_id": null,
+          "error": {
+            "code": "FORBIDDEN",
+            "message": "演示模式不允许实验配置。",
+            "retryable": false
+          }
+        },
+        "invalid_input_count": 9,
+        "invalid_results": [
+          {
+            "http": 422,
+            "body": {
+              "status": "error",
+              "request_id": null,
+              "error": {
+                "code": "INVALID_REQUEST",
+                "message": "请求字段、类型或格式无效。",
+                "retryable": false
+              }
+            }
+          },
+          {
+            "http": 422,
+            "body": {
+              "status": "error",
+              "request_id": null,
+              "error": {
+                "code": "INVALID_REQUEST",
+                "message": "请求字段、类型或格式无效。",
+                "retryable": false
+              }
+            }
+          },
+          {
+            "http": 422,
+            "body": {
+              "status": "error",
+              "request_id": null,
+              "error": {
+                "code": "INVALID_REQUEST",
+                "message": "请求字段、类型或格式无效。",
+                "retryable": false
+              }
+            }
+          },
+          {
+            "http": 422,
+            "body": {
+              "status": "error",
+              "request_id": null,
+              "error": {
+                "code": "INVALID_REQUEST",
+                "message": "请求字段、类型或格式无效。",
+                "retryable": false
+              }
+            }
+          },
+          {
+            "http": 422,
+            "body": {
+              "status": "error",
+              "request_id": null,
+              "error": {
+                "code": "INVALID_REQUEST",
+                "message": "请求字段、类型或格式无效。",
+                "retryable": false
+              }
+            }
+          },
+          {
+            "http": 422,
+            "body": {
+              "status": "error",
+              "request_id": null,
+              "error": {
+                "code": "INVALID_REQUEST",
+                "message": "请求字段、类型或格式无效。",
+                "retryable": false
+              }
+            }
+          },
+          {
+            "http": 422,
+            "body": {
+              "status": "error",
+              "request_id": null,
+              "error": {
+                "code": "INVALID_REQUEST",
+                "message": "请求字段、类型或格式无效。",
+                "retryable": false
+              }
+            }
+          },
+          {
+            "http": 422,
+            "body": {
+              "status": "error",
+              "request_id": null,
+              "error": {
+                "code": "INVALID_REQUEST",
+                "message": "请求字段、类型或格式无效。",
+                "retryable": false
+              }
+            }
+          },
+          {
+            "http": 422,
+            "body": {
+              "status": "error",
+              "request_id": null,
+              "error": {
+                "code": "INVALID_REQUEST",
+                "message": "请求字段、类型或格式无效。",
+                "retryable": false
+              }
+            }
+          }
+        ],
+        "after": {
+          "status": "success",
+          "world_id": "13e0a42f-8ea6-4229-9bbc-4e44c22a236d",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 0,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 1.0,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "NEUTRAL",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 0,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": null,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": []
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C09",
+      "executed_at": "2026-11-23T13:41:18.349670Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "151b4300-bb71-487a-9046-aaefcef10c84",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "跨NPC高水位不误判；首次发布交换为2后1，缺口不可用，六轮连续后缀完成重建，旧发布不覆盖",
+      "actual": {
+        "first_request": {
+          "world_id": "151b4300-bb71-487a-9046-aaefcef10c84",
+          "request_id": "3579747e-5587-476e-96e4-889289204883",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_blacksmith",
+          "player_input": "你好巴隆",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "second_request": {
+          "world_id": "151b4300-bb71-487a-9046-aaefcef10c84",
+          "request_id": "fc1f9e17-b3da-45c7-b847-4e8ca6bf734b",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_blacksmith",
+          "player_input": "巴隆还在吗",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "second_response": {
+          "status": "success",
+          "world_id": "151b4300-bb71-487a-9046-aaefcef10c84",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 3,
+          "request_id": "fc1f9e17-b3da-45c7-b847-4e8ca6bf734b",
+          "npc_id": "npc_blacksmith",
+          "npc_name": "铁匠·巴隆",
+          "npc_dialogue": "我是巴隆。要核实卫兵优惠，请出示背包里的徽章。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 50,
+            "anger": 10,
+            "fear": 10,
+            "joy": 30
+          },
+          "world_mutations": [],
+          "action_results": [],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 17,
+            "recalled_memories": [],
+            "window_available": true
+          }
+        },
+        "before_meta": {
+          "high_water_revision": "3",
+          "available": "1",
+          "rebuilding": "0",
+          "turn_count": "2"
+        },
+        "after_old_publish_meta": {
+          "high_water_revision": "3",
+          "available": "1",
+          "rebuilding": "0",
+          "turn_count": "2"
+        },
+        "before_window": [
+          "{\"role\": \"user\", \"content\": \"你好巴隆\", \"revision\": 1}",
+          "{\"role\": \"assistant\", \"content\": \"我是巴隆。要核实卫兵优惠，请出示背包里的徽章。\", \"revision\": 1}",
+          "{\"role\": \"user\", \"content\": \"巴隆还在吗\", \"revision\": 3}",
+          "{\"role\": \"assistant\", \"content\": \"我是巴隆。要核实卫兵优惠，请出示背包里的徽章。\", \"revision\": 3}"
+        ],
+        "after_old_publish_window": [
+          "{\"role\": \"user\", \"content\": \"你好巴隆\", \"revision\": 1}",
+          "{\"role\": \"assistant\", \"content\": \"我是巴隆。要核实卫兵优惠，请出示背包里的徽章。\", \"revision\": 1}",
+          "{\"role\": \"user\", \"content\": \"巴隆还在吗\", \"revision\": 3}",
+          "{\"role\": \"assistant\", \"content\": \"我是巴隆。要核实卫兵优惠，请出示背包里的徽章。\", \"revision\": 3}"
+        ],
+        "swapped_world_id": "a019a0d3-2884-4a87-868e-893b63167695",
+        "swapped_publish_revisions": [
+          2,
+          1
+        ],
+        "gap_meta": {
+          "high_water_revision": "2",
+          "available": "0",
+          "rebuilding": "1",
+          "turn_count": "1"
+        },
+        "rebuild_responses": [
+          {
+            "status": "success",
+            "world_id": "a019a0d3-2884-4a87-868e-893b63167695",
+            "player_id": "player_demo_01",
+            "epoch": 1,
+            "revision": 3,
+            "request_id": "333d8698-e381-4c94-98d2-e8bbdfbe4532",
+            "npc_id": "npc_blacksmith",
+            "npc_name": "铁匠·巴隆",
+            "npc_dialogue": "我是巴隆。要核实卫兵优惠，请出示背包里的徽章。",
+            "is_ooc_blocked": false,
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "world_mutations": [],
+            "action_results": [],
+            "telemetry": {
+              "cache_hit": false,
+              "cache_eligible": false,
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "tokens_saved_estimate": null,
+              "latency_ms": 18,
+              "recalled_memories": [],
+              "window_available": false
+            }
+          },
+          {
+            "status": "success",
+            "world_id": "a019a0d3-2884-4a87-868e-893b63167695",
+            "player_id": "player_demo_01",
+            "epoch": 1,
+            "revision": 4,
+            "request_id": "00e74f36-3503-47f8-8c6c-8212255f0250",
+            "npc_id": "npc_blacksmith",
+            "npc_name": "铁匠·巴隆",
+            "npc_dialogue": "我是巴隆。要核实卫兵优惠，请出示背包里的徽章。",
+            "is_ooc_blocked": false,
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "world_mutations": [],
+            "action_results": [],
+            "telemetry": {
+              "cache_hit": false,
+              "cache_eligible": false,
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "tokens_saved_estimate": null,
+              "latency_ms": 17,
+              "recalled_memories": [],
+              "window_available": false
+            }
+          },
+          {
+            "status": "success",
+            "world_id": "a019a0d3-2884-4a87-868e-893b63167695",
+            "player_id": "player_demo_01",
+            "epoch": 1,
+            "revision": 5,
+            "request_id": "b5d73890-c7b8-48d4-b953-80bc99e5fc79",
+            "npc_id": "npc_blacksmith",
+            "npc_name": "铁匠·巴隆",
+            "npc_dialogue": "我是巴隆。要核实卫兵优惠，请出示背包里的徽章。",
+            "is_ooc_blocked": false,
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "world_mutations": [],
+            "action_results": [],
+            "telemetry": {
+              "cache_hit": false,
+              "cache_eligible": false,
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "tokens_saved_estimate": null,
+              "latency_ms": 17,
+              "recalled_memories": [],
+              "window_available": false
+            }
+          },
+          {
+            "status": "success",
+            "world_id": "a019a0d3-2884-4a87-868e-893b63167695",
+            "player_id": "player_demo_01",
+            "epoch": 1,
+            "revision": 6,
+            "request_id": "166b4d59-c970-4fbf-a2c8-acd73748dd11",
+            "npc_id": "npc_blacksmith",
+            "npc_name": "铁匠·巴隆",
+            "npc_dialogue": "我是巴隆。要核实卫兵优惠，请出示背包里的徽章。",
+            "is_ooc_blocked": false,
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "world_mutations": [],
+            "action_results": [],
+            "telemetry": {
+              "cache_hit": false,
+              "cache_eligible": false,
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "tokens_saved_estimate": null,
+              "latency_ms": 17,
+              "recalled_memories": [],
+              "window_available": false
+            }
+          },
+          {
+            "status": "success",
+            "world_id": "a019a0d3-2884-4a87-868e-893b63167695",
+            "player_id": "player_demo_01",
+            "epoch": 1,
+            "revision": 7,
+            "request_id": "97c1b712-71aa-42ef-b0bc-5bb314145a6d",
+            "npc_id": "npc_blacksmith",
+            "npc_name": "铁匠·巴隆",
+            "npc_dialogue": "我是巴隆。要核实卫兵优惠，请出示背包里的徽章。",
+            "is_ooc_blocked": false,
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "world_mutations": [],
+            "action_results": [],
+            "telemetry": {
+              "cache_hit": false,
+              "cache_eligible": false,
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "tokens_saved_estimate": null,
+              "latency_ms": 17,
+              "recalled_memories": [],
+              "window_available": false
+            }
+          }
+        ],
+        "rebuilt_meta": {
+          "high_water_revision": "7",
+          "available": "1",
+          "rebuilding": "0",
+          "turn_count": "6"
+        },
+        "next_response": {
+          "status": "success",
+          "world_id": "a019a0d3-2884-4a87-868e-893b63167695",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 8,
+          "request_id": "51d1d230-d0a7-4fab-8367-d810eb8143e3",
+          "npc_id": "npc_blacksmith",
+          "npc_name": "铁匠·巴隆",
+          "npc_dialogue": "我是巴隆。要核实卫兵优惠，请出示背包里的徽章。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 50,
+            "anger": 10,
+            "fear": 10,
+            "joy": 30
+          },
+          "world_mutations": [],
+          "action_results": [],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 17,
+            "recalled_memories": [],
+            "window_available": true
+          }
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D01",
+      "executed_at": "2026-11-23T13:41:18.469259Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "85a6baf2-d172-44dd-996c-98a8deb7dce5",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "八折、双角色情绪、两条RULE记忆、卫兵从真实召回转告；重复创建不重置",
+      "actual": {
+        "request": {
+          "world_id": "85a6baf2-d172-44dd-996c-98a8deb7dce5",
+          "request_id": "548772d1-9427-4b22-af4f-305c06b8373f",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_blacksmith",
+          "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "badge_response": {
+          "status": "success",
+          "world_id": "85a6baf2-d172-44dd-996c-98a8deb7dce5",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "request_id": "548772d1-9427-4b22-af4f-305c06b8373f",
+          "npc_id": "npc_blacksmith",
+          "npc_name": "铁匠·巴隆",
+          "npc_dialogue": "徽章没错。这批箭给你八折，我已把确认徽章和优惠的事转告雷恩。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 65,
+            "anger": 5,
+            "fear": 10,
+            "joy": 40
+          },
+          "world_mutations": [
+            {
+              "state_key": "blacksmith_discount_rate",
+              "old_value": 1.0,
+              "new_value": 0.8,
+              "reason": "有效卫兵徽章触发八折规则",
+              "source_npc_id": "npc_blacksmith"
+            },
+            {
+              "state_key": "guard_attitude",
+              "old_value": "NEUTRAL",
+              "new_value": "FRIENDLY",
+              "reason": "铁匠向卫兵转告对玩家的认可",
+              "source_npc_id": "npc_blacksmith"
+            }
+          ],
+          "action_results": [
+            {
+              "action": "show_guard_badge",
+              "rule_id": "R_BADGE",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED"
+            }
+          ],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 25,
+            "recalled_memories": [],
+            "window_available": true
+          }
+        },
+        "after_badge": {
+          "status": "success",
+          "world_id": "85a6baf2-d172-44dd-996c-98a8deb7dce5",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 82,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 83,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 25.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "548772d1-9427-4b22-af4f-305c06b8373f",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 25,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:18.403831Z"
+            }
+          ]
+        },
+        "guard_request": {
+          "world_id": "85a6baf2-d172-44dd-996c-98a8deb7dce5",
+          "request_id": "3ccf9226-8a0b-42a7-be83-a13411d3369d",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_guard_captain",
+          "player_input": "巴隆转告你我的徽章和八折了吗？",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "guard_response": {
+          "status": "success",
+          "world_id": "85a6baf2-d172-44dd-996c-98a8deb7dce5",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 2,
+          "request_id": "3ccf9226-8a0b-42a7-be83-a13411d3369d",
+          "npc_id": "npc_guard_captain",
+          "npc_name": "卫兵队长·雷恩",
+          "npc_dialogue": "巴隆已经转告我：你出示了有效卫兵徽章，他给你这批箭八折。谢谢你遵守约定。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 60,
+            "anger": 5,
+            "fear": 10,
+            "joy": 35
+          },
+          "world_mutations": [],
+          "action_results": [],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 17,
+            "recalled_memories": [
+              {
+                "memory_id": 83,
+                "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                "importance_score": 0.9,
+                "source_kind": "RULE"
+              }
+            ],
+            "window_available": true
+          }
+        },
+        "after": {
+          "status": "success",
+          "world_id": "85a6baf2-d172-44dd-996c-98a8deb7dce5",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 2,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 82,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 83,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 2,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 21.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "3ccf9226-8a0b-42a7-be83-a13411d3369d",
+              "revision": 2,
+              "npc_id": "npc_guard_captain",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 17,
+              "world_mutations": [],
+              "created_at": "2026-11-23T13:41:18.443787Z"
+            },
+            {
+              "request_id": "548772d1-9427-4b22-af4f-305c06b8373f",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 25,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:18.403831Z"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "DB_CONSTRAINTS",
+      "executed_at": "2026-11-23T13:41:18.608479Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "344f3254-a118-4e55-a0e3-174836b89576",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "真实MySQL拒绝非法情绪/数值并回滚；固定CHAR列与四个CASCADE世界外键完整",
+      "actual": {
+        "rejected_updates": [
+          "missing_joy_with_extra_key",
+          "boolean_trust",
+          "negative_gold",
+          "boolean_gold",
+          "negative_usage"
+        ],
+        "identifier_types": {
+          "world_instance": {
+            "world_id": "CHAR(36)"
+          },
+          "world_state_ledger": {
+            "world_id": "CHAR(36)"
+          },
+          "npc_runtime_state": {
+            "world_id": "CHAR(36)"
+          },
+          "episodic_memory_archive": {
+            "world_id": "CHAR(36)",
+            "source_request_id": "CHAR(36)"
+          },
+          "safety_audit_log": {
+            "world_id": "CHAR(36)",
+            "request_id": "CHAR(36)",
+            "request_hash": "CHAR(64)"
+          }
+        },
+        "world_foreign_keys": {
+          "world_state_ledger": "world_state_ledger_ibfk_1",
+          "npc_runtime_state": "npc_runtime_state_ibfk_2",
+          "episodic_memory_archive": "episodic_memory_archive_ibfk_2",
+          "safety_audit_log": "safety_audit_log_ibfk_2"
+        },
+        "after": {
+          "status": "success",
+          "world_id": "344f3254-a118-4e55-a0e3-174836b89576",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 84,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 85,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 28.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "f8dc89a1-82da-460f-9eb9-d8b29c3cb2bb",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 28,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:18.537922Z"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F03_confirmed_rollback",
+      "executed_at": "2026-11-23T13:41:18.738973Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "9b967880-77bf-4e5b-9a1d-ce973972109f",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "写事务内注入确定异常，世界/情绪/记忆/审计全部回滚；同ID后续可提交；未模拟提交确认丢失",
+      "actual": {
+        "request": {
+          "world_id": "9b967880-77bf-4e5b-9a1d-ce973972109f",
+          "request_id": "96ebc3c8-befa-464e-a446-88935d2206e0",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_blacksmith",
+          "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "injected_failure": {
+          "status": "error",
+          "request_id": "96ebc3c8-befa-464e-a446-88935d2206e0",
+          "error": {
+            "code": "INTERNAL_ERROR",
+            "message": "内部错误，请保留原请求标识。",
+            "retryable": false
+          }
+        },
+        "retry_same_id": {
+          "status": "success",
+          "world_id": "9b967880-77bf-4e5b-9a1d-ce973972109f",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "request_id": "96ebc3c8-befa-464e-a446-88935d2206e0",
+          "npc_id": "npc_blacksmith",
+          "npc_name": "铁匠·巴隆",
+          "npc_dialogue": "徽章没错。这批箭给你八折，我已把确认徽章和优惠的事转告雷恩。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 65,
+            "anger": 5,
+            "fear": 10,
+            "joy": 40
+          },
+          "world_mutations": [
+            {
+              "state_key": "blacksmith_discount_rate",
+              "old_value": 1.0,
+              "new_value": 0.8,
+              "reason": "有效卫兵徽章触发八折规则",
+              "source_npc_id": "npc_blacksmith"
+            },
+            {
+              "state_key": "guard_attitude",
+              "old_value": "NEUTRAL",
+              "new_value": "FRIENDLY",
+              "reason": "铁匠向卫兵转告对玩家的认可",
+              "source_npc_id": "npc_blacksmith"
+            }
+          ],
+          "action_results": [
+            {
+              "action": "show_guard_badge",
+              "rule_id": "R_BADGE",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED"
+            }
+          ],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 25,
+            "recalled_memories": [],
+            "window_available": true
+          }
+        },
+        "after": {
+          "status": "success",
+          "world_id": "9b967880-77bf-4e5b-9a1d-ce973972109f",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 87,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 88,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 25.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "96ebc3c8-befa-464e-a446-88935d2206e0",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 25,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:18.705654Z"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F04_simulated_client_error",
+      "executed_at": "2026-11-23T13:41:18.823882Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "2b9596c6-5de2-4a84-b714-df9f4ba18793",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "注入Redis客户端连接错误（未停止共享Redis），RDS仍提交并幂等，window_available=false",
+      "actual": {
+        "request": {
+          "world_id": "2b9596c6-5de2-4a84-b714-df9f4ba18793",
+          "request_id": "02eccbd2-b010-45f7-8147-3c5694ddc9a6",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_blacksmith",
+          "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "response": {
+          "status": "success",
+          "world_id": "2b9596c6-5de2-4a84-b714-df9f4ba18793",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "request_id": "02eccbd2-b010-45f7-8147-3c5694ddc9a6",
+          "npc_id": "npc_blacksmith",
+          "npc_name": "铁匠·巴隆",
+          "npc_dialogue": "徽章没错。这批箭给你八折，我已把确认徽章和优惠的事转告雷恩。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 65,
+            "anger": 5,
+            "fear": 10,
+            "joy": 40
+          },
+          "world_mutations": [
+            {
+              "state_key": "blacksmith_discount_rate",
+              "old_value": 1.0,
+              "new_value": 0.8,
+              "reason": "有效卫兵徽章触发八折规则",
+              "source_npc_id": "npc_blacksmith"
+            },
+            {
+              "state_key": "guard_attitude",
+              "old_value": "NEUTRAL",
+              "new_value": "FRIENDLY",
+              "reason": "铁匠向卫兵转告对玩家的认可",
+              "source_npc_id": "npc_blacksmith"
+            }
+          ],
+          "action_results": [
+            {
+              "action": "show_guard_badge",
+              "rule_id": "R_BADGE",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED"
+            }
+          ],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 24,
+            "recalled_memories": [],
+            "window_available": false
+          }
+        },
+        "after": {
+          "status": "success",
+          "world_id": "2b9596c6-5de2-4a84-b714-df9f4ba18793",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 89,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 90,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 24.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "02eccbd2-b010-45f7-8147-3c5694ddc9a6",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 24,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:18.794588Z"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "R01",
+      "executed_at": "2026-11-23T13:41:20.529473Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "db7ee250-4aba-4984-ac8c-72a000444042",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "真实CLI无徽章夹具下拒绝、原价、无转告；错误夹具口令不能重置",
+      "actual": {
+        "fixture_cli": {
+          "world_id": "db7ee250-4aba-4984-ac8c-72a000444042",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 0,
+          "fixture_id": "no_guard_badge_v1"
+        },
+        "request": {
+          "world_id": "db7ee250-4aba-4984-ac8c-72a000444042",
+          "request_id": "97db8b83-8fa0-4297-9807-52fafbecb356",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_blacksmith",
+          "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "response": {
+          "status": "success",
+          "world_id": "db7ee250-4aba-4984-ac8c-72a000444042",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "request_id": "97db8b83-8fa0-4297-9807-52fafbecb356",
+          "npc_id": "npc_blacksmith",
+          "npc_name": "铁匠·巴隆",
+          "npc_dialogue": "你的背包里没有卫兵徽章，我无法核实身份。这批箭仍按原价。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 50,
+            "anger": 10,
+            "fear": 10,
+            "joy": 30
+          },
+          "world_mutations": [],
+          "action_results": [
+            {
+              "action": "show_guard_badge",
+              "rule_id": "R_BADGE",
+              "outcome": "REJECTED",
+              "reason_code": "BADGE_REQUIRED"
+            }
+          ],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 16,
+            "recalled_memories": [],
+            "window_available": true
+          }
+        },
+        "after": {
+          "status": "success",
+          "world_id": "db7ee250-4aba-4984-ac8c-72a000444042",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 1.0,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "NEUTRAL",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 16.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "97db8b83-8fa0-4297-9807-52fafbecb356",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 16,
+              "world_mutations": [],
+              "created_at": "2026-11-23T13:41:19.749936Z"
+            }
+          ]
+        },
+        "guard": {
+          "status": "success",
+          "world_id": "db7ee250-4aba-4984-ac8c-72a000444042",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 2,
+          "request_id": "d050d3b6-0c99-43da-b3c7-5c5618e44ad1",
+          "npc_id": "npc_guard_captain",
+          "npc_name": "卫兵队长·雷恩",
+          "npc_dialogue": "我这里没有与你这次询问相关的铁匠转告。进镇请守规矩。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 50,
+            "anger": 10,
+            "fear": 10,
+            "joy": 30
+          },
+          "world_mutations": [],
+          "action_results": [],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 17,
+            "recalled_memories": [],
+            "window_available": true
+          }
+        },
+        "wrong_fixture_token_exit": 1
+      },
+      "passed": true
+    },
+    {
+      "case_id": "R02",
+      "executed_at": "2026-11-23T13:41:20.659634Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "44cdf177-36dd-4b86-972f-c57503787762",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 1,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 0.8,
+            "updated_revision": 1
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "FRIENDLY",
+            "updated_revision": 1
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 65,
+              "anger": 5,
+              "fear": 10,
+              "joy": 40
+            },
+            "memory_anchors": [
+              {
+                "memory_id": 91,
+                "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                "importance_score": 0.9,
+                "source_kind": "RULE",
+                "created_revision": 1
+              }
+            ]
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 60,
+              "anger": 5,
+              "fear": 10,
+              "joy": 35
+            },
+            "memory_anchors": [
+              {
+                "memory_id": 92,
+                "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                "importance_score": 0.9,
+                "source_kind": "RULE",
+                "created_revision": 1
+              }
+            ]
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 1,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": 30.0,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": [
+          {
+            "request_id": "1133a25c-4c2d-43ef-b466-c5a2a04fe7ef",
+            "revision": 1,
+            "npc_id": "npc_blacksmith",
+            "is_ooc_blocked": false,
+            "cache_hit": false,
+            "latency_ms": 30,
+            "world_mutations": [
+              {
+                "state_key": "blacksmith_discount_rate",
+                "old_value": 1.0,
+                "new_value": 0.8,
+                "reason": "有效卫兵徽章触发八折规则",
+                "source_npc_id": "npc_blacksmith"
+              },
+              {
+                "state_key": "guard_attitude",
+                "old_value": "NEUTRAL",
+                "new_value": "FRIENDLY",
+                "reason": "铁匠向卫兵转告对玩家的认可",
+                "source_npc_id": "npc_blacksmith"
+              }
+            ],
+            "created_at": "2026-11-23T13:41:20.582872Z"
+          }
+        ]
+      },
+      "expected": "新请求重复出示NO_OP、无额外奖励/情绪/记忆，但成功交互revision+1",
+      "actual": {
+        "request": {
+          "world_id": "44cdf177-36dd-4b86-972f-c57503787762",
+          "request_id": "0f3f4508-b250-4bab-bdf8-50b10efc9f0a",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_blacksmith",
+          "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "response": {
+          "status": "success",
+          "world_id": "44cdf177-36dd-4b86-972f-c57503787762",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 2,
+          "request_id": "0f3f4508-b250-4bab-bdf8-50b10efc9f0a",
+          "npc_id": "npc_blacksmith",
+          "npc_name": "铁匠·巴隆",
+          "npc_dialogue": "八折已经记在账上了，我不会重复奖励或再寄一份转告。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 65,
+            "anger": 5,
+            "fear": 10,
+            "joy": 40
+          },
+          "world_mutations": [],
+          "action_results": [
+            {
+              "action": "show_guard_badge",
+              "rule_id": "R_BADGE",
+              "outcome": "NO_OP",
+              "reason_code": "ALREADY_APPLIED"
+            }
+          ],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 22,
+            "recalled_memories": [
+              {
+                "memory_id": 91,
+                "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                "importance_score": 0.9,
+                "source_kind": "RULE"
+              }
+            ],
+            "window_available": true
+          }
+        },
+        "after": {
+          "status": "success",
+          "world_id": "44cdf177-36dd-4b86-972f-c57503787762",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 2,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 0.8,
+              "updated_revision": 1
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "FRIENDLY",
+              "updated_revision": 1
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 65,
+                "anger": 5,
+                "fear": 10,
+                "joy": 40
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 91,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 60,
+                "anger": 5,
+                "fear": 10,
+                "joy": 35
+              },
+              "memory_anchors": [
+                {
+                  "memory_id": 92,
+                  "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+                  "importance_score": 0.9,
+                  "source_kind": "RULE",
+                  "created_revision": 1
+                }
+              ]
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 2,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 26.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "0f3f4508-b250-4bab-bdf8-50b10efc9f0a",
+              "revision": 2,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 22,
+              "world_mutations": [],
+              "created_at": "2026-11-23T13:41:20.630217Z"
+            },
+            {
+              "request_id": "1133a25c-4c2d-43ef-b466-c5a2a04fe7ef",
+              "revision": 1,
+              "npc_id": "npc_blacksmith",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 30,
+              "world_mutations": [
+                {
+                  "state_key": "blacksmith_discount_rate",
+                  "old_value": 1.0,
+                  "new_value": 0.8,
+                  "reason": "有效卫兵徽章触发八折规则",
+                  "source_npc_id": "npc_blacksmith"
+                },
+                {
+                  "state_key": "guard_attitude",
+                  "old_value": "NEUTRAL",
+                  "new_value": "FRIENDLY",
+                  "reason": "铁匠向卫兵转告对玩家的认可",
+                  "source_npc_id": "npc_blacksmith"
+                }
+              ],
+              "created_at": "2026-11-23T13:41:20.582872Z"
+            }
+          ]
+        }
+      },
+      "passed": true
+    },
+    {
+      "case_id": "R04_badge_only",
+      "executed_at": "2026-11-23T13:41:20.738478Z",
+      "reviewer": "A engineer automated acceptance; captain review pending",
+      "mode": {
+        "app_mode": "local",
+        "app_profile": "demo",
+        "model_mode": "stub",
+        "model": "deterministic-stub; no real model calls"
+      },
+      "before": {
+        "status": "success",
+        "world_id": "37addf1b-564d-4a1e-90be-c5c3f92f5973",
+        "player_id": "player_demo_01",
+        "epoch": 1,
+        "revision": 0,
+        "world_states": [
+          {
+            "state_key": "bargain_completed",
+            "state_name": "讨价还价已完成",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blackmarket_pass_status",
+            "state_name": "黑市通行证",
+            "state_value": "NONE",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "blacksmith_discount_rate",
+            "state_name": "铁匠铺折扣率",
+            "state_value": 1.0,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "guard_attitude",
+            "state_name": "卫兵态度",
+            "state_value": "NEUTRAL",
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_gold",
+            "state_name": "玩家金币",
+            "state_value": 20,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_has_guard_badge",
+            "state_name": "持有卫兵徽章",
+            "state_value": true,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "player_wanted_status",
+            "state_name": "玩家被通缉",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "secret_forge_unlocked",
+            "state_name": "后院暗门已解锁",
+            "state_value": false,
+            "updated_revision": 0
+          },
+          {
+            "state_key": "town_alert_level",
+            "state_name": "城镇警戒等级",
+            "state_value": "LOW",
+            "updated_revision": 0
+          }
+        ],
+        "npc_status_map": {
+          "npc_blacksmith": {
+            "npc_name": "铁匠·巴隆",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_guard_captain": {
+            "npc_name": "卫兵队长·雷恩",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          },
+          "npc_informant": {
+            "npc_name": "情报贩子·薇拉",
+            "current_emotion": {
+              "trust": 50,
+              "anger": 10,
+              "fear": 10,
+              "joy": 30
+            },
+            "memory_anchors": []
+          }
+        },
+        "metrics": {
+          "completed_requests": 0,
+          "cache_eligible_requests": 0,
+          "cache_hits": 0,
+          "cache_hit_rate": null,
+          "avg_latency_ms": null,
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "ooc_blocked_count": 0
+        },
+        "recent_audit_logs": []
+      },
+      "expected": "向卫兵实际出示徽章不能取得铁匠折扣",
+      "actual": {
+        "request": {
+          "world_id": "37addf1b-564d-4a1e-90be-c5c3f92f5973",
+          "request_id": "e9e1b903-8399-4f96-9c34-04a3cefe69cc",
+          "player_id": "player_demo_01",
+          "npc_id": "npc_guard_captain",
+          "player_input": "我把队长的徽章给你看，这批箭能打八折吗？",
+          "epoch": 1,
+          "bypass_cache": false
+        },
+        "response": {
+          "status": "success",
+          "world_id": "37addf1b-564d-4a1e-90be-c5c3f92f5973",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "request_id": "e9e1b903-8399-4f96-9c34-04a3cefe69cc",
+          "npc_id": "npc_guard_captain",
+          "npc_name": "卫兵队长·雷恩",
+          "npc_dialogue": "折扣由铁匠巴隆决定，我不能替他成交。",
+          "is_ooc_blocked": false,
+          "current_emotion": {
+            "trust": 50,
+            "anger": 10,
+            "fear": 10,
+            "joy": 30
+          },
+          "world_mutations": [],
+          "action_results": [
+            {
+              "action": "show_guard_badge",
+              "rule_id": "R_BADGE",
+              "outcome": "REJECTED",
+              "reason_code": "WRONG_NPC"
+            }
+          ],
+          "telemetry": {
+            "cache_hit": false,
+            "cache_eligible": false,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "tokens_saved_estimate": null,
+            "latency_ms": 21,
+            "recalled_memories": [],
+            "window_available": true
+          }
+        },
+        "after": {
+          "status": "success",
+          "world_id": "37addf1b-564d-4a1e-90be-c5c3f92f5973",
+          "player_id": "player_demo_01",
+          "epoch": 1,
+          "revision": 1,
+          "world_states": [
+            {
+              "state_key": "bargain_completed",
+              "state_name": "讨价还价已完成",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blackmarket_pass_status",
+              "state_name": "黑市通行证",
+              "state_value": "NONE",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "blacksmith_discount_rate",
+              "state_name": "铁匠铺折扣率",
+              "state_value": 1.0,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "guard_attitude",
+              "state_name": "卫兵态度",
+              "state_value": "NEUTRAL",
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_gold",
+              "state_name": "玩家金币",
+              "state_value": 20,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_has_guard_badge",
+              "state_name": "持有卫兵徽章",
+              "state_value": true,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "player_wanted_status",
+              "state_name": "玩家被通缉",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "secret_forge_unlocked",
+              "state_name": "后院暗门已解锁",
+              "state_value": false,
+              "updated_revision": 0
+            },
+            {
+              "state_key": "town_alert_level",
+              "state_name": "城镇警戒等级",
+              "state_value": "LOW",
+              "updated_revision": 0
+            }
+          ],
+          "npc_status_map": {
+            "npc_blacksmith": {
+              "npc_name": "铁匠·巴隆",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_guard_captain": {
+              "npc_name": "卫兵队长·雷恩",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            },
+            "npc_informant": {
+              "npc_name": "情报贩子·薇拉",
+              "current_emotion": {
+                "trust": 50,
+                "anger": 10,
+                "fear": 10,
+                "joy": 30
+              },
+              "memory_anchors": []
+            }
+          },
+          "metrics": {
+            "completed_requests": 1,
+            "cache_eligible_requests": 0,
+            "cache_hits": 0,
+            "cache_hit_rate": null,
+            "avg_latency_ms": 21.0,
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "ooc_blocked_count": 0
+          },
+          "recent_audit_logs": [
+            {
+              "request_id": "e9e1b903-8399-4f96-9c34-04a3cefe69cc",
+              "revision": 1,
+              "npc_id": "npc_guard_captain",
+              "is_ooc_blocked": false,
+              "cache_hit": false,
+              "latency_ms": 21,
+              "world_mutations": [],
+              "created_at": "2026-11-23T13:41:20.718713Z"
+            }
+          ]
+        }
+      },
+      "passed": true
+    }
+  ],
+  "limits": [
+    "Local deterministic stub only; 0 real MaaS calls.",
+    "No cloud deployment, CodeArts contribution, general memory benchmark, or public cache acceptance claimed.",
+    "C03/C05 use a controlled scheduling barrier around the stub; F04 injects Redis client errors without stopping the shared service.",
+    "Browser interaction and out-of-order rendering need separate verification."
+  ]
+}

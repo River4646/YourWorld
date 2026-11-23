@@ -1,0 +1,40 @@
+Browser tab: 1755968908, Title: "YourWorld · 铁与暗影", URL: "http://127.0.0.1:8091/".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 243-278
++		280 text 02611d18-f825-40b7-8bee-489fafa47be0 · 代际 1 / 版本 3
++			281 container 讨价还价已完成
++				282 text 讨价还价已完成
++			283 text 否
++			284 container 黑市通行证
++				285 text 黑市通行证
++			286 text NONE
++			287 container 铁匠铺折扣率
++				288 text 铁匠铺折扣率
++			289 text 八折
++			290 container 卫兵态度
++				291 text 卫兵态度
++			292 text FRIENDLY
++			293 container 玩家金币
++				294 text 玩家金币
++			295 text 20
++			296 container 持有卫兵徽章
++				297 text 持有卫兵徽章
++			298 text 是
++			299 container 玩家被通缉
++				300 text 玩家被通缉
++			301 text 否
++			302 container 后院暗门已解锁
++				303 text 后院暗门已解锁
++			304 text 否
++			305 container 城镇警戒等级
++				306 text 城镇警戒等级
++			307 text LOW
++			308 text 铁匠·巴隆
++			309 text 信任 65 · 愤怒 5 · 恐惧 10 · 喜悦 40
++			310 text RULE · 铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事
++			311 text 卫兵队长·雷恩
++			312 text 信任 60 · 愤怒 5 · 恐惧 10 · 喜悦 35
++			313 text RULE · 铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事
++			314 text 情报贩子·薇拉
++			315 text 信任 50 · 愤怒 10 · 恐惧 10 · 喜悦 30
+The focused UI element is 1 AXWebArea YourWorld · 铁与暗影, URL: 127.0.0.1:8091/

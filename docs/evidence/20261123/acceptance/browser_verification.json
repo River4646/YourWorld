@@ -1,0 +1,29 @@
+{
+  "project": "YourWorld",
+  "code_commit": "12850a3",
+  "url": "http://127.0.0.1:8091/",
+  "verified_at": "2026-11-23T13:39:24.481Z",
+  "browser": "Microsoft Edge via connected browser UI",
+  "with_badge_world_id": "02611d18-f825-40b7-8bee-489fafa47be0",
+  "no_badge_world_id": "4a76ba60-b13d-4d69-ae3a-f4dc6b3f9f57",
+  "reset_world_id": "341e9337-5744-411c-9dbe-de03deacdd17",
+  "observed": [
+    "New world button created a real database world.",
+    "With badge: same sentence applied 0.8 discount, FRIENDLY guard, two RULE memories, exact emotions.",
+    "Guard button switched NPC and guard replied from recalled RULE memory including badge/discount wording.",
+    "Connected the registered no-badge CLI world: same sentence returned BADGE_REQUIRED, original price, no emotion/reward/memory changes.",
+    "No-badge guard replied that there was no relevant blacksmith message.",
+    "Reset a third test world via page: epoch 2, revision 0, default states; switched back to badge world and verified 0.8 discount and guard memory remained."
+  ],
+  "screenshots": [
+    "with_badge_guard.jpg",
+    "no_badge_rejected.jpg",
+    "no_badge_guard.jpg",
+    "reset_world.jpg"
+  ],
+  "not_verified": [
+    "C07 deliberately delayed browser responses / world switching during an in-flight response.",
+    "Recovery buttons under an actual lost HTTP response.",
+    "Responsive mobile layout."
+  ]
+}
