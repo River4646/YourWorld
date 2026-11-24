@@ -1,5 +1,7 @@
 # YourWorld
 
+**异地 Windows 队友试玩：**[下载专用试玩分支 ZIP](https://github.com/River4646/YourWorld/archive/refs/heads/codex/issue-18-rescue-launcher.zip)，解压后双击 `Start-YourWorld.cmd`。只需 Docker Desktop 与自己的 MaaS Key，不用安装 Python。完整步骤见 [Windows 双击试玩说明](PLAYTEST.md)；不计费演练使用 `Start-YourWorld-Rules.cmd`。
+
 YourWorld 是面向游戏开发团队的 AI NPC 服务。项目计划让 NPC 记住玩家经历、保持角色设定，并通过后端核验的动作改变游戏状态。
 
 当前任务、负责人和进度统一记录在 [GitHub Issues](https://github.com/River4646/YourWorld/issues)。功能完成情况以对应版本和验收证据为准，不把设计或模拟回复作为已完成成果。

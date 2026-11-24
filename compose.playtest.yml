@@ -1,0 +1,79 @@
+# Only the launcher supplies YW_COMPOSE_PROJECT. No original .env is loaded.
+services:
+  mysql:
+    image: mysql@sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: yourworld
+      MYSQL_USER: yourworld
+      MYSQL_PASSWORD: ${YW_MYSQL_PASSWORD:?Run Start-YourWorld.cmd first}
+      MYSQL_ROOT_PASSWORD: ${YW_MYSQL_ROOT_PASSWORD:?Run Start-YourWorld.cmd first}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          MYSQL_PWD="$${MYSQL_PASSWORD}" mysql --protocol=TCP --host=127.0.0.1
+          --user=yourworld --database=yourworld --execute="SELECT 1"
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+  redis:
+    image: redis@sha256:2e3eb11462c4e3759e6972678dd051d150ff54b1e60714b3c33b701260172a90
+    restart: unless-stopped
+    environment:
+      REDISCLI_AUTH: ${YW_REDIS_PASSWORD:?Run Start-YourWorld.cmd first}
+    command: [redis-server, --appendonly, "yes", --requirepass, "${YW_REDIS_PASSWORD:?Run Start-YourWorld.cmd first}"]
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  web:
+    image: ${YW_COMPOSE_PROJECT:?Use the YourWorld launcher}-web:local
+    build:
+      context: .
+      dockerfile: Dockerfile
+    init: true
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      APP_MODE: local
+      APP_PROFILE: demo
+      MODEL_MODE: ${YW_MODEL_MODE:-maas}
+      SEED_VERSION: demo_v1
+      PERSONA_VERSION: persona_v1
+      PROMPT_VERSION: prompt_v1
+      RULE_VERSION: rule_v1
+      DATABASE_URL: mysql+pymysql://yourworld:${YW_MYSQL_PASSWORD:?Run the launcher}@mysql:3306/yourworld?charset=utf8mb4
+      REDIS_URL: redis://:${YW_REDIS_PASSWORD:?Run the launcher}@redis:6379/0
+      DEMO_ACCESS_TOKEN: ${YW_DEMO_ACCESS_TOKEN:?Run the launcher}
+      ADMIN_TOKEN: ${YW_ADMIN_TOKEN:?Run the launcher}
+      MAAS_API_KEY: ${YW_MAAS_API_KEY:-}
+      MAAS_BASE_URL: https://api.modelarts-maas.com/v2/chat/completions
+      MAAS_MODEL: deepseek-v4.1-flash-1017
+    ports:
+      - "127.0.0.1:${YW_WEB_PORT:-8094}:8000"
+    volumes:
+      - runtime_data:/app/.cache
+    healthcheck:
+      test: [CMD, python, scripts/playtest_healthcheck.py]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 15s
+
+volumes:
+  mysql_data:
+  redis_data:
+  runtime_data:

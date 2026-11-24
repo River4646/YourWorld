@@ -1,0 +1,31 @@
+# Build-context allowlist: local configuration and submission materials never enter.
+**
+!Dockerfile
+!requirements.txt
+!alembic.ini
+!backend/
+!backend/**
+!frontend/
+!frontend/**
+!migrations/
+!migrations/**
+!scripts/
+!scripts/docker_entrypoint.sh
+!scripts/playtest_healthcheck.py
+
+# Final exclusions also cover files accidentally placed inside allowed directories.
+**/.env*
+**/.venv/**
+**/venv/**
+**/__pycache__/**
+**/*.pyc
+**/*.pyo
+**/*.docx
+**/*.zip
+**/node_modules/**
+.git
+.worktrees
+.cache
+docs
+handoff
+reports
