@@ -1,0 +1,35 @@
+{
+  "project": "YourWorld",
+  "code_commit": "c4ca443",
+  "browser": "Microsoft Edge connected browser UI",
+  "verified_at": "2026-11-24T04:44:41.306Z",
+  "stub_url": "http://127.0.0.1:8092/rescue",
+  "maas_url": "http://127.0.0.1:8093/rescue",
+  "stub_success_game": "b0f2f487-720f-490a-afd3-7af61cb998d9",
+  "stub_failure_game": "5694fde5-4f0f-42f2-8d8f-4b01da04c848",
+  "ready_real_game": "6b73ea5d-531f-4a94-95a9-0b666f0b4fcc",
+  "observed": [
+    "Started a fresh stub game with empty input; clicked Balon and saw Raen move from gate post to lobby after the diversion.",
+    "Reloaded the browser, re-entered the demo token, reconnected to exactly the same game id with two turns remaining, same lobby position, event and conversation.",
+    "Clicked Vera on the map, submitted free Chinese input, and saw witness/Vera move to safe alley with a highlighted route and WON ending.",
+    "One-click new game restored empty event/history state, no guarantee, gate-post guard and three remaining turns.",
+    "Three ordinary chats then produced curfew/LOST, witness remaining in the back room and send disabled.",
+    "Loaded the three existing real-MaaS trial games read-only on 8093: front win, alley win and curfew failure; role responses and authoritative map/events agreed.",
+    "Created a clean real-mode game for captain review without issuing another model call; no standard answer is prefilled.",
+    "At the inspected desktop viewport, objective, countdown, map positions, event list and send button are visible together, with no overlapping role markers."
+  ],
+  "screenshots": [
+    "stub_guard_moved.jpg",
+    "stub_browser_alley_won.jpg",
+    "stub_browser_curfew.jpg",
+    "real_front_gate.jpg",
+    "real_back_alley.jpg",
+    "real_curfew.jpg",
+    "maas_ready.jpg"
+  ],
+  "not_verified": [
+    "Artificially delayed/reordered network responses in an actual browser.",
+    "Actual lost-response retry through a disconnected network.",
+    "Mobile layout and captain/guo blinded wording trials."
+  ]
+}

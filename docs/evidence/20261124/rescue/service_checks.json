@@ -1,0 +1,32 @@
+{
+  "checked_at_utc": "2026-11-24T04:48:16Z",
+  "application_code_commit": "c4ca443",
+  "services": [
+    {
+      "url": "http://127.0.0.1:8091/",
+      "http_status": 200
+    },
+    {
+      "url": "http://127.0.0.1:8092/rescue",
+      "http_status": 200,
+      "config": {
+        "mode": "stub",
+        "label": "本地规则演练 · 未接真实模型",
+        "model": "deterministic-rescue-stub",
+        "scenario_version": "rescue_v1",
+        "max_turns": 3
+      }
+    },
+    {
+      "url": "http://127.0.0.1:8093/rescue",
+      "http_status": 200,
+      "config": {
+        "mode": "maas",
+        "label": "华为云 MaaS · 本局调用以实际回执为准",
+        "model": "deepseek-v4.1-flash-1017",
+        "scenario_version": "rescue_v1",
+        "max_turns": 3
+      }
+    }
+  ]
+}

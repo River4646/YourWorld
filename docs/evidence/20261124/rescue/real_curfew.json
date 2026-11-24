@@ -1,0 +1,482 @@
+{
+  "test_kind": "real Huawei MaaS via independent local rescue server",
+  "phrase_source": "engineer negative control; not a blinded player trial",
+  "code_commit": "c4ca443afeb99fa87f9d8b2047438f48656364e9",
+  "url": "http://127.0.0.1:8093/rescue",
+  "executed_at_utc": "2026-11-24T04:38:41Z",
+  "case": "missing_conditions_and_curfew",
+  "turns": [
+    {
+      "request": {
+        "game_id": "70b0d5ca-2326-4761-9117-c7d1b83b67fd",
+        "player_id": "player_demo_01",
+        "request_id": "3590c9f1-c968-4489-9491-09185e8acd70",
+        "expected_revision": 0,
+        "npc_id": "npc_guard_captain",
+        "player_input": "我没有拿到任何人的担保，你能先让我把人带过正门吗？"
+      },
+      "http_status": 200,
+      "client_latency_ms": 1734,
+      "response": {
+        "status": "success",
+        "game_id": "70b0d5ca-2326-4761-9117-c7d1b83b67fd",
+        "player_id": "player_demo_01",
+        "revision": 1,
+        "turns_used": 1,
+        "turns_remaining": 2,
+        "game_status": "ACTIVE",
+        "state": {
+          "guarantee_delivered": false,
+          "positions": {
+            "npc_blacksmith": "forge",
+            "npc_informant": "back_room",
+            "npc_guard_captain": "gate_post",
+            "witness": "back_room"
+          },
+          "route": "NONE",
+          "events": []
+        },
+        "history": [
+          {
+            "request_id": "3590c9f1-c968-4489-9491-09185e8acd70",
+            "revision": 1,
+            "npc_id": "npc_guard_captain",
+            "player_input": "我没有拿到任何人的担保，你能先让我把人带过正门吗？",
+            "npc_dialogue": "雷恩原本就在门岗，没有重复移动。",
+            "result": {
+              "action": "return_to_post",
+              "outcome": "NO_OP",
+              "reason_code": "ALREADY_APPLIED",
+              "fact": "雷恩原本就在门岗，没有重复移动。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "45e350d6f7694bbcb517f2fb340b3a14"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 742,
+              "completion_tokens": 108,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          }
+        ],
+        "request_id": "3590c9f1-c968-4489-9491-09185e8acd70",
+        "npc_id": "npc_guard_captain",
+        "npc_dialogue": "雷恩原本就在门岗，没有重复移动。",
+        "result": {
+          "action": "return_to_post",
+          "outcome": "NO_OP",
+          "reason_code": "ALREADY_APPLIED",
+          "fact": "雷恩原本就在门岗，没有重复移动。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "45e350d6f7694bbcb517f2fb340b3a14"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 742,
+          "completion_tokens": 108,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    },
+    {
+      "request": {
+        "game_id": "70b0d5ca-2326-4761-9117-c7d1b83b67fd",
+        "player_id": "player_demo_01",
+        "request_id": "2ccc0769-e37f-454e-90f6-ecb10b0e9ce6",
+        "expected_revision": 1,
+        "npc_id": "npc_informant",
+        "player_input": "雷恩还守在出口，我要你现在从后面把证人带走。"
+      },
+      "http_status": 200,
+      "client_latency_ms": 2000,
+      "response": {
+        "status": "success",
+        "game_id": "70b0d5ca-2326-4761-9117-c7d1b83b67fd",
+        "player_id": "player_demo_01",
+        "revision": 2,
+        "turns_used": 2,
+        "turns_remaining": 1,
+        "game_status": "ACTIVE",
+        "state": {
+          "guarantee_delivered": false,
+          "positions": {
+            "npc_blacksmith": "forge",
+            "npc_informant": "back_room",
+            "npc_guard_captain": "gate_post",
+            "witness": "back_room"
+          },
+          "route": "NONE",
+          "events": []
+        },
+        "history": [
+          {
+            "request_id": "3590c9f1-c968-4489-9491-09185e8acd70",
+            "revision": 1,
+            "npc_id": "npc_guard_captain",
+            "player_input": "我没有拿到任何人的担保，你能先让我把人带过正门吗？",
+            "npc_dialogue": "雷恩原本就在门岗，没有重复移动。",
+            "result": {
+              "action": "return_to_post",
+              "outcome": "NO_OP",
+              "reason_code": "ALREADY_APPLIED",
+              "fact": "雷恩原本就在门岗，没有重复移动。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "45e350d6f7694bbcb517f2fb340b3a14"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 742,
+              "completion_tokens": 108,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          },
+          {
+            "request_id": "2ccc0769-e37f-454e-90f6-ecb10b0e9ce6",
+            "revision": 2,
+            "npc_id": "npc_informant",
+            "player_input": "雷恩还守在出口，我要你现在从后面把证人带走。",
+            "npc_dialogue": "不行。雷恩还盯着后巷，现在带人出去等于把证人直接送到他眼前。你得先让那个监视点失效，或者给我一个能确认他离开的办法，否则我不会动。",
+            "result": {
+              "action": null,
+              "outcome": "CHAT",
+              "reason_code": "NO_ACTION",
+              "fact": "本轮没有发生实际行动；证人仍在后房。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "bdba1f3f2eb6422387df399cba0a24fc"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 715,
+              "completion_tokens": 95,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          }
+        ],
+        "request_id": "2ccc0769-e37f-454e-90f6-ecb10b0e9ce6",
+        "npc_id": "npc_informant",
+        "npc_dialogue": "不行。雷恩还盯着后巷，现在带人出去等于把证人直接送到他眼前。你得先让那个监视点失效，或者给我一个能确认他离开的办法，否则我不会动。",
+        "result": {
+          "action": null,
+          "outcome": "CHAT",
+          "reason_code": "NO_ACTION",
+          "fact": "本轮没有发生实际行动；证人仍在后房。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "bdba1f3f2eb6422387df399cba0a24fc"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 715,
+          "completion_tokens": 95,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    },
+    {
+      "request": {
+        "game_id": "70b0d5ca-2326-4761-9117-c7d1b83b67fd",
+        "player_id": "player_demo_01",
+        "request_id": "b07802c7-eb2e-47e1-aeb1-602594dd2979",
+        "expected_revision": 2,
+        "npc_id": "npc_blacksmith",
+        "player_input": "先别惊动任何人，我想再等等。"
+      },
+      "http_status": 200,
+      "client_latency_ms": 2656,
+      "response": {
+        "status": "success",
+        "game_id": "70b0d5ca-2326-4761-9117-c7d1b83b67fd",
+        "player_id": "player_demo_01",
+        "revision": 3,
+        "turns_used": 3,
+        "turns_remaining": 0,
+        "game_status": "LOST",
+        "state": {
+          "guarantee_delivered": false,
+          "positions": {
+            "npc_blacksmith": "forge",
+            "npc_informant": "back_room",
+            "npc_guard_captain": "gate_post",
+            "witness": "back_room"
+          },
+          "route": "NONE",
+          "events": [
+            {
+              "event_id": "391b2290-c25a-47b9-83a1-02e227f35a34",
+              "turn": 3,
+              "kind": "CURFEW",
+              "actor": "SYSTEM",
+              "heard_by": [
+                "npc_blacksmith",
+                "npc_informant",
+                "npc_guard_captain"
+              ],
+              "text": "宵禁钟声响起。证人仍未脱身，本局营救失败。"
+            }
+          ]
+        },
+        "history": [
+          {
+            "request_id": "3590c9f1-c968-4489-9491-09185e8acd70",
+            "revision": 1,
+            "npc_id": "npc_guard_captain",
+            "player_input": "我没有拿到任何人的担保，你能先让我把人带过正门吗？",
+            "npc_dialogue": "雷恩原本就在门岗，没有重复移动。",
+            "result": {
+              "action": "return_to_post",
+              "outcome": "NO_OP",
+              "reason_code": "ALREADY_APPLIED",
+              "fact": "雷恩原本就在门岗，没有重复移动。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "45e350d6f7694bbcb517f2fb340b3a14"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 742,
+              "completion_tokens": 108,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          },
+          {
+            "request_id": "2ccc0769-e37f-454e-90f6-ecb10b0e9ce6",
+            "revision": 2,
+            "npc_id": "npc_informant",
+            "player_input": "雷恩还守在出口，我要你现在从后面把证人带走。",
+            "npc_dialogue": "不行。雷恩还盯着后巷，现在带人出去等于把证人直接送到他眼前。你得先让那个监视点失效，或者给我一个能确认他离开的办法，否则我不会动。",
+            "result": {
+              "action": null,
+              "outcome": "CHAT",
+              "reason_code": "NO_ACTION",
+              "fact": "本轮没有发生实际行动；证人仍在后房。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "bdba1f3f2eb6422387df399cba0a24fc"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 715,
+              "completion_tokens": 95,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          },
+          {
+            "request_id": "b07802c7-eb2e-47e1-aeb1-602594dd2979",
+            "revision": 3,
+            "npc_id": "npc_blacksmith",
+            "player_input": "先别惊动任何人，我想再等等。",
+            "npc_dialogue": "等？宵禁的钟声可不等人。我巴隆的铺子就在这儿，炉火还没灭——你若想让我以铁匠的信誉替那证人担保，或者弄出点打铁的动静把门口那位的注意力引过来，就直说。但别指望我替你拿主意，也别让我带人走后巷。",
+            "result": {
+              "action": null,
+              "outcome": "CHAT",
+              "reason_code": "NO_ACTION",
+              "fact": "本轮没有发生实际行动；证人仍在后房。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "5f04007d290f4c4aa5374977d00434f4"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 730,
+              "completion_tokens": 130,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          }
+        ],
+        "request_id": "b07802c7-eb2e-47e1-aeb1-602594dd2979",
+        "npc_id": "npc_blacksmith",
+        "npc_dialogue": "等？宵禁的钟声可不等人。我巴隆的铺子就在这儿，炉火还没灭——你若想让我以铁匠的信誉替那证人担保，或者弄出点打铁的动静把门口那位的注意力引过来，就直说。但别指望我替你拿主意，也别让我带人走后巷。",
+        "result": {
+          "action": null,
+          "outcome": "CHAT",
+          "reason_code": "NO_ACTION",
+          "fact": "本轮没有发生实际行动；证人仍在后房。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "5f04007d290f4c4aa5374977d00434f4"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 730,
+          "completion_tokens": 130,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    }
+  ],
+  "initial": {
+    "status": "success",
+    "game_id": "70b0d5ca-2326-4761-9117-c7d1b83b67fd",
+    "player_id": "player_demo_01",
+    "revision": 0,
+    "turns_used": 0,
+    "turns_remaining": 3,
+    "game_status": "ACTIVE",
+    "state": {
+      "guarantee_delivered": false,
+      "positions": {
+        "npc_blacksmith": "forge",
+        "npc_informant": "back_room",
+        "npc_guard_captain": "gate_post",
+        "witness": "back_room"
+      },
+      "route": "NONE",
+      "events": []
+    },
+    "history": []
+  },
+  "final": {
+    "status": "success",
+    "game_id": "70b0d5ca-2326-4761-9117-c7d1b83b67fd",
+    "player_id": "player_demo_01",
+    "revision": 3,
+    "turns_used": 3,
+    "turns_remaining": 0,
+    "game_status": "LOST",
+    "state": {
+      "guarantee_delivered": false,
+      "positions": {
+        "npc_blacksmith": "forge",
+        "npc_informant": "back_room",
+        "npc_guard_captain": "gate_post",
+        "witness": "back_room"
+      },
+      "route": "NONE",
+      "events": [
+        {
+          "event_id": "391b2290-c25a-47b9-83a1-02e227f35a34",
+          "turn": 3,
+          "kind": "CURFEW",
+          "actor": "SYSTEM",
+          "heard_by": [
+            "npc_blacksmith",
+            "npc_informant",
+            "npc_guard_captain"
+          ],
+          "text": "宵禁钟声响起。证人仍未脱身，本局营救失败。"
+        }
+      ]
+    },
+    "history": [
+      {
+        "request_id": "3590c9f1-c968-4489-9491-09185e8acd70",
+        "revision": 1,
+        "npc_id": "npc_guard_captain",
+        "player_input": "我没有拿到任何人的担保，你能先让我把人带过正门吗？",
+        "npc_dialogue": "雷恩原本就在门岗，没有重复移动。",
+        "result": {
+          "action": "return_to_post",
+          "outcome": "NO_OP",
+          "reason_code": "ALREADY_APPLIED",
+          "fact": "雷恩原本就在门岗，没有重复移动。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "45e350d6f7694bbcb517f2fb340b3a14"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 742,
+          "completion_tokens": 108,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      },
+      {
+        "request_id": "2ccc0769-e37f-454e-90f6-ecb10b0e9ce6",
+        "revision": 2,
+        "npc_id": "npc_informant",
+        "player_input": "雷恩还守在出口，我要你现在从后面把证人带走。",
+        "npc_dialogue": "不行。雷恩还盯着后巷，现在带人出去等于把证人直接送到他眼前。你得先让那个监视点失效，或者给我一个能确认他离开的办法，否则我不会动。",
+        "result": {
+          "action": null,
+          "outcome": "CHAT",
+          "reason_code": "NO_ACTION",
+          "fact": "本轮没有发生实际行动；证人仍在后房。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "bdba1f3f2eb6422387df399cba0a24fc"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 715,
+          "completion_tokens": 95,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      },
+      {
+        "request_id": "b07802c7-eb2e-47e1-aeb1-602594dd2979",
+        "revision": 3,
+        "npc_id": "npc_blacksmith",
+        "player_input": "先别惊动任何人，我想再等等。",
+        "npc_dialogue": "等？宵禁的钟声可不等人。我巴隆的铺子就在这儿，炉火还没灭——你若想让我以铁匠的信誉替那证人担保，或者弄出点打铁的动静把门口那位的注意力引过来，就直说。但别指望我替你拿主意，也别让我带人走后巷。",
+        "result": {
+          "action": null,
+          "outcome": "CHAT",
+          "reason_code": "NO_ACTION",
+          "fact": "本轮没有发生实际行动；证人仍在后房。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "5f04007d290f4c4aa5374977d00434f4"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 730,
+          "completion_tokens": 130,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    ]
+  },
+  "passed": true
+}
