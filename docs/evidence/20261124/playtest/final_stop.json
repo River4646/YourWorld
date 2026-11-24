@@ -1,0 +1,39 @@
+{
+  "executed_at_utc": "2026-11-24T08:13:58.5407628Z",
+  "passed": true,
+  "action": "stop only the dedicated acceptance project; retain all volumes",
+  "stopped": [
+    {
+      "state": "exited",
+      "name": "ywplay_f1a1960659fe-web-1"
+    },
+    {
+      "state": "exited",
+      "name": "ywplay_f1a1960659fe-mysql-1"
+    },
+    {
+      "state": "exited",
+      "name": "ywplay_f1a1960659fe-redis-1"
+    }
+  ],
+  "retained_volumes": [
+    "ywplay_f1a1960659fe_mysql_data",
+    "ywplay_f1a1960659fe_redis_data",
+    "ywplay_f1a1960659fe_runtime_data"
+  ],
+  "loopback_8094_bind_available": true,
+  "original_pages": [
+    {
+      "port": 8091,
+      "status": 200
+    },
+    {
+      "port": 8092,
+      "status": 200
+    },
+    {
+      "port": 8093,
+      "status": 200
+    }
+  ]
+}

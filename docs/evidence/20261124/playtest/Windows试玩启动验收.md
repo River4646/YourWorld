@@ -55,7 +55,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts\check_playtest_c
 
 队友使用 [本任务分支 ZIP](https://github.com/River4646/YourWorld/archive/refs/heads/codex/issue-18-rescue-launcher.zip)，按 [PLAYTEST.md](../../../../PLAYTEST.md) 双击启动。默认需要自己已开通模型的 Key；不计费先选 `Start-YourWorld-Rules.cmd`。Windows 只要求 Docker Desktop 的 Linux containers 和联网构建条件，不要求安装 Python。
 
-当前开发机独立试玩仍运行在 **http://127.0.0.1:8094/rescue**，模式为规则演练。Compose 项目为 `ywplay_f1a1960659fe`，三个卷独立且保留。本站演示口令由本机该解压目录 `.env.playtest` 的 `YW_DEMO_ACCESS_TOKEN` 提供，不在证据中公布。停止用该目录 `Stop-YourWorld.cmd`，再次用 Rules 入口可继续；改用真实入口需该目录操作者自己的 Key。
+验收时独立试玩在 **http://127.0.0.1:8094/rescue** 以规则模式运行。验收结束仅停止测试实例 `ywplay_f1a1960659fe`，三个独立卷和证据保留，释放默认 8094 供队长的新目录启动；8091–8093 再次核对均 HTTP 200。本站演示口令由本机该解压目录 `.env.playtest` 的 `YW_DEMO_ACCESS_TOKEN` 提供，不在证据中公布。再次用该目录 Rules 入口可继续；改用真实入口需该目录操作者自己的 Key。
 
 ![实际自动打开的营救页，口令框为空](auto_opened_rescue.png)
 
