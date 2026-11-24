@@ -1,0 +1,6 @@
+{
+  "launcher_exit": 0,
+  "no_browser_flag": false,
+  "own_token_output_hidden": true,
+  "url": "http://127.0.0.1:8094/rescue"
+}

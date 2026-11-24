@@ -1,0 +1,57 @@
+{
+    "test_kind":  "Windows PowerShell launcher functions; actual file/port tests plus explicitly mocked Docker failure branches",
+    "powershell_version":  "5.1.26100.9818",
+    "passed":  true,
+    "cases":  [
+                  {
+                      "case_id":  "PROJECT_ISOLATION",
+                      "passed":  true,
+                      "detail":  "Stable case-insensitive path identity; another checkout gets another Compose project."
+                  },
+                  {
+                      "case_id":  "SECRET_GENERATION",
+                      "passed":  true,
+                      "detail":  "Independent cryptographic secrets; empty/newline/interpolated keys rejected without output."
+                  },
+                  {
+                      "case_id":  "DEFAULT_MAAS_REQUIRES_KEY",
+                      "passed":  true,
+                      "detail":  "No saved Key in noninteractive real mode fails before creating configuration; no stub fallback."
+                  },
+                  {
+                      "case_id":  "CONFIG_PRESERVED",
+                      "passed":  true,
+                      "detail":  "Second launch, missing-Key check and accidental port override preserve all existing configuration bytes."
+                  },
+                  {
+                      "case_id":  "OUTPUT_REDACTION",
+                      "passed":  true,
+                      "detail":  "Known local secret values are removed from Docker output before display."
+                  },
+                  {
+                      "case_id":  "PORT_CONFLICT",
+                      "passed":  true,
+                      "detail":  "A real loopback listener is detected without terminating it; released port is usable."
+                  },
+                  {
+                      "case_id":  "REMOTE_ENGINE_REJECTED",
+                      "passed":  true,
+                      "detail":  "Mock remote named-pipe context is rejected before configuration is loaded or sent."
+                  },
+                  {
+                      "case_id":  "LOCAL_CONTEXT_SELECTED",
+                      "passed":  true,
+                      "detail":  "Exact local Windows named-pipe endpoint is accepted and selected explicitly."
+                  },
+                  {
+                      "case_id":  "ENGINE_RECOVERY_MOCK",
+                      "passed":  true,
+                      "detail":  "Mock stopped engine starts once via docker desktop start, then reaches Linux readiness."
+                  },
+                  {
+                      "case_id":  "ENGINE_UNAVAILABLE_MOCK",
+                      "passed":  true,
+                      "detail":  "Mock engine/desktop-start failure returns bounded manual Docker guidance; live engine was never stopped."
+                  }
+              ]
+}

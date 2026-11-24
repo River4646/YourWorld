@@ -1,0 +1,8 @@
+{
+  "batch_path_has_spaces": true,
+  "occupied_port_exit": 1,
+  "test_kind": "Actual Windows batch entry from space path through native cmd",
+  "batch_entry_exit": 0,
+  "passed": true,
+  "occupied_port_check": "Second new ZIP rejected port 8094 without replacing listener"
+}

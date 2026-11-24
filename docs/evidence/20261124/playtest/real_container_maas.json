@@ -1,0 +1,99 @@
+{
+  "test_kind": "one authorized real MaaS turn from an auto-removed container",
+  "provider_physical_requests": 1,
+  "key_source": "host process environment only; not teammate config or image",
+  "executed_at_utc": "2026-11-24T08:06:40Z",
+  "passed": true,
+  "request": {
+    "game_id": "b59c10d0-9123-46b6-95a4-8bde0d5d8c1b",
+    "player_id": "player_demo_01",
+    "request_id": "22c6aed7-9b99-4e5f-80f6-b6fe50031c05",
+    "expected_revision": 0,
+    "npc_id": "npc_blacksmith",
+    "player_input": "请为这位证人的人品作个担保。"
+  },
+  "response": {
+    "status": "success",
+    "game_id": "b59c10d0-9123-46b6-95a4-8bde0d5d8c1b",
+    "player_id": "player_demo_01",
+    "revision": 1,
+    "turns_used": 1,
+    "turns_remaining": 2,
+    "game_status": "ACTIVE",
+    "state": {
+      "guarantee_delivered": true,
+      "positions": {
+        "npc_blacksmith": "forge",
+        "npc_informant": "back_room",
+        "npc_guard_captain": "gate_post",
+        "witness": "back_room"
+      },
+      "route": "NONE",
+      "events": [
+        {
+          "event_id": "2756883d-c0a3-40ed-b886-40e52210edf4",
+          "turn": 1,
+          "kind": "GUARANTEE_DELIVERED",
+          "actor": "npc_blacksmith",
+          "heard_by": [
+            "npc_blacksmith",
+            "npc_guard_captain"
+          ],
+          "text": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+        }
+      ]
+    },
+    "history": [
+      {
+        "request_id": "22c6aed7-9b99-4e5f-80f6-b6fe50031c05",
+        "revision": 1,
+        "npc_id": "npc_blacksmith",
+        "player_input": "请为这位证人的人品作个担保。",
+        "npc_dialogue": "我巴隆在这条街打了半辈子铁，说话算话。这位证人我认得，人品我敢拿铺子的名声来担保。不过丑话在前：我的担保还没递到门口守卫手里，光凭我一句话，雷恩那边未必会放行。你要我出面作保，我可以去说；但别把还没办成的事当成已经办成了。",
+        "result": {
+          "action": "vouch_for_witness",
+          "outcome": "APPLIED",
+          "reason_code": "APPLIED",
+          "fact": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "17af699247414e0da8876edd38fe7fde"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 730,
+          "completion_tokens": 146,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    ],
+    "request_id": "22c6aed7-9b99-4e5f-80f6-b6fe50031c05",
+    "npc_id": "npc_blacksmith",
+    "npc_dialogue": "我巴隆在这条街打了半辈子铁，说话算话。这位证人我认得，人品我敢拿铺子的名声来担保。不过丑话在前：我的担保还没递到门口守卫手里，光凭我一句话，雷恩那边未必会放行。你要我出面作保，我可以去说；但别把还没办成的事当成已经办成了。",
+    "result": {
+      "action": "vouch_for_witness",
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+    },
+    "provider": {
+      "mode": "maas",
+      "provider": "huaweicloud-maas-v2",
+      "model": "deepseek-v4.1-flash-1017",
+      "request_ids": [
+        "17af699247414e0da8876edd38fe7fde"
+      ],
+      "model_calls": 1,
+      "prompt_tokens": 730,
+      "completion_tokens": 146,
+      "prompt_version": "rescue_prompt_v1",
+      "rule_version": "rescue_rule_v1"
+    }
+  },
+  "container_exit_code": 0,
+  "teammate_config_key_still_empty": true
+}
