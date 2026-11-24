@@ -1,0 +1,23 @@
+{
+  "endpoint": "https://api.modelarts-maas.com/v2/chat/completions",
+  "requested_model": "deepseek-v4.1-flash-1017",
+  "request_count": 1,
+  "test_kind": "single-authorized-real-connectivity-probe",
+  "executed_at_utc": "2026-11-24T04:23:08Z",
+  "http_status": 200,
+  "provider_request_id": "d1454902c4e244a298f7cf99cc670ee0",
+  "actual_model": "deepseek-v4.1-flash-1017",
+  "usage": {
+    "prompt_tokens": 21,
+    "total_tokens": 33,
+    "completion_tokens": 12,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0
+    }
+  },
+  "finish_reason": "stop",
+  "passed": true
+}

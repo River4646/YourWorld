@@ -21,11 +21,16 @@ class Settings(BaseSettings):
     persona_version: str = "persona_v1"
     prompt_version: str = "prompt_v1"
     rule_version: str = "rule_v1"
+    maas_api_key: SecretStr = SecretStr("")
+    maas_base_url: Literal["https://api.modelarts-maas.com/v2/chat/completions"] = "https://api.modelarts-maas.com/v2/chat/completions"
+    maas_model: Literal["deepseek-v4.1-flash-1017"] = "deepseek-v4.1-flash-1017"
 
     @model_validator(mode="after")
     def supported_mode(self):
-        if self.app_mode != "local" or self.model_mode != "stub":
-            raise ValueError("This milestone supports local stub mode only; no cloud or model fallback.")
+        if self.app_mode != "local":
+            raise ValueError("This milestone supports local storage only; cloud deployment is not implemented.")
+        if self.model_mode == "maas" and not self.maas_api_key.get_secret_value().strip():
+            raise ValueError("MaaS mode requires a locally configured MAAS_API_KEY; no stub fallback.")
         return self
 
 
