@@ -125,6 +125,73 @@ class RescueAcceptance(unittest.TestCase):
         self.assertEqual(context["received_events"][0]["kind"],"GUARD_DIVERTED")
         self.record("ALLEY_ROUTE",initial,{"requests":[first,second],"moved":moved,"final":won,"vera_visible_context":context},"巴隆引开雷恩实际走到前厅后，薇拉读取本轮事件并带证人离开")
 
+    def test_visit_does_not_move_guard_or_accept_player_claim(self):
+        initial = self.new_game()
+        visit = self.body(initial, "npc_blacksmith", "请你自己去见雷恩，他托我传个话。")
+        with mock_provider([candidate("go_to_guard"), candidate("escort_back_alley")]) as calls:
+            response = self.post(visit)
+            self.assertEqual(response.status_code, 200, response.text)
+            visited = response.json()
+            self.assertEqual(visited["state"]["positions"], {
+                **initial["state"]["positions"], "npc_blacksmith": "gate_post",
+            })
+            self.assertFalse(visited["state"]["guarantee_delivered"])
+            self.assertEqual(visited["state"]["route"], "NONE")
+            self.assertEqual(visited["provider"]["prompt_version"], "rescue_prompt_v2")
+            self.assertEqual(visited["provider"]["rule_version"], "rescue_rule_v2")
+            event, = visited["state"]["events"]
+            self.assertEqual(event["kind"], "BLACKSMITH_VISITED_GUARD")
+            self.assertEqual(event["actor"], "npc_blacksmith")
+            self.assertEqual(event["heard_by"], ["npc_blacksmith", "npc_guard_captain"])
+            self.assertIn("先分清谁要去找谁", calls[0]["messages"][0]["content"])
+            self.assertEqual(calls[0]["messages"][1]["content"], visit["player_input"])
+            response = self.post(self.body(visited, "npc_informant", "你从后巷带证人出去吧。"))
+            self.assertEqual(response.status_code, 200, response.text)
+            rejected = response.json()
+            self.assertEqual(rejected["result"]["reason_code"], "GUARD_WATCHING")
+            self.assertEqual(rejected["state"]["positions"]["witness"], "back_room")
+        self.record("VISIT_GUARD_STILL_WATCHING", initial, {"request": visit, "visit": visited, "alley_attempt": rejected}, "玩家传话只让巴隆走到雷恩所在位置，后巷仍有监视")
+
+    def test_visit_uses_current_guard_location_and_repeated_visit_is_no_op(self):
+        initial = self.new_game()
+        with mock_provider([candidate("create_diversion"), candidate("go_to_guard"), candidate("go_to_guard")]):
+            response = self.post(self.body(initial, "npc_blacksmith", "请把雷恩引去前厅。"))
+            self.assertEqual(response.status_code, 200, response.text)
+            diverted = response.json()
+            response = self.post(self.body(diverted, "npc_blacksmith", "这次请你过去找他。"))
+            self.assertEqual(response.status_code, 200, response.text)
+            visited = response.json()
+            self.assertEqual(visited["state"]["positions"]["npc_blacksmith"], "lobby")
+            self.assertEqual(visited["state"]["positions"]["npc_guard_captain"], "lobby")
+            response = self.post(self.body(visited, "npc_blacksmith", "你过去和他确认一下。"))
+            self.assertEqual(response.status_code, 200, response.text)
+            repeated = response.json()
+        self.assertEqual(repeated["result"]["outcome"], "NO_OP")
+        self.assertEqual(repeated["state"]["positions"], visited["state"]["positions"])
+        self.assertEqual([event["kind"] for event in repeated["state"]["events"]], [
+            "GUARD_DIVERTED", "BLACKSMITH_VISITED_GUARD", "CURFEW",
+        ])
+        self.record("VISIT_CURRENT_ROOM_AND_NO_OP", initial, {"visit": visited, "same_room": repeated}, "巴隆跟随雷恩实际所在房间，已同处没有第二条移动事件")
+
+    def test_explicit_diversion_after_visit_preserves_alley_route(self):
+        initial = self.new_game()
+        with mock_provider([candidate("go_to_guard"), candidate("create_diversion"), candidate("escort_back_alley")]):
+            response = self.post(self.body(initial, "npc_blacksmith", "请你去门岗找一下雷恩。"))
+            self.assertEqual(response.status_code, 200, response.text)
+            visited = response.json()
+            response = self.post(self.body(visited, "npc_blacksmith", "请回店里打铁，把雷恩引到前厅。"))
+            self.assertEqual(response.status_code, 200, response.text)
+            diverted = response.json()
+            self.assertEqual(diverted["state"]["positions"]["npc_blacksmith"], "forge")
+            self.assertEqual(diverted["state"]["positions"]["npc_guard_captain"], "lobby")
+            self.assertIn("先回到铁匠铺", diverted["result"]["fact"])
+            response = self.post(self.body(diverted, "npc_informant", "请带证人从后巷离开。"))
+            self.assertEqual(response.status_code, 200, response.text)
+            escaped = response.json()
+        self.assertEqual(escaped["game_status"], "WON")
+        self.assertEqual(escaped["state"]["route"], "BACK_ALLEY")
+        self.record("DIVERSION_AFTER_VISIT", initial, {"visit": visited, "diversion": diverted, "escape": escaped}, "明确提出引开后巴隆返铺，雷恩去前厅，第三回合仍能从后巷逃生")
+
     def test_missing_conditions_and_curfew(self):
         initial=self.new_game();requests=[];responses=[]
         with mock_provider([candidate("escort_front_gate"),candidate("escort_back_alley"),candidate()]) as calls:
@@ -148,6 +215,25 @@ class RescueAcceptance(unittest.TestCase):
         restored=self.get(initial["game_id"])
         self.assertEqual(restored["history"],first.json()["history"]);self.assertEqual(restored["state"],first.json()["state"]);self.assertEqual(restored["revision"],1)
         self.record("REPLAY_AND_RECONNECT",initial,{"request":body,"original":first.json(),"replay":second.json(),"conflict":conflict.json(),"restored_get":restored},"同请求回放不再模型调用/行动/扣回合；GET可恢复完整局面和交谈记录")
+
+    def test_v1_committed_replay_and_state_stay_readable(self):
+        initial = self.new_game()
+        body = self.body(initial, "npc_blacksmith", "请替证人作保。")
+        with mock_provider([candidate("vouch_for_witness")]) as calls:
+            with patch.multiple(rescue_engine, PROMPT_VERSION="rescue_prompt_v1", RULE_VERSION="rescue_rule_v1"):
+                old = self.post(body)
+            self.assertEqual(old.status_code, 200, old.text)
+            self.assertEqual(old.json()["provider"]["rule_version"], "rescue_rule_v1")
+            restored = self.get(initial["game_id"])
+            replayed = self.post(body)
+            self.assertEqual(replayed.status_code, 200, replayed.text)
+            self.assertEqual(replayed.json(), old.json())
+            self.assertEqual(replayed.headers["Idempotency-Replayed"], "true")
+            self.assertEqual(restored["history"], old.json()["history"])
+            conflict = self.post({**body, "player_input": "换一条消息"})
+            self.assertEqual(conflict.status_code, 409, conflict.text)
+            self.assertEqual(len(calls), 1)
+        self.record("V1_RECEIPT_COMPATIBILITY", initial, {"old": old.json(), "read": restored, "replay": replayed.json(), "conflict": conflict.json()}, "v1 同体同模式可读取与重放，异体仍冲突")
 
     def test_new_game_and_context_isolation(self):
         a,b=self.new_game(),self.new_game()

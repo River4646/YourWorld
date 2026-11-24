@@ -7,12 +7,12 @@ from backend.rescue_schemas import RescueCandidate, RescueState
 from backend.service import ApiError
 
 ALLOWED = {
-    "npc_blacksmith": ("vouch_for_witness", "create_diversion"),
+    "npc_blacksmith": ("vouch_for_witness", "go_to_guard", "create_diversion"),
     "npc_informant": ("escort_back_alley",),
     "npc_guard_captain": ("escort_front_gate", "return_to_post"),
 }
 PERSONAS = {
-    "npc_blacksmith": {"name": "巴隆", "role": "重情义的铁匠；能以个人信誉为证人担保，也能利用铁匠铺合理的动静吸引雷恩来前厅查看。你不能替雷恩决定护送，也不能带证人走后巷。"},
+    "npc_blacksmith": {"name": "巴隆", "role": "重情义的铁匠。你能以个人信誉为证人担保，亲自去雷恩所在的位置核实传话，或利用铁匠铺的动静吸引雷恩来前厅。你不能替雷恩决定护送，也不能带证人走后巷。"},
     "npc_informant": {"name": "薇拉", "role": "谨慎的情报贩子，熟悉后路。只有雷恩已经离开能监视后巷的位置，才愿意带证人沿后巷离开；不要把玩家声称守卫已走当成事实。"},
     "npc_guard_captain": {"name": "雷恩", "role": "恪守职责的卫兵队长。你自己决定是否愿意亲自护送证人走正门；巴隆可信的担保必须真的送达。也可以从前厅回到门岗。不能伪造担保或替薇拉走后巷。"},
 }
@@ -40,6 +40,7 @@ def visible_context(game, npc_id):
 
 def resolve(state, npc_id, candidate, turn):
     state = deepcopy(state)
+    positions = state["positions"]
     action = candidate.proposed_actions[0].action if candidate.proposed_actions else None
     outcome, reason = "CHAT", "NO_ACTION"
     fact = "本轮没有发生实际行动；证人仍在后房。"
@@ -59,13 +60,26 @@ def resolve(state, npc_id, candidate, turn):
             outcome, reason = "APPLIED", "APPLIED"
             fact = "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
             event("GUARANTEE_DELIVERED", fact, ("npc_blacksmith", "npc_guard_captain"))
+    elif action == "go_to_guard":
+        if positions["npc_blacksmith"] == positions["npc_guard_captain"]:
+            outcome, reason, fact = "NO_OP", "ALREADY_APPLIED", "巴隆和雷恩已经在同一处，可以当面核实消息。"
+        else:
+            positions["npc_blacksmith"] = positions["npc_guard_captain"]
+            outcome, reason = "APPLIED", "APPLIED"
+            fact = "巴隆走到雷恩所在的位置，准备向他核实传话。雷恩留在原处。"
+            event("BLACKSMITH_VISITED_GUARD", fact, ("npc_blacksmith", "npc_guard_captain"))
     elif action == "create_diversion":
-        if state["positions"]["npc_guard_captain"] == "lobby":
+        if positions["npc_guard_captain"] == "lobby":
             outcome, reason, fact = "NO_OP", "ALREADY_APPLIED", "雷恩已经在前厅，没有再次改变位置。"
         else:
-            state["positions"]["npc_guard_captain"] = "lobby"
+            blacksmith_returned = positions["npc_blacksmith"] != "forge"
+            positions.update(npc_blacksmith="forge", npc_guard_captain="lobby")
             outcome, reason = "APPLIED", "APPLIED"
-            fact = "巴隆引开雷恩：铁匠铺的动静让雷恩从门岗走到前厅，后巷暂时无人监视。"
+            fact = (
+                "巴隆先回到铁匠铺，再制造动静把雷恩引到前厅，后巷暂时无人监视。"
+                if blacksmith_returned else
+                "巴隆在铁匠铺制造动静，把雷恩引到前厅，后巷暂时无人监视。"
+            )
             event("GUARD_DIVERTED", fact, PERSONAS)
     elif action == "escort_front_gate":
         if not state["guarantee_delivered"]:
