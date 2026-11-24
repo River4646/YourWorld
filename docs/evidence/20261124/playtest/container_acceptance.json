@@ -1,0 +1,368 @@
+{
+    "project":  "YourWorld",
+    "issue":  "https://github.com/River4646/YourWorld/issues/18",
+    "application_commit":  "2f7d49b",
+    "executed_at_utc":  "2026-11-24T08:10:04.6015921Z",
+    "powershell":  "5.1.26100.9818",
+    "checkout_has_spaces":  true,
+    "no_host_virtualenv":  true,
+    "docker_context":  "desktop-linux",
+    "compose_project":  "ywplay_f1a1960659fe",
+    "url":  "http://127.0.0.1:8094/rescue",
+    "passed":  true,
+    "tests":  [
+                  {
+                      "case_id":  "COLD_CONTAINER_READY_AND_TURN",
+                      "passed":  true,
+                      "initial":  {
+                                      "status":  "success",
+                                      "game_id":  "a3129384-5d5e-45f1-b09a-311651afda18",
+                                      "player_id":  "player_demo_01",
+                                      "revision":  0,
+                                      "turns_used":  0,
+                                      "turns_remaining":  3,
+                                      "game_status":  "ACTIVE",
+                                      "state":  {
+                                                    "guarantee_delivered":  false,
+                                                    "positions":  {
+                                                                      "npc_blacksmith":  "forge",
+                                                                      "npc_informant":  "back_room",
+                                                                      "npc_guard_captain":  "gate_post",
+                                                                      "witness":  "back_room"
+                                                                  },
+                                                    "route":  "NONE",
+                                                    "events":  [
+
+                                                               ]
+                                                },
+                                      "history":  [
+
+                                                  ]
+                                  },
+                      "request":  {
+                                      "player_input":  "请为证人担保。",
+                                      "player_id":  "player_demo_01",
+                                      "game_id":  "a3129384-5d5e-45f1-b09a-311651afda18",
+                                      "request_id":  "d0f1a282-f073-4693-8a94-7856709fb60e",
+                                      "expected_revision":  0,
+                                      "npc_id":  "npc_blacksmith"
+                                  },
+                      "response":  {
+                                       "status":  "success",
+                                       "game_id":  "a3129384-5d5e-45f1-b09a-311651afda18",
+                                       "player_id":  "player_demo_01",
+                                       "revision":  1,
+                                       "turns_used":  1,
+                                       "turns_remaining":  2,
+                                       "game_status":  "ACTIVE",
+                                       "state":  {
+                                                     "guarantee_delivered":  true,
+                                                     "positions":  {
+                                                                       "npc_blacksmith":  "forge",
+                                                                       "npc_informant":  "back_room",
+                                                                       "npc_guard_captain":  "gate_post",
+                                                                       "witness":  "back_room"
+                                                                   },
+                                                     "route":  "NONE",
+                                                     "events":  [
+                                                                    {
+                                                                        "event_id":  "0955f223-a697-4817-a3ae-37622834b182",
+                                                                        "turn":  1,
+                                                                        "kind":  "GUARANTEE_DELIVERED",
+                                                                        "actor":  "npc_blacksmith",
+                                                                        "heard_by":  [
+                                                                                         "npc_blacksmith",
+                                                                                         "npc_guard_captain"
+                                                                                     ],
+                                                                        "text":  "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+                                                                    }
+                                                                ]
+                                                 },
+                                       "history":  [
+                                                       {
+                                                           "request_id":  "d0f1a282-f073-4693-8a94-7856709fb60e",
+                                                           "revision":  1,
+                                                           "npc_id":  "npc_blacksmith",
+                                                           "player_input":  "请为证人担保。",
+                                                           "npc_dialogue":  "我愿听听你的打算，要是合乎情理，我会出一份力。",
+                                                           "result":  {
+                                                                          "action":  "vouch_for_witness",
+                                                                          "outcome":  "APPLIED",
+                                                                          "reason_code":  "APPLIED",
+                                                                          "fact":  "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+                                                                      },
+                                                           "provider":  {
+                                                                            "mode":  "stub",
+                                                                            "provider":  "local-intent-rules",
+                                                                            "model":  "deterministic-rescue-stub",
+                                                                            "request_ids":  [
+
+                                                                                            ],
+                                                                            "model_calls":  0,
+                                                                            "prompt_tokens":  0,
+                                                                            "completion_tokens":  0,
+                                                                            "prompt_version":  "rescue_prompt_v1",
+                                                                            "rule_version":  "rescue_rule_v1"
+                                                                        }
+                                                       }
+                                                   ],
+                                       "request_id":  "d0f1a282-f073-4693-8a94-7856709fb60e",
+                                       "npc_id":  "npc_blacksmith",
+                                       "npc_dialogue":  "我愿听听你的打算，要是合乎情理，我会出一份力。",
+                                       "result":  {
+                                                      "action":  "vouch_for_witness",
+                                                      "outcome":  "APPLIED",
+                                                      "reason_code":  "APPLIED",
+                                                      "fact":  "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+                                                  },
+                                       "provider":  {
+                                                        "mode":  "stub",
+                                                        "provider":  "local-intent-rules",
+                                                        "model":  "deterministic-rescue-stub",
+                                                        "request_ids":  [
+
+                                                                        ],
+                                                        "model_calls":  0,
+                                                        "prompt_tokens":  0,
+                                                        "completion_tokens":  0,
+                                                        "prompt_version":  "rescue_prompt_v1",
+                                                        "rule_version":  "rescue_rule_v1"
+                                                    }
+                                   },
+                      "runtime":  {
+                                      "python":  "3.12.10",
+                                      "uid":  10001,
+                                      "mysql_version":  "8.0.46",
+                                      "redis_version":  "7.4.12",
+                                      "migration":  "b9b7c3fbd112",
+                                      "database_host":  "mysql",
+                                      "redis_host":  "redis",
+                                      "cache_writable":  true,
+                                      "forbidden_build_files":  [
+
+                                                                ],
+                                      "stub_key_is_placeholder":  true
+                                  },
+                      "bindings":  {
+                                       "web":  {
+                                                   "8000/tcp":  [
+                                                                    {
+                                                                        "HostIp":  "127.0.0.1",
+                                                                        "HostPort":  "8094"
+                                                                    }
+                                                                ]
+                                               },
+                                       "redis":  {
+                                                     "6379/tcp":  null
+                                                 },
+                                       "mysql":  {
+                                                     "3306/tcp":  null,
+                                                     "33060/tcp":  null
+                                                 }
+                                   },
+                      "volumes":  {
+                                      "web":  "ywplay_f1a1960659fe_runtime_data",
+                                      "redis":  "ywplay_f1a1960659fe_redis_data",
+                                      "mysql":  "ywplay_f1a1960659fe_mysql_data"
+                                  }
+                  },
+                  {
+                      "case_id":  "SECOND_LAUNCH_PRESERVES_GAME",
+                      "passed":  true,
+                      "launcher":  {
+                                       "exit_code":  0,
+                                       "output_lines":  85
+                                   },
+                      "saved_game":  {
+                                         "status":  "success",
+                                         "game_id":  "a3129384-5d5e-45f1-b09a-311651afda18",
+                                         "player_id":  "player_demo_01",
+                                         "revision":  1,
+                                         "turns_used":  1,
+                                         "turns_remaining":  2,
+                                         "game_status":  "ACTIVE",
+                                         "state":  {
+                                                       "guarantee_delivered":  true,
+                                                       "positions":  {
+                                                                         "npc_blacksmith":  "forge",
+                                                                         "npc_informant":  "back_room",
+                                                                         "npc_guard_captain":  "gate_post",
+                                                                         "witness":  "back_room"
+                                                                     },
+                                                       "route":  "NONE",
+                                                       "events":  [
+                                                                      {
+                                                                          "event_id":  "0955f223-a697-4817-a3ae-37622834b182",
+                                                                          "turn":  1,
+                                                                          "kind":  "GUARANTEE_DELIVERED",
+                                                                          "actor":  "npc_blacksmith",
+                                                                          "heard_by":  [
+                                                                                           "npc_blacksmith",
+                                                                                           "npc_guard_captain"
+                                                                                       ],
+                                                                          "text":  "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+                                                                      }
+                                                                  ]
+                                                   },
+                                         "history":  [
+                                                         {
+                                                             "request_id":  "d0f1a282-f073-4693-8a94-7856709fb60e",
+                                                             "revision":  1,
+                                                             "npc_id":  "npc_blacksmith",
+                                                             "player_input":  "请为证人担保。",
+                                                             "npc_dialogue":  "我愿听听你的打算，要是合乎情理，我会出一份力。",
+                                                             "result":  {
+                                                                            "action":  "vouch_for_witness",
+                                                                            "outcome":  "APPLIED",
+                                                                            "reason_code":  "APPLIED",
+                                                                            "fact":  "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+                                                                        },
+                                                             "provider":  {
+                                                                              "mode":  "stub",
+                                                                              "provider":  "local-intent-rules",
+                                                                              "model":  "deterministic-rescue-stub",
+                                                                              "request_ids":  [
+
+                                                                                              ],
+                                                                              "model_calls":  0,
+                                                                              "prompt_tokens":  0,
+                                                                              "completion_tokens":  0,
+                                                                              "prompt_version":  "rescue_prompt_v1",
+                                                                              "rule_version":  "rescue_rule_v1"
+                                                                          }
+                                                         }
+                                                     ]
+                                     }
+                  },
+                  {
+                      "case_id":  "STOP_RESTART_PERSISTENCE",
+                      "passed":  true,
+                      "stop":  {
+                                   "exit_code":  0,
+                                   "output_lines":  7
+                               },
+                      "restart":  {
+                                      "exit_code":  0,
+                                      "output_lines":  89
+                                  },
+                      "same_game":  {
+                                        "status":  "success",
+                                        "game_id":  "a3129384-5d5e-45f1-b09a-311651afda18",
+                                        "player_id":  "player_demo_01",
+                                        "revision":  1,
+                                        "turns_used":  1,
+                                        "turns_remaining":  2,
+                                        "game_status":  "ACTIVE",
+                                        "state":  {
+                                                      "guarantee_delivered":  true,
+                                                      "positions":  {
+                                                                        "npc_blacksmith":  "forge",
+                                                                        "npc_informant":  "back_room",
+                                                                        "npc_guard_captain":  "gate_post",
+                                                                        "witness":  "back_room"
+                                                                    },
+                                                      "route":  "NONE",
+                                                      "events":  [
+                                                                     {
+                                                                         "event_id":  "0955f223-a697-4817-a3ae-37622834b182",
+                                                                         "turn":  1,
+                                                                         "kind":  "GUARANTEE_DELIVERED",
+                                                                         "actor":  "npc_blacksmith",
+                                                                         "heard_by":  [
+                                                                                          "npc_blacksmith",
+                                                                                          "npc_guard_captain"
+                                                                                      ],
+                                                                         "text":  "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+                                                                     }
+                                                                 ]
+                                                  },
+                                        "history":  [
+                                                        {
+                                                            "request_id":  "d0f1a282-f073-4693-8a94-7856709fb60e",
+                                                            "revision":  1,
+                                                            "npc_id":  "npc_blacksmith",
+                                                            "player_input":  "请为证人担保。",
+                                                            "npc_dialogue":  "我愿听听你的打算，要是合乎情理，我会出一份力。",
+                                                            "result":  {
+                                                                           "action":  "vouch_for_witness",
+                                                                           "outcome":  "APPLIED",
+                                                                           "reason_code":  "APPLIED",
+                                                                           "fact":  "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+                                                                       },
+                                                            "provider":  {
+                                                                             "mode":  "stub",
+                                                                             "provider":  "local-intent-rules",
+                                                                             "model":  "deterministic-rescue-stub",
+                                                                             "request_ids":  [
+
+                                                                                             ],
+                                                                             "model_calls":  0,
+                                                                             "prompt_tokens":  0,
+                                                                             "completion_tokens":  0,
+                                                                             "prompt_version":  "rescue_prompt_v1",
+                                                                             "rule_version":  "rescue_rule_v1"
+                                                                         }
+                                                        }
+                                                    ]
+                                    },
+                      "retained_volumes":  {
+                                               "web":  "ywplay_f1a1960659fe_runtime_data",
+                                               "redis":  "ywplay_f1a1960659fe_redis_data",
+                                               "mysql":  "ywplay_f1a1960659fe_mysql_data"
+                                           }
+                  },
+                  {
+                      "case_id":  "DEFAULT_MAAS_MISSING_KEY",
+                      "passed":  true,
+                      "launcher":  {
+                                       "exit_code":  1,
+                                       "output_lines":  2
+                                   },
+                      "unchanged_existing_config":  true
+                  },
+                  {
+                      "case_id":  "MAAS_CONFIG_ONLY_NO_REQUEST",
+                      "passed":  true,
+                      "actual":  {
+                                     "configured_mode_accepted":  true,
+                                     "empty_key_rejected":  true,
+                                     "provider_calls":  0,
+                                     "test_kind":  "synthetic local configuration only; no authentication or model call"
+                                 }
+                  },
+                  {
+                      "case_id":  "ORIGINAL_SERVICES_UNCHANGED",
+                      "passed":  true,
+                      "original_storage_before":  [
+                                                      {
+                                                          "name":  "chronoweaver-mysql-1",
+                                                          "identity_running_volumes":  "7a1292c7aa5e3fe36295560747ce5c81f1afe490702780d3da1429ac3d1e02a3|true|chronoweaver_mysql_data_issue10_20261121;"
+                                                      },
+                                                      {
+                                                          "name":  "chronoweaver-redis-1",
+                                                          "identity_running_volumes":  "cc26ff8fd9982ef275baab08ebc8fd11e64639b82005a3823b44f1f8df40343d|true|chronoweaver_redis_data;"
+                                                      }
+                                                  ],
+                      "original_storage_after":  [
+                                                     {
+                                                         "name":  "chronoweaver-mysql-1",
+                                                         "identity_running_volumes":  "7a1292c7aa5e3fe36295560747ce5c81f1afe490702780d3da1429ac3d1e02a3|true|chronoweaver_mysql_data_issue10_20261121;"
+                                                     },
+                                                     {
+                                                         "name":  "chronoweaver-redis-1",
+                                                         "identity_running_volumes":  "cc26ff8fd9982ef275baab08ebc8fd11e64639b82005a3823b44f1f8df40343d|true|chronoweaver_redis_data;"
+                                                     }
+                                                 ],
+                      "original_app_ports_http_200":  [
+                                                          8091,
+                                                          8092,
+                                                          8093
+                                                      ]
+                  }
+              ],
+    "limitations":  [
+                        "This is a fresh ZIP on the current Windows machine, not an independent teammate machine.",
+                        "No real MaaS request was made by these container tests.",
+                        "Docker-unavailable/automatic-engine-start failures are covered by mock logic checks; the shared live engine was not stopped."
+                    ]
+}

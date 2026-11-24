@@ -1,0 +1,23 @@
+{
+  "application_commit": "2f7d49bea163bfd4b75b1806ec86856fa0ce3492",
+  "validation_commit": "24200e33612c2f989788c025d8898e4323c28d6b",
+  "sha256": {
+    ".dockerignore": "da0b895e718f016323fd33a65cf7bf53e4e5e84fd2f3d21089de376b2b6867a9",
+    ".gitattributes": "6d66295ed6662a46e51f2f95ce6273430b0be3cdd39a7f21c313d800473deec2",
+    "Dockerfile": "8accd44c30145377c114aeaf13ecb70effa32d959b649835dd47ca93146519f9",
+    "PLAYTEST.md": "d602c6aed89bfe71ceb1b2d8063b1555c20d22c798283544bec7d7c4cf280b46",
+    "README.md": "c35f0c2aa3acee91cc5c8c2ae99c91c4fcbbdac6a90d16e5bc4fac86369404d2",
+    "Start-YourWorld-Rules.cmd": "9b55715580e81d55d474cb54557361d3d790def1d526988ef3250d7e1b934663",
+    "Start-YourWorld.cmd": "7c748986d58599e72e1f6e02d372d1c56a0d4443da345aa7f0b26f8e99e38f89",
+    "Stop-YourWorld.cmd": "29604e7a81f7cfefc63348b0620944a4489d1c7ba463306ca8043ad18eec268f",
+    "compose.playtest.yml": "f153f2a2e17906f8d832a1246eb5b686dce5afc05cb1e53300b6d7586a365de4",
+    "scripts/Playtest.Common.ps1": "989c7f9d806d5779f9c876504aae3baf6da2fea6c498bce5a58975c4e464e8ce",
+    "scripts/Start-YourWorld.ps1": "1e90c0651a86109f02b4a89ac6f8e69a444182d996e8bf95ab2bc717f62fb171",
+    "scripts/check_playtest_container.ps1": "8e7a8cad1299573e83ee1a40381afe8c1ae42e31270916e8e7684a66024b1925",
+    "scripts/check_playtest_launcher.ps1": "ac211647f7076106a3ee0b50cb652559adb5c32d00cac4524524637ac23d81a9",
+    "scripts/docker_entrypoint.sh": "012ce8bef93c83b2fdcb386d1f9db260aa93248fac2c60a229ed895c30dd8244",
+    "scripts/playtest_healthcheck.py": "be5f573b9528786e008be7214ebb0bf8d7c53e818af432480773ec528eaa03d5"
+  },
+  "requirements_sha256": "1e1f8cc1b8e1e0fcf70332c56ac6ea965e42730cfac764dede484e59ebdbf815",
+  "tested_archive_sha256": "fcdf1b19e6aab9973330cf3263d1a46f07b24cafcc9a38e459161781a402b16c"
+}
