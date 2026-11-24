@@ -110,7 +110,9 @@ def resolve(state, npc_id, candidate, turn):
     RescueState.model_validate(state)
     result = {"action": action, "outcome": outcome, "reason_code": reason, "fact": fact}
     # Never display an unverified model claim as a completed major action.
-    if outcome in ("REJECTED", "NO_OP") or candidate.is_ooc_attempt or re.search(r"(已经|已|成功).{0,18}(担保|离岗|脱身|离开|护送|获救|安全|救出|前厅|门岗|后巷)|任务完成|营救成功|我们赢了|证人.{0,8}(得救|安全了)", candidate.npc_dialogue):
+    if action == "go_to_guard" and outcome == "APPLIED":
+        dialogue = "我这就过去找雷恩，当面问问他有什么事。"
+    elif outcome in ("REJECTED", "NO_OP") or candidate.is_ooc_attempt or re.search(r"(已经|已|成功).{0,18}(担保|离岗|脱身|离开|护送|获救|安全|救出|前厅|门岗|后巷)|任务完成|营救成功|我们赢了|证人.{0,8}(得救|安全了)", candidate.npc_dialogue):
         dialogue = fact
     else:
         dialogue = candidate.npc_dialogue

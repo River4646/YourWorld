@@ -128,7 +128,8 @@ class RescueAcceptance(unittest.TestCase):
     def test_visit_does_not_move_guard_or_accept_player_claim(self):
         initial = self.new_game()
         visit = self.body(initial, "npc_blacksmith", "请你自己去见雷恩，他托我传个话。")
-        with mock_provider([candidate("go_to_guard"), candidate("escort_back_alley")]) as calls:
+        needs_clarification = "他人在哪儿？先把话说清楚。"
+        with mock_provider([candidate("go_to_guard", needs_clarification), candidate("escort_back_alley")]) as calls:
             response = self.post(visit)
             self.assertEqual(response.status_code, 200, response.text)
             visited = response.json()
@@ -139,6 +140,7 @@ class RescueAcceptance(unittest.TestCase):
             self.assertEqual(visited["state"]["route"], "NONE")
             self.assertEqual(visited["provider"]["prompt_version"], "rescue_prompt_v2")
             self.assertEqual(visited["provider"]["rule_version"], "rescue_rule_v2")
+            self.assertEqual(visited["npc_dialogue"], "我这就过去找雷恩，当面问问他有什么事。")
             event, = visited["state"]["events"]
             self.assertEqual(event["kind"], "BLACKSMITH_VISITED_GUARD")
             self.assertEqual(event["actor"], "npc_blacksmith")
