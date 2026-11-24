@@ -32,7 +32,7 @@ async def lifespan(app):
 
 
 ERRORS = {status: {"model": ErrorResponse} for status in (401, 403, 404, 409, 422, 500, 502, 503, 504)}
-app = FastAPI(title="YourWorld · 本地固定回复酒馆", version="0.1.0", lifespan=lifespan)
+app = FastAPI(title="YourWorld · 酒馆与营救关卡", version="0.2.0", lifespan=lifespan)
 
 
 async def access(x_demo_token: str | None = Header(default=None)):
@@ -97,6 +97,8 @@ async def create_world(body: CreateWorld, response: Response):
 @app.post("/api/v1/interact", response_model=InteractResponse, responses=ERRORS, dependencies=[Depends(access)])
 async def interact(body: Interact, response: Response, request: Request, exp: str = Depends(experiment)):
     request.state.request_id = body.request_id
+    if settings().model_mode != "stub":
+        raise service.ApiError(503, "DEPENDENCY_UNAVAILABLE", "旧徽章场景仅提供明确标识的固定回复；模型营救请使用 /rescue。", body.request_id, retryable=False)
     started = time.perf_counter()
     request_hash = service.digest({**body.model_dump(), "experiment": exp})
     snapshot, replay = await run_in_threadpool(service.read_snapshot, body, request_hash, exp in ("full", "no_cache"))
@@ -147,3 +149,7 @@ async def javascript():
 @app.get("/styles.css", include_in_schema=False)
 async def stylesheet():
     return FileResponse(ROOT / "frontend" / "styles.css", media_type="text/css")
+
+
+from backend.rescue_routes import install as install_rescue
+install_rescue(app, access, ERRORS)
