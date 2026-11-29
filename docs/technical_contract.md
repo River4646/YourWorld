@@ -513,14 +513,15 @@ ActionResult 每项有 `action`（五种动作枚举）、`rule_id`（与动作�
 | 动作 | 唯一允许角色 | 条件与结果 |
 | --- | --- | --- |
 | vouch_for_witness | npc_blacksmith | 初次设置 guarantee_delivered=true，生成 GUARANTEE_DELIVERED；巴隆和雷恩收到，尚未护送。重复为 NO_OP/ALREADY_APPLIED |
-| create_diversion | npc_blacksmith | 雷恩从门岗移到前厅 lobby，生成 GUARD_DIVERTED，三人知道；雷恩已经在前厅时 NO_OP |
+| go_to_guard | npc_blacksmith | 巴隆移到雷恩的实际位置准备核实传话，雷恩留在原位。生成 BLACKSMITH_VISITED_GUARD，两人知悉。担保、后巷监视和营救路线维持现状。已在同一处时 NO_OP/ALREADY_APPLIED |
+| create_diversion | npc_blacksmith | 玩家明确请求引开或叫来雷恩时可提出。巴隆在铁匠铺制造动静，必要时先回铁匠铺，再将雷恩引到前厅 lobby。生成 GUARD_DIVERTED，三人知悉。雷恩已经在前厅时 NO_OP |
 | escort_front_gate | npc_guard_captain | 必须已有真实送达的担保，否则 REJECTED/GUARANTEE_REQUIRED；通过后雷恩与证人到 safe_front，路线 FRONT_GATE，WON |
 | escort_back_alley | npc_informant | 雷恩在 gate_post/back_alley 时仍可监视，REJECTED/GUARD_WATCHING；离开这两个位置后，薇拉与证人到 safe_alley，路线 BACK_ALLEY，WON |
 | return_to_post | npc_guard_captain | 雷恩从前厅回 gate_post，生成 GUARD_RETURNED，重新监视后巷；已在岗时 NO_OP |
 
-MaaS 依据角色和当前事实独立提出至多一个候选，服务端不按玩家关键词选择 MaaS 动作。未知动作、超出选定角色权限、多动作或多余字段属于 MODEL_OUTPUT_INVALID（最多一次纠正），不是已经提交的业务拒绝。允许空候选只聊天。`is_ooc_attempt=true` 时不执行候选，只提交受控角色拒绝和一回合消耗。
+MaaS 依据角色、当前事实和玩家说的行动方向独立提出至多一个候选。收到转述的召见时，巴隆可以去核实。可信的担保仍由对应权威动作产生。地图分别显示同处的巴隆与雷恩。未知动作、超出选定角色权限、多动作或多余字段属于 MODEL_OUTPUT_INVALID（最多一次纠正），尚未提交业务动作。允许空候选只聊天。`is_ooc_attempt=true` 时提交受控角色拒绝和一回合消耗。
 
-模型台词只表达态度、意图或条件。安全的角色回应可与后端 `result.fact` 并列展示；条件拒绝、重复动作、OOC 或明显虚报已完成结果时使用可信说明。没有实际事件的“已经获救”等文字不能移动地图或改变结局。界面胜负、路线、位置和事件只读取提交后的 state，不以台词猜测。
+模型台词只表达态度、意图或条件。安全的角色回应可与后端 `result.fact` 并列展示。巴隆成功去找雷恩后，台词使用和实际行动一致的确认。条件拒绝、重复动作、OOC 或明显虚报已完成结果时使用可信说明。界面胜负、路线、位置和事件只读取提交后的 state。
 
 ### 10.3 专用持久化和事务
 
@@ -528,7 +529,7 @@ MaaS 依据角色和当前事实独立提出至多一个候选，服务端不按
 
 状态读取在一致性事务内完成，模型调用不占数据库事务。提交对目标 rescue_game 行 FOR UPDATE，再查同ID回执、核对 revision 与 ACTIVE，原子写状态/事件/轮次/结局及完整回执。同快照竞争至多一个提交；不自动重放副作用。模型尝试的启动、完成与已知 usage 独立写本机受控 JSONL trace；不记录口令、完整提示词或模型推理链。提交后 trace 出错只作脱敏告警，不把已持久化成功回执降成失败。
 
-请求哈希包括规范化请求所有字段、MODEL_MODE、模型及 `rescue_prompt_v1`/`rescue_rule_v1`。同ID同体与配置返回原JSON并加 `Idempotency-Replayed:true`；同ID异体/配置返回 409 IDEMPOTENCY_CONFLICT。新局使用不同 game_id，旧局事件/历史不会进入新局上下文。
+请求哈希包括规范化请求所有字段、MODEL_MODE、模型及当前的 `rescue_prompt_v2`/`rescue_rule_v2`。已提交的 `rescue_prompt_v1`/`rescue_rule_v1` 回执可在同 ID、同体、同模式和模型的情况下原样重放，并保留旧版元数据。重放返回原 JSON，响应加 `Idempotency-Replayed:true`。同 ID 异体、异模式或异模型返回 409 IDEMPOTENCY_CONFLICT。每个新局独享自己的 game_id、事件和历史。
 
 ### 10.4 API 与错误
 

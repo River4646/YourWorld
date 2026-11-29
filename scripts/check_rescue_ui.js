@@ -68,7 +68,7 @@ function environment(fetcher, saved = {}) {
     console,
   });
   vm.runInContext(source, context, {filename: "frontend/rescue.js"});
-  return {context, get, localStorage, sessionStorage, run: code => vm.runInContext(code, context)};
+  return {context, get, localStorage, markers, sessionStorage, run: code => vm.runInContext(code, context)};
 }
 
 const config = {mode: "stub", label: "本地规则演练 · 未接真实模型", model: "deterministic-rescue-stub"};
@@ -110,6 +110,25 @@ async function main() {
   assert.equal(app.run("game.revision"), 2);
   assert.equal(app.run("game.state.positions.npc_guard_captain"), "lobby");
   results.push({case_id: "OLD_REVISION_RESPONSE", passed: true, expected: "Old revision cannot move guard back or increase available turns", actual_revision: app.run("game.revision")});
+
+  const met = freshGame(b, 1);
+  met.state.positions.npc_blacksmith = "gate_post";
+  app.context.met = met;
+  app.run("render(met)");
+  const [blacksmith, , guard] = app.markers;
+  assert.equal(blacksmith.style.left, guard.style.left);
+  assert.equal(blacksmith.style.top, guard.style.top);
+  assert.equal(blacksmith.style.marginLeft, "-24px");
+  assert.equal(guard.style.marginLeft, "24px");
+  assert.match(blacksmith.attributes["aria-label"], /巴隆交谈，位于门岗/);
+  assert.match(guard.attributes["aria-label"], /雷恩交谈，位于门岗/);
+  assert.equal(app.get("map-fact").textContent, "证人在后房，巴隆在门岗，雷恩在门岗。");
+  assert.equal(app.get("alley-route").attributes["class:active"], false);
+  assert.equal(app.get("front-route").attributes["class:active"], false);
+  app.run("render(sample)");
+  assert.equal(blacksmith.style.marginLeft, "0px");
+  assert.equal(guard.style.marginLeft, "0px");
+  results.push({case_id: "ACTORS_SHARE_ROOM", passed: true, expected: "Two separately clickable markers show the same room without moving the guard or activating a route"});
 
   // A lost response keeps the exact request body/ID for a user-driven retry.
   const requests = [];
