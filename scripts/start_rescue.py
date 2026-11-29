@@ -25,8 +25,9 @@ def main():
     child_env.update(APP_MODE="local", MODEL_MODE=args.mode)
     if args.mode == "maas" and not child_env.get("MAAS_API_KEY", "").strip():
         raise SystemExit("MaaS key is not configured locally; no server or model request started.")
-    print(f"YourWorld rescue: http://127.0.0.1:{args.port}/rescue ; mode={args.mode}", flush=True)
-    print("MaaS mode applies to rescue only; the legacy badge endpoint never falls back to stub.", flush=True)
+    url = f"http://127.0.0.1:{args.port}"
+    print(f"YourWorld: {url}/world ; mode={args.mode}", flush=True)
+    print(f"Legacy rescue: {url}/rescue", flush=True)
     return subprocess.call([sys.executable, "-m", "uvicorn", "backend.main:app", "--host", "127.0.0.1", "--port", str(args.port)], cwd=ROOT, env=child_env)
 
 

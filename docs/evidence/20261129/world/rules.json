@@ -1,0 +1,556 @@
+{
+  "recorded_at_utc": "2026-11-29T08:51:20+00:00",
+  "mode": "rules",
+  "model": "deterministic-world-rules",
+  "game_id": "e69b7ee7-fd0e-400b-978a-1d5db7b8b480",
+  "design_input": "用一块木板和一块帆布做一面能搬动的矮屏风。",
+  "escort_input": "薇拉，请带证人从后巷离开。",
+  "created_item": {
+    "name": "工坊屏风",
+    "description": "用木板支撑的帆布挡面。",
+    "materials": [
+      {
+        "material_id": "wood",
+        "quantity": 1
+      },
+      {
+        "material_id": "canvas",
+        "quantity": 1
+      }
+    ],
+    "shape": "rect",
+    "width": 2.0,
+    "height": 1.0,
+    "movable": true,
+    "blocks_sight": true,
+    "object_id": "033130ea-1c50-45a5-bf25-5e674e26acc1",
+    "location": "inventory",
+    "x": null,
+    "y": null
+  },
+  "second_design": null,
+  "steps": {
+    "misplaced": {
+      "revision": 2,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": false,
+        "blocker_id": null
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 4.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    },
+    "asked_unblocked": {
+      "revision": 3,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": false,
+        "blocker_id": null
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 4.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "REJECTED",
+      "reason_code": "GUARD_CAN_SEE"
+    },
+    "blocked": {
+      "revision": 4,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": true,
+        "blocker_id": "033130ea-1c50-45a5-bf25-5e674e26acc1"
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 3.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    },
+    "picked_up": {
+      "revision": 5,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": false,
+        "blocker_id": null
+      },
+      "placement": {
+        "location": "inventory",
+        "x": null,
+        "y": null
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    },
+    "asked_after_removal": {
+      "revision": 6,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": false,
+        "blocker_id": null
+      },
+      "placement": {
+        "location": "inventory",
+        "x": null,
+        "y": null
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "REJECTED",
+      "reason_code": "GUARD_CAN_SEE"
+    },
+    "replaced": {
+      "revision": 7,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": true,
+        "blocker_id": "033130ea-1c50-45a5-bf25-5e674e26acc1"
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 3.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    },
+    "asked_after_replacing": {
+      "revision": 8,
+      "game_status": "WON",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": true,
+        "blocker_id": "033130ea-1c50-45a5-bf25-5e674e26acc1"
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 3.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "witness": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    }
+  },
+  "decision_count": 10,
+  "provider_call_count": 0,
+  "decisions": [
+    {
+      "action": "craft",
+      "request_id": "033130ea-1c50-45a5-bf25-5e674e26acc1",
+      "revision": 1,
+      "player_input": "用一块木板和一块帆布做一面能搬动的矮屏风。",
+      "elapsed_ms": 125,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "「工坊屏风」已制作并放入物品栏。",
+      "npc_dialogue": null
+    },
+    {
+      "action": "talk",
+      "request_id": "c27f2de1-116a-41e9-9bbb-d97b8900a6b3",
+      "revision": 3,
+      "player_input": "薇拉，请带证人从后巷离开。",
+      "elapsed_ms": 47,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "REJECTED",
+      "reason_code": "GUARD_CAN_SEE",
+      "fact": "雷恩仍看得见后巷出口，薇拉没有移动证人。",
+      "npc_dialogue": "出口还在雷恩眼皮底下，这时候不能走。"
+    },
+    {
+      "action": "talk",
+      "request_id": "6f030eac-b0e2-4eb6-9e54-7e91c659bfe3",
+      "revision": 6,
+      "player_input": "薇拉，请带证人从后巷离开。",
+      "elapsed_ms": 32,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "REJECTED",
+      "reason_code": "GUARD_CAN_SEE",
+      "fact": "雷恩仍看得见后巷出口，薇拉没有移动证人。",
+      "npc_dialogue": "出口还在雷恩眼皮底下，这时候不能走。"
+    },
+    {
+      "action": "talk",
+      "request_id": "999500e0-285b-4541-b95b-b39fbaff8d3c",
+      "revision": 8,
+      "player_input": "薇拉，请带证人从后巷离开。",
+      "elapsed_ms": 47,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "雷恩的视线被挡住。薇拉已从后巷将证人带到出口，营救成功。",
+      "npc_dialogue": "走，就趁现在。"
+    },
+    {
+      "action": "craft",
+      "request_id": "30f4f252-6248-4253-b680-e8d9a8838f80",
+      "revision": 3,
+      "player_input": "做一张镂空的麻绳网。",
+      "elapsed_ms": 31,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "「绳网」已制作并放入物品栏。",
+      "npc_dialogue": null
+    },
+    {
+      "action": "craft",
+      "request_id": "a345fc71-1bb5-4e84-be71-967c72e83190",
+      "revision": 5,
+      "player_input": "用木板做成圆桶。",
+      "elapsed_ms": 47,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "「木桶」已制作并放入物品栏。",
+      "npc_dialogue": null
+    },
+    {
+      "action": "craft",
+      "request_id": "10f272d3-92fa-4a3c-a8d4-019bbd45b53e",
+      "revision": 9,
+      "player_input": "用木板做一块钉在地上的固定挡板。",
+      "elapsed_ms": 47,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "「工坊屏风」已制作并放入物品栏。",
+      "npc_dialogue": null
+    },
+    {
+      "action": "craft",
+      "request_id": "532097c2-fab2-4f06-9f37-107128cbc48c",
+      "revision": 13,
+      "player_input": "再做一个圆桶。",
+      "elapsed_ms": 46,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "「木桶」已制作并放入物品栏。",
+      "npc_dialogue": null
+    },
+    {
+      "action": "craft",
+      "request_id": "b8c7bc86-5454-435f-8a66-cb092bb7d145",
+      "revision": 14,
+      "player_input": "再做一个圆桶。",
+      "elapsed_ms": 47,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "REJECTED",
+      "reason_code": "INSUFFICIENT_MATERIALS",
+      "fact": "材料不足，工坊没有制作物件。",
+      "npc_dialogue": "材料不够，换个做法吧。"
+    },
+    {
+      "action": "talk",
+      "request_id": "940be3f4-7a9c-42fc-a9ac-7d0797db0c68",
+      "revision": 15,
+      "player_input": "薇拉，请带证人从后巷离开。",
+      "elapsed_ms": 47,
+      "provider": {
+        "mode": "rules",
+        "provider": "local-intent-rules",
+        "model": "deterministic-world-rules",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "CHAT",
+      "reason_code": "NO_ACTION",
+      "fact": "角色没有发起护送，证人仍在后房。",
+      "npc_dialogue": "你想让我做什么？"
+    }
+  ],
+  "checks": [
+    "configured mode is explicit",
+    "new save starts with open sightline",
+    "same create UUID restores the same save",
+    "craft creates and stores a movable opaque instance",
+    "created opaque object begins in inventory",
+    "craft deducts its actual material quantity",
+    "craft deducts its actual material quantity",
+    "same request replays original result",
+    "same request UUID cannot change contents",
+    "misplaced item does not block sight",
+    "same request with visible outlet leaves witness in back room",
+    "moving same object onto guard ray occludes outlet",
+    "picking up same item restores sight",
+    "same request after removal leaves witness in back room",
+    "same request after replacing exact item escorts witness through back exit",
+    "guard stayed at post and Vira moved with witness",
+    "same request replays original result",
+    "finished save can be read with all committed actions",
+    "new action cannot change a finished save",
+    "new saves have fresh materials, no items or history",
+    "different player cannot read an existing save",
+    "different player cannot mutate existing save",
+    "object IDs do not cross saves",
+    "two different actions at the same revision commit only once",
+    "losing concurrent request reports state conflict",
+    "player cannot move through a wall",
+    "player can move to a reachable map position",
+    "porous mesh geometrically crosses line but does not block it",
+    "multiple objects cannot overlap reserved footprints",
+    "full object footprint must lie inside the map",
+    "ellipse is evaluated at its shape and blocks the sightline",
+    "a fixed placed object cannot be returned to inventory",
+    "sightline switches to next obstacle when first blocker is removed",
+    "materials cannot be spent twice",
+    "other NPC cannot escort even with a blocked sightline",
+    "model accounting matches the selected mode"
+  ],
+  "assertions_passed": 36
+}

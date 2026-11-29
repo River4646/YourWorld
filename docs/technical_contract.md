@@ -1,8 +1,8 @@
 # YourWorld 首版技术契约
 
-版本：`1.0`；修订日期：2026-11-08；状态：实施规范，尚不代表已实现或通过测试。
+第 1–9 节定义酒馆完整方案。第 10 节为三回合营救，第 11 节为后巷营救。实际运行范围和验收以对应版本记录为准。
 
-本文规定首版的数据结构、执行规则和 HTTP 行为。项目背景与交付范围见 [主文档](../chronoweaver_ai.md)，评测方法见 [评测规范](benchmark_protocol.md)。模型输出的机器可读类型以 [llm_output.schema.json](llm_output.schema.json) 为准；本文补充其无法表达的权限、事实校验和事务约束。未来的 `backend/schemas.py` 与 `/openapi.json` 必须从本契约实现并校验，不能另起一套字段。
+项目背景与交付范围见 [项目说明](../chronoweaver_ai.md)，评测方法见 [评测规范](benchmark_protocol.md)。酒馆候选输出类型以 [llm_output.schema.json](llm_output.schema.json) 为准，两种营救使用各自的候选输出类型。HTTP 字段定义见对应的 Pydantic 类型和应用生成的 `/openapi.json`。
 
 ## 1. 运行范围与标识
 
@@ -552,4 +552,38 @@ result 包含 action/null、outcome（APPLIED/NO_OP/REJECTED/CHAT）、reason_co
 
 provider 回执包含 mode、provider、实际 model、所有已知 request_ids、model_calls、可核实 prompt/completion tokens、独立提示/规则版本。已知的格式失败尝试编号和用量也保留；任何尝试用量未知时对应合计为null。无真实调用的 stub 元数据明确为 local-intent-rules，调用数/用量0、无提供方编号。页面显示当前模式，模型回执后置。
 
-`MODEL_MODE=maas` 本阶段只为营救提供模型行为；同实例的旧 `/api/v1/interact` 明确返回503说明，不悄悄调用 stub，旧四接口在 stub 模式继续回归。`scripts/start_rescue.py --mode stub|maas --port <本机端口> --env-file <本机文件>` 只通过子进程环境加载已存在配置，不复制/打印密钥、不修改文件。真实 MaaS 试跑仍需队长授权；模拟 HTTPX 响应记录必须标注为协议演练，不得写成真实模型效果。
+`MODEL_MODE=maas` 用于两种营救玩法。酒馆的 `/api/v1/interact` 在 MaaS 模式返回 503，酒馆四个接口使用 stub 模式。`scripts/start_rescue.py --mode stub|maas --port <本机端口> --env-file <本机文件>` 只通过子进程环境加载已有配置。真实 MaaS 试跑须按授权执行，模拟 HTTPX 响应应在记录中标为协议演练。
+
+## 11. 后巷营救（world_v1）
+
+此玩法使用 `/world` 和 `/api/v1/world/`。每局在 MySQL 中独立保存，创建时绑定 `game_id`（UUID）、`player_id` 和模型模式。`player_id` 匹配 `^player_[a-z0-9][a-z0-9_-]{0,55}$`，页面使用 `player_demo_01`。重开时生成新 UUID。酒馆徽章与三回合营救各有自己的数据。
+
+### 11.1 HTTP 接口
+
+接口复用 `X-Demo-Token`。请求、响应及候选输出类型见 [world_schemas.py](../backend/world_schemas.py)。
+
+| 方法与路径 | 请求与结果 |
+| --- | --- |
+| `GET /api/v1/world/config` | 返回 `scenario_version=world_v1`、`mode`、`label`、`model`。服务使用 stub 时公开为 `rules`，使用 MaaS 时公开为 `maas`。 |
+| `POST /api/v1/world/games` | 传 `game_id`、`player_id` 创建一局并返回 201；同局、同玩家和同模式重复创建返回 200 及当前存档。相同 UUID 的异主或异模式创建返回 409 `IDEMPOTENCY_CONFLICT`。 |
+| `GET /api/v1/world/games/{game_id}?player_id={player_id}` | 返回当前模式、局面版本、地图状态、营救结果与最多 20 条操作历史。`player_id` 默认 `player_demo_01`。未知局返回 404，其他玩家的局返回 403，模式不匹配返回 409 `GAME_MODE_MISMATCH`。 |
+| `POST /api/v1/world/actions` | 传 `game_id`、`player_id`、`request_id`（UUID）、`expected_revision` 及表下的动作字段。提交后返回整个局面、`result` 和 `provider`（适用时）。 |
+
+动作字段按 `action` 区分。制作 `craft` 传 `player_input`；移动 `move_player` 传 `x/y`；摆放 `place` 传 `object_id` 与 `x/y`；收回 `pick_up` 传 `object_id`；交谈 `talk` 传 `npc_id` 与 `player_input`。
+
+### 11.2 提交与回执
+
+`workshop_game` 保存局面与版本，`workshop_action_receipt` 按局和请求 ID 保存回执。开局版本为 0，每次首次提交使 `revision` 加一，包括业务条件拒绝、无变化和仅对话。模型调用在提交事务外执行；提交锁定当前局，再核对请求回执、版本和状态后原子写入。版本过期返回 409 `STATE_CONFLICT`；胜利后同版本的新操作返回 409 `GAME_FINISHED`。
+
+同局同 `request_id` 的已提交请求按原请求内容、模式、模型及提示和规则版本校验。匹配时返回原回执并带 `Idempotency-Replayed: true`；不匹配返回 409 `IDEMPOTENCY_CONFLICT`。操作结果中的 `fact` 是已提交的场景事实，`provider` 在制作和交谈时记录实际的模式、模型、已知请求编号和用量。
+
+数据库响应未确认（503 `DEPENDENCY_UNAVAILABLE`）、客户端断线或收到 500 `INTERNAL_ERROR` 时，结果可能已提交。保留原请求体和原 `request_id`，用页面的「确认上次操作」重发原请求以确认结果。
+
+### 11.3 世界状态与模型边界
+
+- 地图坐标范围为 12 × 8。人物与出口使用点坐标，物件和墙体使用外接矩形左上角及宽高。摆放校验边界与占地，移动校验直线路径。
+- 造物候选描述材料、外形（矩形或椭圆）、宽高、可移动性和遮挡属性。运行时检查库存与遮挡面积，提交时一起扣材料并新增物件实例。摆放或收回后重新计算遮挡。
+- 雷恩的视线是从其位置到后巷出口的线段。运行时计算它与墙体及具有遮挡属性的已摆放物件的交点，返回 `blocked` 和最近的 `blocker_id`。薇拉提出后巷护送后，只有视线被挡住时才提交她和证人的移动、营救路线及胜利结果。
+- 此玩法没有三回合限制。状态使用 `ACTIVE`、`WON`，营救路线使用 `NONE`、`BACK_ALLEY`。
+- `craft` 和 `talk` 在真实模式使用 MaaS 产生严格的 `world_v1` JSON 候选；走位和摆放使用场地规则。503 `WORLD_MODEL_UNAVAILABLE`、504 `MODEL_TIMEOUT` 和 502 `MODEL_OUTPUT_INVALID` 均发生在提交前。存档保持原状态，可以重试原请求或修改输入后重新操作。MaaS 失败时保持当前模型模式。
+- 切换本地规则与 MaaS 后，应在新模式创建新局。

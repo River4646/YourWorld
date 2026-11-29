@@ -102,7 +102,7 @@ def parse_json(value):
     return json.loads(value, object_pairs_hook=unique_pairs)
 
 
-def parse_response(response, npc_id, expected_model):
+def response_content(response, expected_model):
     if len(response.content) > 1024 * 1024:
         raise ValueError("Provider response too large")
     envelope = response.json()
@@ -117,8 +117,12 @@ def parse_response(response, npc_id, expected_model):
     message = choices[0].get("message")
     if not isinstance(message, dict) or message.get("role") != "assistant" or not isinstance(message.get("content"), str):
         raise ValueError("Missing assistant JSON content")
-    candidate = validate_candidate(parse_json(message["content"]), npc_id)
-    return candidate, provider_id, actual_model
+    return parse_json(message["content"]), provider_id, actual_model
+
+
+def parse_response(response, npc_id, expected_model):
+    value, provider_id, actual_model = response_content(response, expected_model)
+    return validate_candidate(value, npc_id), provider_id, actual_model
 
 
 def usage_from(response):

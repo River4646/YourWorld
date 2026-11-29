@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YourWorld · 后巷营救</title>
+  <link rel="stylesheet" href="/world.css">
+  <script src="/world.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <strong class="brand">YourWorld</strong>
+      <a href="/rescue">返回对话营救 <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro" aria-labelledby="world-title">
+      <div>
+        <h1 id="world-title">后巷营救</h1>
+        <p>用手边的材料造件物品，挡住雷恩的视线，帮薇拉把证人送出后巷。</p>
+      </div>
+      <p class="mode" id="world-mode">等待连接</p>
+    </section>
+
+    <details class="connection" id="world-connection" open>
+      <summary>连接与存档</summary>
+      <form id="world-connect-form" class="connection-form">
+        <label>演示口令<input id="world-token" type="password" autocomplete="off" required></label>
+        <div class="connection-actions">
+          <button id="world-start" class="primary" type="submit">开局</button>
+          <button id="world-resume" type="button" hidden>读回本局</button>
+        </div>
+      </form>
+      <details class="save-details">
+        <summary>按局编号恢复</summary>
+        <form id="world-load-form" class="connection-form">
+          <label>局编号<input id="world-save-id" autocomplete="off" spellcheck="false" placeholder="输入局编号"></label>
+          <button id="world-load" type="submit">读取</button>
+        </form>
+      </details>
+    </details>
+    <div class="session-bar">
+      <p id="world-notice" role="status">输入演示口令后开局。</p>
+      <div class="session-actions">
+        <button id="world-retry" type="button" hidden>确认上次操作</button>
+        <button id="world-restart" type="button" hidden>重开</button>
+      </div>
+    </div>
+
+    <div class="play-layout">
+      <div class="scene">
+        <section class="map-panel" aria-labelledby="map-title">
+          <div class="map-header">
+            <div><h2 id="map-title">酒馆与后巷</h2><p id="witness-status">证人在酒馆里等候。</p></div>
+            <p id="sight-status" class="sight-status">等待开局</p>
+          </div>
+          <div id="world-board" class="board" tabindex="0" role="group" aria-label="地点地图" aria-describedby="map-help" aria-disabled="true">
+            <div id="map-walls" class="map-layer" aria-hidden="true"></div>
+            <div id="map-sight" class="map-layer" aria-hidden="true"></div>
+            <div id="map-objects" class="map-layer" aria-hidden="true"></div>
+            <div id="map-actors" class="map-layer" aria-hidden="true"></div>
+            <div id="map-preview" class="map-preview" aria-hidden="true" hidden></div>
+            <div id="map-idle" class="map-idle">开局后查看地图</div>
+          </div>
+          <div class="map-footer">
+            <p id="map-help">点地图移动角色。选中物件后，可点地图摆放。</p>
+          </div>
+        </section>
+        <section class="journal" aria-labelledby="journal-title">
+          <h2 id="journal-title">刚刚发生</h2>
+          <p id="journal-empty">本局行动会记在这里。</p>
+          <ol id="world-history"></ol>
+        </section>
+      </div>
+
+      <div class="tools">
+        <section class="tool-card" aria-labelledby="craft-title">
+          <h2 id="craft-title">造物</h2>
+          <ul class="materials" id="world-materials" aria-label="剩余材料"><li>开局后显示材料</li></ul>
+          <form id="world-craft-form">
+            <label for="world-idea">你想做什么？</label>
+            <textarea id="world-idea" maxlength="1000" rows="2" placeholder="用自己的话描述构想，可以写上材料、形状和用途。" required disabled></textarea>
+            <button id="world-craft" class="primary" type="submit" disabled>生成物件</button>
+          </form>
+        </section>
+        <section class="tool-card" aria-labelledby="object-title">
+          <h2 id="object-title">物件</h2>
+          <p class="hint" id="object-empty">造好后，选一件物品在地图上摆放。</p>
+          <ul id="world-objects" class="object-list"></ul>
+          <div class="object-tools" id="object-tools" hidden>
+            <button id="world-map-focus" type="button">去地图摆放</button>
+            <button id="world-pick" type="button" hidden>收回背包</button>
+            <button id="world-deselect" type="button">退出摆放</button>
+          </div>
+        </section>
+        <section class="tool-card" aria-labelledby="talk-title">
+          <h2 id="talk-title">与薇拉交谈</h2>
+          <p class="hint">她会看后巷是否安全，再决定是否护送证人。</p>
+          <form id="world-talk-form">
+            <label class="sr-only" for="world-dialogue">你想对薇拉说什么？</label>
+            <textarea id="world-dialogue" maxlength="1000" rows="2" placeholder="说说你想请她做什么。" required disabled></textarea>
+            <button id="world-talk" class="primary" type="submit" disabled>说给薇拉听</button>
+          </form>
+          <div id="world-reply" class="reply" aria-live="polite" hidden></div>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

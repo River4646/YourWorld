@@ -152,4 +152,7 @@ async def stylesheet():
 
 
 from backend.rescue_routes import install as install_rescue
+from backend.world_routes import install as install_world
+
 install_rescue(app, access, ERRORS)
+install_world(app, access, ERRORS)
