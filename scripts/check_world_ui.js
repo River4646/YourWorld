@@ -6,6 +6,7 @@ const vm = require("node:vm");
 const { randomUUID } = require("node:crypto");
 
 const source = fs.readFileSync(path.join(__dirname, "..", "frontend", "world.js"), "utf8");
+const lastGameKey = "yourworld.world.lastGame";
 const pendingKey = "yourworld.world.pending";
 
 function storage() {
@@ -17,21 +18,25 @@ function storage() {
   };
 }
 
-function environment(fetch) {
+function environment(fetch, { localPlay = false, lastGame } = {}) {
   const elements = new Map();
   const element = id => {
     if (!elements.has(id)) {
       elements.set(id, {
         value: "", dataset: {}, style: { setProperty() {} }, classList: { toggle() {} },
-        addEventListener() {}, replaceChildren() {}, setAttribute() {}, querySelectorAll: () => [],
+        disabled: false, required: id === "world-token", listeners: {},
+        addEventListener(type, handler) { this.listeners[type] = handler; },
+        replaceChildren() {}, setAttribute() {}, querySelectorAll: () => [],
       });
     }
     return elements.get(id);
   };
   const window = { localStorage: storage(), sessionStorage: storage() };
-  const context = vm.createContext({ document: { getElementById: element }, window, fetch });
+  if (lastGame) window.localStorage.setItem(lastGameKey, JSON.stringify(lastGame));
+  const document = { getElementById: element, body: { dataset: localPlay ? { localPlay: "true" } : {} } };
+  const context = vm.createContext({ document, window, fetch, crypto: { randomUUID } });
   vm.runInContext(source, context, { filename: "frontend/world.js" });
-  element("world-token").value = "test-only";
+  if (!localPlay) element("world-token").value = "test-only";
   context.gameId = randomUUID();
   const run = code => vm.runInContext(code, context);
   run(`game = {game_id: gameId, revision: 0, game_status: "ACTIVE", state: {objects: []}};
@@ -80,7 +85,40 @@ async function main() {
     assert.equal(bodies[0], bodies[1]);
     assert.equal(app.window.sessionStorage.getItem(pendingKey), null);
   }
-  console.log(JSON.stringify({passed: true, cases: 6, kind: "world.js VM with scripted HTTP outcomes"}));
+
+  for (const localPlay of [false, true]) {
+    const requests = [];
+    const savedGame = randomUUID();
+    const app = environment(async (url, options) => {
+      requests.push({ url, ...options });
+      return response(200, url.endsWith("/config") ? {label: "规则试玩"} : {});
+    }, { localPlay, lastGame: savedGame });
+    app.run("render = () => {}");
+    const tokenInput = app.element("world-token");
+    assert.equal(tokenInput.disabled, localPlay);
+    assert.equal(tokenInput.required, true);
+    assert.equal(tokenInput.value, localPlay ? "" : "test-only");
+    assert.equal(app.element("world-resume").hidden, false);
+    assert.ok(tokenInput.disabled || tokenInput.value, "required validation must permit the form submission");
+    app.element("world-connect-form").listeners.submit({preventDefault() {}});
+    await new Promise(resolve => setImmediate(resolve));
+    assert.deepEqual(requests.map(({ url, method }) => [url, method]), [
+      ["/api/v1/world/config", "GET"], ["/api/v1/world/games", "POST"],
+    ]);
+    assert.match(app.element("world-notice").textContent, /已开局/);
+    if (localPlay) {
+      app.element("world-resume").listeners.click();
+      await new Promise(resolve => setImmediate(resolve));
+      assert.equal(requests.at(-1).url, `/api/v1/world/games/${savedGame}?player_id=player_demo_01`);
+      assert.match(app.element("world-notice").textContent, /已读回本局/);
+    }
+    for (const { headers, mode } of requests) {
+      assert.equal(mode, "same-origin");
+      assert.equal(headers["X-YourWorld-Local-Play"], localPlay ? "1" : undefined);
+      assert.equal(headers["X-Demo-Token"], localPlay ? undefined : "test-only");
+    }
+  }
+  console.log(JSON.stringify({passed: true, cases: 8, kind: "world.js VM with scripted HTTP outcomes"}));
 }
 
 main().catch(error => { console.error(error); process.exitCode = 1; });

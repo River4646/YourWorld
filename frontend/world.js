@@ -7,6 +7,8 @@ const pendingKey = "yourworld.world.pending";
 const uuidPattern = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const modelFailuresBeforeCommit = new Set(["MODEL_TIMEOUT", "MODEL_OUTPUT_INVALID", "WORLD_MODEL_UNAVAILABLE"]);
 const el = id => document.getElementById(id);
+const localPlay = document.body.dataset.localPlay === "true";
+const token = el("world-token");
 const board = el("world-board");
 const preview = el("map-preview");
 const actorNames = {
@@ -250,9 +252,9 @@ function render(data, selectId = null) {
 }
 
 async function api(path, body) {
-  const headers = { "X-Demo-Token": el("world-token").value };
+  const headers = localPlay ? { "X-YourWorld-Local-Play": "1" } : { "X-Demo-Token": token.value };
   if (body) headers["Content-Type"] = "application/json";
-  const response = await fetch(apiRoot + path, { method: body ? "POST" : "GET", headers, body: body ? JSON.stringify(body) : undefined });
+  const response = await fetch(apiRoot + path, { method: body ? "POST" : "GET", mode: "same-origin", headers, body: body ? JSON.stringify(body) : undefined });
   const data = await response.json();
   if (!response.ok) {
     throw Object.assign(new Error(data.error?.message || "请求未完成。"), {
@@ -264,7 +266,7 @@ async function api(path, body) {
 
 async function loadMode() {
   mode = await api("/config");
-  el("world-mode").textContent = mode.label;
+  el("world-mode").textContent = localPlay ? `本机试玩 · ${mode.label}` : mode.label;
 }
 
 function gamePath(id) {
@@ -272,9 +274,9 @@ function gamePath(id) {
 }
 
 function tokenReady() {
-  if (el("world-token").value) return true;
+  if (localPlay || token.value) return true;
   el("world-connection").open = true;
-  el("world-token").focus();
+  token.focus();
   say("请输入演示口令。");
   return false;
 }
@@ -429,6 +431,11 @@ el("world-talk-form").addEventListener("submit", event => {
 });
 
 if (lastGame) el("world-save-id").value = lastGame;
-if (pending) say("发现未确认的操作。输入演示口令，再点“确认上次操作”。");
-else if (lastGame) say("发现上一局。输入演示口令后可读回本局。");
+if (localPlay) {
+  token.disabled = true;
+  el("world-mode").textContent = "本机试玩";
+}
+if (pending) say(localPlay ? "发现未确认的操作。点“确认上次操作”继续。" : "发现未确认的操作。输入演示口令，再点“确认上次操作”。");
+else if (lastGame) say(localPlay ? "发现上一局，可直接读回存档。" : "发现上一局。输入演示口令后可读回本局。");
+else if (localPlay) say("可以直接开局或读取存档。");
 renderControls();

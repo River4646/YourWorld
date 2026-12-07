@@ -552,7 +552,7 @@ result 包含 action/null、outcome（APPLIED/NO_OP/REJECTED/CHAT）、reason_co
 
 provider 回执包含 mode、provider、实际 model、所有已知 request_ids、model_calls、可核实 prompt/completion tokens、独立提示/规则版本。已知的格式失败尝试编号和用量也保留；任何尝试用量未知时对应合计为null。无真实调用的 stub 元数据明确为 local-intent-rules，调用数/用量0、无提供方编号。页面显示当前模式，模型回执后置。
 
-`MODEL_MODE=maas` 用于两种营救玩法。酒馆的 `/api/v1/interact` 在 MaaS 模式返回 503，酒馆四个接口使用 stub 模式。`scripts/start_rescue.py --mode stub|maas --port <本机端口> --env-file <本机文件>` 只通过子进程环境加载已有配置。真实 MaaS 试跑须按授权执行，模拟 HTTPX 响应应在记录中标为协议演练。
+`MODEL_MODE=maas` 用于两种营救玩法。酒馆的 `/api/v1/interact` 在 MaaS 模式返回 503，酒馆四个接口使用 stub 模式。`scripts/start_rescue.py --mode stub|maas --port <本机端口> --env-file <本机文件>` 只在本机启动进程的环境中加载已有配置。真实 MaaS 试跑须按授权执行，模拟 HTTPX 响应应在记录中标为协议演练。
 
 ## 11. 后巷营救（world_v1）
 
@@ -561,6 +561,8 @@ provider 回执包含 mode、provider、实际 model、所有已知 request_ids�
 ### 11.1 HTTP 接口
 
 接口复用 `X-Demo-Token`。请求、响应及候选输出类型见 [world_schemas.py](../backend/world_schemas.py)。
+
+Python 本机启动器显式传入 `--local-play` 时，可在 `local/demo` 模式通过启动器给出的 `http://127.0.0.1:<端口>/world` 免输口令。启动器只监听 IPv4 回环并关闭代理头解析。页面与接口检查连接、监听端口和精确 Host，拒绝带转发头或第三方 Origin 的本机试玩请求。页面发出 `X-YourWorld-Local-Play: 1`，POST 还必须带精确的同源 Origin。Docker、常规启动、旧关卡和管理员操作继续走原有鉴权。
 
 | 方法与路径 | 请求与结果 |
 | --- | --- |
