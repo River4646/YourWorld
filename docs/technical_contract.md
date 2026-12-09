@@ -4,6 +4,8 @@
 
 本文规定首版的数据结构、执行规则和 HTTP 行为。项目背景与交付范围见 [主文档](../chronoweaver_ai.md)，评测方法见 [评测规范](benchmark_protocol.md)。模型输出的机器可读类型以 [llm_output.schema.json](llm_output.schema.json) 为准；本文补充其无法表达的权限、事实校验和事务约束。未来的 `backend/schemas.py` 与 `/openapi.json` 必须从本契约实现并校验，不能另起一套字段。
 
+本文保留酒馆 v1 字段与兼容性约束。记忆库的产品边界和待实现的接入方式见[开发交接](npc_event_memory.md)。下列玩法与缓存条款按涉及的既有路径执行，初赛交付依据[记忆库验收](acceptance_checklist.md)。
+
 ## 1. 运行范围与标识
 
 - 首版使用 Python 3.12、MySQL 8.0、Redis 兼容基础命令、FastAPI、Pydantic 2 与 SQLAlchemy 2 + PyMySQL。同步数据库短事务在线程池执行，每项任务独立 Session；异步模型请求不能占用数据库事务。具体依赖和镜像版本在首次实际构建时锁定并随构建产物归档。
