@@ -83,7 +83,8 @@ function Write-YourWorldConfig {
     $temporary = $Path + '.new-' + [Guid]::NewGuid().ToString('N')
     try {
         [IO.File]::WriteAllBytes($temporary, $bytes)
-        [IO.File]::Replace($temporary, $Path, $null)
+        # Windows PowerShell 5.1 coerces $null to an empty backup path for this overload.
+        [IO.File]::Replace($temporary, $Path, [System.Management.Automation.Language.NullString]::Value)
     } finally {
         if ([IO.File]::Exists($temporary)) { [IO.File]::Delete($temporary) }
     }
