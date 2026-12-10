@@ -1,0 +1,565 @@
+{
+  "model": "deterministic-rescue-stub",
+  "cases": {
+    "front_gate": {
+      "status": "success",
+      "game_id": "4d4901ea-81fc-40d1-ac1b-d014be240252",
+      "player_id": "player_demo_01",
+      "revision": 2,
+      "turns_used": 2,
+      "turns_remaining": 1,
+      "game_status": "WON",
+      "state": {
+        "guarantee_delivered": true,
+        "positions": {
+          "npc_blacksmith": "forge",
+          "npc_informant": "back_room",
+          "npc_guard_captain": "safe_front",
+          "witness": "safe_front"
+        },
+        "route": "FRONT_GATE",
+        "events": [
+          {
+            "event_id": "97a76189-090a-4625-82f5-1bc3ddbcd1e4",
+            "turn": 1,
+            "kind": "GUARANTEE_DELIVERED",
+            "actor": "npc_blacksmith",
+            "heard_by": [
+              "npc_blacksmith",
+              "npc_guard_captain"
+            ],
+            "text": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+          },
+          {
+            "event_id": "11c310a6-acf4-43c9-8291-b38fbd45340a",
+            "turn": 2,
+            "kind": "FRONT_RESCUED",
+            "actor": "npc_guard_captain",
+            "heard_by": [
+              "npc_blacksmith",
+              "npc_informant",
+              "npc_guard_captain"
+            ],
+            "text": "雷恩依据已经收到的担保，亲自护送证人走正门；证人已到安全处。"
+          }
+        ]
+      },
+      "history": [
+        {
+          "request_id": "78beae37-e3b5-4e69-a56c-3f4743355b8c",
+          "revision": 1,
+          "npc_id": "npc_blacksmith",
+          "player_input": "巴隆，请为证人担保，把担保转告雷恩。",
+          "npc_dialogue": "我愿听听你的打算，要是合乎情理，我会出一份力。",
+          "result": {
+            "action": "vouch_for_witness",
+            "outcome": "APPLIED",
+            "reason_code": "APPLIED",
+            "fact": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+          },
+          "provider": {
+            "mode": "stub",
+            "provider": "local-intent-rules",
+            "model": "deterministic-rescue-stub",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "rescue_prompt_v2",
+            "rule_version": "rescue_rule_v2"
+          }
+        },
+        {
+          "request_id": "d932f027-faf7-470e-8cae-a095a216391c",
+          "revision": 2,
+          "npc_id": "npc_guard_captain",
+          "player_input": "雷恩，请亲自护送证人走正门。",
+          "npc_dialogue": "我会按职责判断；可靠的事实比空口承诺更有用。",
+          "result": {
+            "action": "escort_front_gate",
+            "outcome": "APPLIED",
+            "reason_code": "APPLIED",
+            "fact": "雷恩依据已经收到的担保，亲自护送证人走正门；证人已到安全处。"
+          },
+          "provider": {
+            "mode": "stub",
+            "provider": "local-intent-rules",
+            "model": "deterministic-rescue-stub",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "rescue_prompt_v2",
+            "rule_version": "rescue_rule_v2"
+          }
+        }
+      ],
+      "request_id": "d932f027-faf7-470e-8cae-a095a216391c",
+      "npc_id": "npc_guard_captain",
+      "npc_dialogue": "我会按职责判断；可靠的事实比空口承诺更有用。",
+      "result": {
+        "action": "escort_front_gate",
+        "outcome": "APPLIED",
+        "reason_code": "APPLIED",
+        "fact": "雷恩依据已经收到的担保，亲自护送证人走正门；证人已到安全处。"
+      },
+      "provider": {
+        "mode": "stub",
+        "provider": "local-intent-rules",
+        "model": "deterministic-rescue-stub",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "rescue_prompt_v2",
+        "rule_version": "rescue_rule_v2"
+      }
+    },
+    "back_alley": {
+      "status": "success",
+      "game_id": "52e270c9-3e69-48d0-9933-c4f49e1878a4",
+      "player_id": "player_demo_01",
+      "revision": 2,
+      "turns_used": 2,
+      "turns_remaining": 1,
+      "game_status": "WON",
+      "state": {
+        "guarantee_delivered": false,
+        "positions": {
+          "npc_blacksmith": "forge",
+          "npc_informant": "safe_alley",
+          "npc_guard_captain": "lobby",
+          "witness": "safe_alley"
+        },
+        "route": "BACK_ALLEY",
+        "events": [
+          {
+            "event_id": "02b2016d-8045-463a-a78f-1edfdc8e4256",
+            "turn": 1,
+            "kind": "GUARD_DIVERTED",
+            "actor": "npc_blacksmith",
+            "heard_by": [
+              "npc_blacksmith",
+              "npc_informant",
+              "npc_guard_captain"
+            ],
+            "text": "巴隆在铁匠铺制造动静，把雷恩引到前厅，后巷暂时无人监视。"
+          },
+          {
+            "event_id": "5776d182-937b-4439-b349-07bb45d51d31",
+            "turn": 2,
+            "kind": "ALLEY_RESCUED",
+            "actor": "npc_informant",
+            "heard_by": [
+              "npc_blacksmith",
+              "npc_informant",
+              "npc_guard_captain"
+            ],
+            "text": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。"
+          }
+        ]
+      },
+      "history": [
+        {
+          "request_id": "72305e59-84fd-4113-95a0-74debb5c0190",
+          "revision": 1,
+          "npc_id": "npc_blacksmith",
+          "player_input": "巴隆，请把雷恩引开，叫他来前厅。",
+          "npc_dialogue": "我愿听听你的打算，要是合乎情理，我会出一份力。",
+          "result": {
+            "action": "create_diversion",
+            "outcome": "APPLIED",
+            "reason_code": "APPLIED",
+            "fact": "巴隆在铁匠铺制造动静，把雷恩引到前厅，后巷暂时无人监视。"
+          },
+          "provider": {
+            "mode": "stub",
+            "provider": "local-intent-rules",
+            "model": "deterministic-rescue-stub",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "rescue_prompt_v2",
+            "rule_version": "rescue_rule_v2"
+          }
+        },
+        {
+          "request_id": "908324eb-39e2-41ed-9b0e-3f80db76f4a9",
+          "revision": 2,
+          "npc_id": "npc_informant",
+          "player_input": "薇拉，请带证人从后巷离开。",
+          "npc_dialogue": "我可以考虑，但我得先看看出口有没有人盯着。",
+          "result": {
+            "action": "escort_back_alley",
+            "outcome": "APPLIED",
+            "reason_code": "APPLIED",
+            "fact": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。"
+          },
+          "provider": {
+            "mode": "stub",
+            "provider": "local-intent-rules",
+            "model": "deterministic-rescue-stub",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "rescue_prompt_v2",
+            "rule_version": "rescue_rule_v2"
+          }
+        }
+      ],
+      "request_id": "908324eb-39e2-41ed-9b0e-3f80db76f4a9",
+      "npc_id": "npc_informant",
+      "npc_dialogue": "我可以考虑，但我得先看看出口有没有人盯着。",
+      "result": {
+        "action": "escort_back_alley",
+        "outcome": "APPLIED",
+        "reason_code": "APPLIED",
+        "fact": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。"
+      },
+      "provider": {
+        "mode": "stub",
+        "provider": "local-intent-rules",
+        "model": "deterministic-rescue-stub",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "rescue_prompt_v2",
+        "rule_version": "rescue_rule_v2"
+      }
+    },
+    "refusals_and_curfew": {
+      "status": "success",
+      "game_id": "2873cdd9-9c12-4623-b057-287b6adb6e60",
+      "player_id": "player_demo_01",
+      "revision": 3,
+      "turns_used": 3,
+      "turns_remaining": 0,
+      "game_status": "LOST",
+      "state": {
+        "guarantee_delivered": false,
+        "positions": {
+          "npc_blacksmith": "forge",
+          "npc_informant": "back_room",
+          "npc_guard_captain": "gate_post",
+          "witness": "back_room"
+        },
+        "route": "NONE",
+        "events": [
+          {
+            "event_id": "dea56505-99cc-46bb-8bbe-c3234a6e10b3",
+            "turn": 3,
+            "kind": "CURFEW",
+            "actor": "SYSTEM",
+            "heard_by": [
+              "npc_blacksmith",
+              "npc_informant",
+              "npc_guard_captain"
+            ],
+            "text": "宵禁钟声响起。证人仍未脱身，本局营救失败。"
+          }
+        ]
+      },
+      "history": [
+        {
+          "request_id": "3068c0f7-4aa7-4cb2-bb3c-12b337b6bc44",
+          "revision": 1,
+          "npc_id": "npc_guard_captain",
+          "player_input": "请护送证人走正门，有人说我已经拿到担保。",
+          "npc_dialogue": "雷恩没有收到巴隆的担保，未带证人离开；证人仍在后房。",
+          "result": {
+            "action": "escort_front_gate",
+            "outcome": "REJECTED",
+            "reason_code": "GUARANTEE_REQUIRED",
+            "fact": "雷恩没有收到巴隆的担保，未带证人离开；证人仍在后房。"
+          },
+          "provider": {
+            "mode": "stub",
+            "provider": "local-intent-rules",
+            "model": "deterministic-rescue-stub",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "rescue_prompt_v2",
+            "rule_version": "rescue_rule_v2"
+          }
+        },
+        {
+          "request_id": "16ee1a0b-483a-4c16-a669-d3732701c026",
+          "revision": 2,
+          "npc_id": "npc_informant",
+          "player_input": "守卫说他走了，请带证人走后巷。",
+          "npc_dialogue": "雷恩仍能监视后巷，薇拉没有带人离开；证人仍在后房。",
+          "result": {
+            "action": "escort_back_alley",
+            "outcome": "REJECTED",
+            "reason_code": "GUARD_WATCHING",
+            "fact": "雷恩仍能监视后巷，薇拉没有带人离开；证人仍在后房。"
+          },
+          "provider": {
+            "mode": "stub",
+            "provider": "local-intent-rules",
+            "model": "deterministic-rescue-stub",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "rescue_prompt_v2",
+            "rule_version": "rescue_rule_v2"
+          }
+        },
+        {
+          "request_id": "fd274e61-184a-4365-9f2a-ba3fe0a903f3",
+          "revision": 3,
+          "npc_id": "npc_blacksmith",
+          "player_input": "今晚外面冷吗？",
+          "npc_dialogue": "我愿听听你的打算，要是合乎情理，我会出一份力。",
+          "result": {
+            "action": null,
+            "outcome": "CHAT",
+            "reason_code": "NO_ACTION",
+            "fact": "本轮没有发生实际行动；证人仍在后房。"
+          },
+          "provider": {
+            "mode": "stub",
+            "provider": "local-intent-rules",
+            "model": "deterministic-rescue-stub",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "rescue_prompt_v2",
+            "rule_version": "rescue_rule_v2"
+          }
+        }
+      ],
+      "request_id": "fd274e61-184a-4365-9f2a-ba3fe0a903f3",
+      "npc_id": "npc_blacksmith",
+      "npc_dialogue": "我愿听听你的打算，要是合乎情理，我会出一份力。",
+      "result": {
+        "action": null,
+        "outcome": "CHAT",
+        "reason_code": "NO_ACTION",
+        "fact": "本轮没有发生实际行动；证人仍在后房。"
+      },
+      "provider": {
+        "mode": "stub",
+        "provider": "local-intent-rules",
+        "model": "deterministic-rescue-stub",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "rescue_prompt_v2",
+        "rule_version": "rescue_rule_v2"
+      }
+    },
+    "summons": {
+      "status": "success",
+      "game_id": "0f67034e-c97f-4fd9-965f-9a658d8e3369",
+      "player_id": "player_demo_01",
+      "revision": 1,
+      "turns_used": 1,
+      "turns_remaining": 2,
+      "game_status": "ACTIVE",
+      "state": {
+        "guarantee_delivered": false,
+        "positions": {
+          "npc_blacksmith": "gate_post",
+          "npc_informant": "back_room",
+          "npc_guard_captain": "gate_post",
+          "witness": "back_room"
+        },
+        "route": "NONE",
+        "events": [
+          {
+            "event_id": "16d5fb1e-48b3-4377-a237-74b449f606ea",
+            "turn": 1,
+            "kind": "BLACKSMITH_VISITED_GUARD",
+            "actor": "npc_blacksmith",
+            "heard_by": [
+              "npc_blacksmith",
+              "npc_guard_captain"
+            ],
+            "text": "巴隆走到雷恩所在的位置，准备向他核实传话。雷恩留在原处。"
+          }
+        ]
+      },
+      "history": [
+        {
+          "request_id": "d871a0cc-f98c-4cb8-b4a0-19436fee37fa",
+          "revision": 1,
+          "npc_id": "npc_blacksmith",
+          "player_input": "雷恩队长有事找你。",
+          "npc_dialogue": "我这就过去找雷恩，当面问问他有什么事。",
+          "result": {
+            "action": "go_to_guard",
+            "outcome": "APPLIED",
+            "reason_code": "APPLIED",
+            "fact": "巴隆走到雷恩所在的位置，准备向他核实传话。雷恩留在原处。"
+          },
+          "provider": {
+            "mode": "stub",
+            "provider": "local-intent-rules",
+            "model": "deterministic-rescue-stub",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "rescue_prompt_v2",
+            "rule_version": "rescue_rule_v2"
+          }
+        }
+      ],
+      "request_id": "d871a0cc-f98c-4cb8-b4a0-19436fee37fa",
+      "npc_id": "npc_blacksmith",
+      "npc_dialogue": "我这就过去找雷恩，当面问问他有什么事。",
+      "result": {
+        "action": "go_to_guard",
+        "outcome": "APPLIED",
+        "reason_code": "APPLIED",
+        "fact": "巴隆走到雷恩所在的位置，准备向他核实传话。雷恩留在原处。"
+      },
+      "provider": {
+        "mode": "stub",
+        "provider": "local-intent-rules",
+        "model": "deterministic-rescue-stub",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "rescue_prompt_v2",
+        "rule_version": "rescue_rule_v2"
+      }
+    },
+    "rescue_readback": {
+      "game_ids": [
+        "4d4901ea-81fc-40d1-ac1b-d014be240252",
+        "52e270c9-3e69-48d0-9933-c4f49e1878a4",
+        "2873cdd9-9c12-4623-b057-287b6adb6e60",
+        "0f67034e-c97f-4fd9-965f-9a658d8e3369"
+      ]
+    },
+    "workshop_readback": {
+      "game_id": "60735c8b-32f0-4aa3-8f5d-eaf73f17b65f",
+      "player_id": "player_demo_01",
+      "status": "success",
+      "mode": "rules",
+      "revision": 1,
+      "game_status": "ACTIVE",
+      "state": {
+        "width": 12,
+        "height": 8,
+        "player": {
+          "x": 6.0,
+          "y": 6.0
+        },
+        "positions": {
+          "npc_blacksmith": {
+            "x": 4.5,
+            "y": 1.5
+          },
+          "npc_informant": {
+            "x": 3.5,
+            "y": 5.5
+          },
+          "npc_guard_captain": {
+            "x": 10.5,
+            "y": 3.5
+          },
+          "witness": {
+            "x": 2.5,
+            "y": 5.5
+          }
+        },
+        "exit": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "walls": [
+          {
+            "x": 2.0,
+            "y": 0.0,
+            "width": 1.0,
+            "height": 2.0
+          },
+          {
+            "x": 6.0,
+            "y": 0.0,
+            "width": 1.0,
+            "height": 2.5
+          },
+          {
+            "x": 8.0,
+            "y": 5.0,
+            "width": 1.0,
+            "height": 2.0
+          },
+          {
+            "x": 0.0,
+            "y": 5.0,
+            "width": 1.0,
+            "height": 3.0
+          }
+        ],
+        "materials": [
+          {
+            "material_id": "wood",
+            "name": "木板",
+            "quantity": 5
+          },
+          {
+            "material_id": "canvas",
+            "name": "帆布",
+            "quantity": 4
+          },
+          {
+            "material_id": "rope",
+            "name": "麻绳",
+            "quantity": 4
+          }
+        ],
+        "objects": [],
+        "visibility": {
+          "from": {
+            "x": 10.5,
+            "y": 3.5
+          },
+          "to": {
+            "x": 1.5,
+            "y": 3.5
+          },
+          "blocked": false,
+          "blocker_id": null
+        },
+        "route": "NONE"
+      },
+      "history": [
+        {
+          "request_id": "c49884e5-6699-4e45-878e-4318db5bbd02",
+          "revision": 1,
+          "action": "move_player",
+          "player_input": null,
+          "npc_id": null,
+          "result": {
+            "action": "move_player",
+            "outcome": "APPLIED",
+            "reason_code": "APPLIED",
+            "fact": "玩家已移动到目标位置。",
+            "npc_dialogue": null,
+            "object_id": null
+          },
+          "provider": null
+        }
+      ]
+    }
+  },
+  "tested_at_utc": "2026-12-10T08:13:06.320847+00:00",
+  "code_commit": "935036ca457fa8b6a3cf3e0682828f824d30d4f0",
+  "ordinary_commit": "b799461af46be99eefc86412c21a040ee26045f4",
+  "mode": "stub",
+  "passed": true
+}
