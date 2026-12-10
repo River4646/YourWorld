@@ -36,9 +36,9 @@
 .\.venv\Scripts\python.exe scripts\start_rescue.py --mode stub
 ```
 
-本机开发服务默认使用端口 `8092`。可访问 [后巷营救](http://127.0.0.1:8092/world)、[三回合营救](http://127.0.0.1:8092/rescue) 和 [酒馆徽章](http://127.0.0.1:8092/)，演示口令存于本机 `.env` 的 `DEMO_ACCESS_TOKEN`。使用已配置的 MaaS Key 时，可在营救玩法上选 `--mode maas`。
+本机开发服务默认使用端口 `8092`。默认试玩地址为 [三回合营救](http://127.0.0.1:8092/rescue)，也可从同一服务进入[酒馆徽章](http://127.0.0.1:8092/)。演示口令存于本机 `.env` 的 `DEMO_ACCESS_TOKEN`。使用已配置的 MaaS Key 时，可在营救玩法上选 `--mode maas`。
 
-在自己电脑上试玩后巷营救时，可给 Python 启动命令加上 `--local-play`，打开启动窗口给出的 `http://127.0.0.1:<端口>/world` 就能直接开局、读档。三回合营救、酒馆和 Docker 试玩包继续使用各自的演示口令。
+个人试玩可给 Python 启动命令加上 `--local-play`，用窗口给出的 `http://127.0.0.1:<端口>/rescue` 直接开局或读回上一次营救。常规启动、酒馆徽章和 Docker 试玩包使用各自的演示口令。
 
 只检查 Python 与依赖时运行：
 

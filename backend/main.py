@@ -15,6 +15,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from backend import cache_redis, maas_engine, service
 from backend.config import ROOT, settings
 from backend.db_rds import Persona, Session
+from backend.local_play import LOCAL_PLAY_HEADER, direct_local_play
 from backend.schemas import CreateResponse, CreateWorld, ErrorResponse, Interact, InteractResponse, Reset, ResetResponse, TelemetryResponse
 
 logger = logging.getLogger("yourworld")
@@ -38,6 +39,15 @@ app = FastAPI(title="YourWorld · 酒馆与营救关卡", version="0.2.0", lifes
 async def access(x_demo_token: str | None = Header(default=None)):
     if not x_demo_token or not hmac.compare_digest(x_demo_token.encode("utf-8"), settings().demo_access_token.get_secret_value().encode("utf-8")):
         raise service.ApiError(401, "UNAUTHORIZED", "请输入有效的演示口令。")
+
+
+async def playtest_access(request: Request, x_demo_token: str | None = Header(default=None)):
+    local_header = request.headers.getlist(LOCAL_PLAY_HEADER)
+    if local_header and getattr(request.app.state, "local_play_port", None) is not None:
+        if local_header == ["1"] and direct_local_play(request):
+            return
+        raise service.ApiError(401, "UNAUTHORIZED", "此请求未通过本机试玩验证。")
+    await access(x_demo_token)
 
 
 async def admin(x_admin_token: str | None = Header(default=None)):
@@ -152,7 +162,5 @@ async def stylesheet():
 
 
 from backend.rescue_routes import install as install_rescue
-from backend.world_routes import install as install_world
 
-install_rescue(app, access, ERRORS)
-install_world(app, access, ERRORS)
+install_rescue(app, playtest_access, ERRORS)

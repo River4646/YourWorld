@@ -49,6 +49,25 @@ try { $null = Get-OrCreateYourWorldConfig -Path $configPath -Mode stub -Port 809
 Assert-Playtest $portRejected 'Existing saved port was silently replaced.'
 Add-PlaytestResult 'CONFIG_PRESERVED' 'Second launch, missing-Key check and accidental port override preserve all existing configuration bytes.'
 
+$syntheticKey = 'synthetic-test-key-only'
+$upgraded = & {
+    function Read-Host {
+        param([string]$Prompt, [switch]$AsSecureString)
+        Assert-Playtest $AsSecureString.IsPresent 'First MaaS Key prompt must hide input.'
+        ConvertTo-SecureString -String $syntheticKey -AsPlainText -Force
+    }
+    Get-OrCreateYourWorldConfig -Path $configPath -Mode maas
+}
+$persisted = Read-YourWorldConfig $configPath
+foreach ($key in (Get-YourWorldConfigKeys)) {
+    $expected = if ($key -eq 'YW_MAAS_API_KEY') { $syntheticKey } else { $original[$key] }
+    Assert-Playtest ($persisted[$key] -ceq $expected -and $upgraded[$key] -ceq $expected) ('First MaaS launch did not preserve or save ' + $key + '.')
+}
+$reopened = Get-OrCreateYourWorldConfig -Path $configPath -Mode maas -NonInteractive
+Assert-Playtest ($reopened['YW_MAAS_API_KEY'] -ceq $syntheticKey) 'Second MaaS launch did not reuse the saved Key.'
+Assert-Playtest ([IO.Directory]::GetFiles($testRoot, '.env.playtest.new-*').Length -eq 0) 'Configuration update left a temporary file.'
+Add-PlaytestResult 'FIRST_MAAS_AFTER_RULES' 'Hidden synthetic Key input updates an existing rules config and preserves its port and credentials; the next MaaS launch reuses the Key.'
+
 $script:YourWorldPrivateValues = @($first)
 Assert-Playtest ((Protect-YourWorldOutput ('message ' + $first)) -eq 'message [REDACTED]') 'Output redaction failed.'
 Add-PlaytestResult 'OUTPUT_REDACTION' 'Known local secret values are removed from Docker output before display.'

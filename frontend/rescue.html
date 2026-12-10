@@ -6,12 +6,12 @@
 </head>
 <body>
 <header class="masthead">
-  <div><a class="brand" href="/rescue">YOURWORLD <span>铁与暗影</span></a><h1>宵禁前，救出证人</h1><p>三次交谈，一场营救。你说的话，会让谁改变主意？</p></div>
+  <div><a class="brand" href="/rescue">YOURWORLD <span>铁与暗影</span></a><h1>宵禁前，救出证人</h1><p>你有三次交谈机会，把证人送到安全处。</p></div>
   <div class="clock"><span class="clock-label">宵禁倒计时</span><div id="turn-pips" aria-label="剩余3回合"><i></i><i></i><i></i></div><strong id="turn-count">3 次交谈</strong></div>
 </header>
 <main>
-  <div class="mission"><div><span class="chapter">边境酒馆 · 第一关</span><h2 id="mission-title">证人还藏在后房</h2><p id="mission-copy">在宵禁前把证人送到安全处。找人谈谈，留意他们的职责、眼前的位置和刚刚发生的事。</p><a class="world-link" href="/world">试玩自由造物 <span aria-hidden="true">›</span></a></div><div class="mission-actions"><span id="mode-label" class="mode">连接后显示运行模式</span><button id="new-game" class="primary">开始营救</button></div></div>
-  <section class="connection"><details id="connection-details" open><summary>连接与演示口令</summary><div class="connection-row"><label>本机演示口令<input id="rescue-token" type="password" autocomplete="off" placeholder="输入本机演示口令"></label><button id="reconnect">连接 / 继续本局</button><span class="privacy">口令不会保存到浏览器。</span></div></details><p id="notice" role="status">输入演示口令，开启这场营救。</p><button id="retry" hidden>用原请求确认上次交谈</button></section>
+  <div class="mission"><div><span class="chapter">边境酒馆 · 第一关</span><h2 id="mission-title">证人还藏在后房</h2><p id="mission-copy">点地图上的人物或选择交谈对象，用自己的话争取担保、调开守卫或请人护送证人。</p></div><div class="mission-actions"><span id="mode-label" class="mode">连接后显示运行模式</span><button id="new-game" class="primary">开始营救</button></div></div>
+  <section class="connection"><details id="connection-details" open><summary>连接与演示口令</summary><div class="connection-row"><label>本机演示口令<input id="rescue-token" type="password" autocomplete="off" placeholder="输入本机演示口令"></label><button id="reconnect">连接 / 继续本局</button><span class="privacy">口令不会保存到浏览器。</span></div></details><p id="notice" role="status">输入启动窗口显示的演示口令，再点「开始营救」。</p><button id="retry" hidden>用原请求确认上次交谈</button></section>
   <div class="game-layout">
     <section class="map-card" aria-label="酒馆地图与角色位置">
       <div class="section-heading"><h2>酒馆里，正在发生什么</h2><span id="game-short">尚未开局</span></div>
@@ -38,7 +38,7 @@
         <div class="character witness" id="witness-marker"><span>证</span><small>证人</small></div>
         <div id="map-curfew" hidden>宵禁已至</div>
       </div>
-      <div class="map-caption"><span><b class="witness-dot"></b>角色位置</span><p id="map-fact">证人在后房，巴隆在铁匠铺，雷恩守在门岗。</p></div>
+      <div class="map-caption"><span><b class="witness-dot"></b>角色位置</span><p id="map-fact">证人和薇拉在后房，巴隆在铁匠铺，雷恩守在门岗。</p></div>
       <div class="events-section"><h3>已发生的事</h3><ol id="events"><li class="empty">角色采取行动后，消息与走位会记在这里。</li></ol></div>
     </section>
     <section class="conversation-card">

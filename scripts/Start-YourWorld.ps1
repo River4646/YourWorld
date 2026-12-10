@@ -69,10 +69,10 @@ try {
     Write-Host '数据库、迁移和 Python 都在容器内；不会安装主机 Python，不会操作其他项目的数据卷。'
     $result = Invoke-YourWorldDocker -DockerArguments ($compose + @('up', '--detach', '--build', '--wait', '--wait-timeout', '180'))
     if ($result.ExitCode -ne 0) { throw '试玩未就绪。请保留上方脱敏错误检查网络/Docker；配置和数据卷已保留，不要删卷。' }
-    $url = 'http://127.0.0.1:' + $webPort + '/world'
+    $url = 'http://127.0.0.1:' + $webPort + '/rescue'
     Write-Host ''
     Write-Host ('YourWorld 已就绪：' + $url)
-    Write-Host ('本次模式：' + $(if ($Mode -eq 'maas') { '真实华为云 MaaS（生成物件会使用自己的 Key）' } else { '本地规则演练，不调用模型' }))
+    Write-Host ('本次模式：' + $(if ($Mode -eq 'maas') { '真实华为云 MaaS（角色交谈会使用自己的 Key）' } else { '本地规则演练，不调用模型' }))
     if ($QuietToken) {
         Write-Host '已隐藏演示口令输出；操作者可在本目录 .env.playtest 的 YW_DEMO_ACCESS_TOKEN 查看。'
     } else {
