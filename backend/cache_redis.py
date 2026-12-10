@@ -15,16 +15,42 @@ def keys(world_id, epoch, npc_id):
     return f"cw:session:window:{suffix}", f"cw:session:window-meta:{suffix}"
 
 
+def window_matches(meta, size, last_revision):
+    if last_revision == 0 and not meta and size == 0:
+        return True
+    count = int(meta.get("turn_count", -1))
+    return (meta.get("available") == "1" and int(meta.get("high_water_revision", -1)) == last_revision
+            and 1 <= count <= 6 and size == 2 * count)
+
+
 def available(world_id, epoch, npc_id, last_revision):
     try:
         window_key, meta_key = keys(world_id, epoch, npc_id)
         with client.pipeline(transaction=True) as pipe:
             meta, size = pipe.hgetall(meta_key).llen(window_key).execute()
-        if last_revision == 0 and not meta and size == 0:
-            return True
-        return meta.get("available") == "1" and int(meta.get("high_water_revision", -1)) == last_revision and size == 2 * int(meta.get("turn_count", -1))
+        return window_matches(meta, size, last_revision)
     except (redis.RedisError, ValueError):
         return False
+
+
+def recent_dialogue(world_id, epoch, npc_id, last_revision):
+    try:
+        window_key, meta_key = keys(world_id, epoch, npc_id)
+        with client.pipeline(transaction=True) as pipe:
+            meta, entries = pipe.hgetall(meta_key).lrange(window_key, 0, -1).execute()
+        if not window_matches(meta, len(entries), last_revision):
+            return None
+        messages = [json.loads(entry) for entry in entries]
+        expected_roles = ("user", "assistant")
+        for index, message in enumerate(messages):
+            if not isinstance(message, dict) or message.get("role") != expected_roles[index % 2] or not isinstance(message.get("content"), str):
+                return None
+        return [
+            {"question": messages[index]["content"], "answer": messages[index + 1]["content"]}
+            for index in range(0, len(messages), 2)
+        ]
+    except (redis.RedisError, ValueError):
+        return None
 
 
 PUBLISH = """

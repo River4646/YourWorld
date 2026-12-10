@@ -1,6 +1,6 @@
 # YourWorld NPC 事件记忆库开发交接
 
-本设计供后续代码任务使用。交付目标见[项目说明](../chronoweaver_ai.md)，初赛验收用例见[验收清单](acceptance_checklist.md)。下文描述的接入方式是待实现设计。既有 HTTP 接口、数据库约束和模型输出字段继续按对应版本的契约解释。
+交付目标见[项目说明](../chronoweaver_ai.md)，初赛验收用例见[验收清单](acceptance_checklist.md)。本页保留 12 月 8 日的设计和源码基线。已实现的归档、回忆接口、迁移和复验操作见[事件记忆接入示例](npc_event_memory_integration.md)。
 
 ## 从哪个版本读代码
 

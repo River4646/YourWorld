@@ -6,6 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from backend.db_rds import Session, utcnow
+from backend.event_memory import ConfirmedEvent, MemoryScope, archive_confirmed
 from backend.rescue_engine import Decision, trace
 from backend.rescue_models import RescueGame, RescueReceipt
 from backend.rescue_rules import initial_state, resolve, validate_candidate
@@ -104,6 +105,14 @@ def commit(request, request_hashes, prior, decision: Decision):
         history = [*deepcopy(prior["history"]), {"request_id": request.request_id, "revision": turn, "npc_id": request.npc_id, "player_input": request.player_input, "npc_dialogue": dialogue, "result": result, "provider": decision.metadata}]
         response = RescueTurnResponse.model_validate({**describe(game, history), "request_id": request.request_id, "npc_id": request.npc_id, "npc_dialogue": dialogue, "result": result, "provider": decision.metadata}).model_dump(mode="json")
         session.add(RescueReceipt(game_id=game.game_id, request_id=request.request_id, request_hash=request_hashes[0], revision=turn, npc_id=request.npc_id, player_input=request.player_input, response_json=response))
+        if status == "WON" and result["action"] == "escort_back_alley":
+            escort = next(event for event in state["events"] if event["kind"] == "ALLEY_RESCUED" and event["turn"] == turn)
+            archive_confirmed(session, MemoryScope("rescue", game.game_id, 1, game.player_id), ConfirmedEvent(
+                event_id=escort["event_id"], kind=escort["kind"], request_id=request.request_id,
+                revision=turn, fact=escort["text"],
+                keywords=("证人", "护送", "带走", "带到", "脱身", "后巷", "巷口", "离开"),
+                audience=(escort["actor"],),
+            ))
     try:
         trace({"event": "rescue_turn_committed", "game_id": request.game_id, "request_id": request.request_id, "revision": response["revision"], "mode": decision.metadata["mode"], "outcome": result["outcome"], "game_status": status})
     except ApiError:

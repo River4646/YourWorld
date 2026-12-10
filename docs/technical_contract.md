@@ -591,3 +591,13 @@ Python 本机启动器显式传入 `--local-play` 时，可在 `local/demo` 模�
 - 此玩法没有三回合限制。状态使用 `ACTIVE`、`WON`，营救路线使用 `NONE`、`BACK_ALLEY`。
 - `craft` 和 `talk` 在真实模式使用 MaaS 产生严格的 `world_v1` JSON 候选；走位和摆放使用场地规则。503 `WORLD_MODEL_UNAVAILABLE`、504 `MODEL_TIMEOUT` 和 502 `MODEL_OUTPUT_INVALID` 均发生在提交前。存档保持原状态，可以重试原请求或修改输入后重新操作。MaaS 失败时保持当前模型模式。
 - 切换本地规则与 MaaS 后，应在新模式创建新局。
+
+## 12. 事件记忆与回忆对话
+
+迁移 `9a1388b405aa` 为 `episodic_memory_archive` 增加营救 `rescue_game_id`、`source_event_id` 和 `event_kind`。徽章仍按 `world_id + epoch + player_id + npc_id` 检索，营救按 `rescue_game_id + player_id + npc_id` 检索，固定第 1 世代。徽章原锚点和记忆编号保留，迁移以已提交的成功回执补齐来源及旧营救记忆。已有的交互、营救、造物请求和响应继续按原版本解析。
+
+`POST /api/v1/memory/recall` 使用演示口令。请求字段为 `scope_kind`（`world` 或 `rescue`）、`scope_id`、`player_id`、`epoch`、`npc_id`、`request_id` 和非空的 `question`（最多 1000 字符）。响应含 `npc_dialogue`、`sources`、`supplied_memory_ids`、`cited_memory_ids`、`provider` 以及近期窗口条数和输入摘要。按相关词、重要度、来源版本和编号检索，最多提供三条游戏规则确认的事实。
+
+普通提问记录在 `memory_recall_receipt`，独立于游戏回合。相同存档、世代、玩家、请求 ID 和配置重放原回执，改问题或配置返回 `IDEMPOTENCY_CONFLICT`。存档重置或对话快照发生并发变化时拒绝新提交。模型调用在数据库事务外完成，超时、无效 JSON、越界引用和供应商失败不写入答复。真实模式保持 MaaS，规则模式标记 `deterministic-event-recall`。
+
+回环本地评测可用 `preview=true` 生成可重放的对照回执，预览不会推进近期窗口。开启与关闭召回使用 `X-CW-Experiment: full` 和 `no_memory`。普通演示拒绝实验请求头与预览。调用示例与原回执定位见[事件记忆接入](npc_event_memory_integration.md)。

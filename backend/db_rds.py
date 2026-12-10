@@ -79,11 +79,14 @@ class Memory(Base):
     __table_args__ = (
         UniqueConstraint("world_id", "epoch", "npc_id", "anchor_key", name="uq_memory_anchor"),
         Index("ix_memory_recall", "world_id", "epoch", "player_id", "npc_id", "created_revision"),
+        UniqueConstraint("rescue_game_id", "npc_id", "anchor_key", name="uq_memory_rescue_anchor"),
+        Index("ix_memory_rescue_recall", "rescue_game_id", "player_id", "npc_id", "created_revision"),
         CheckConstraint("importance_score >= 0 AND importance_score <= 1 AND created_revision >= 1 AND epoch >= 1", name="ck_memory_values"),
         CheckConstraint("source_kind IN ('RULE','REPORTED') AND JSON_TYPE(keywords) = 'ARRAY' AND JSON_LENGTH(keywords) BETWEEN 1 AND 8", name="ck_memory_content"),
     )
     memory_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
-    world_id: Mapped[str] = mapped_column(CHAR(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"))
+    world_id: Mapped[str | None] = mapped_column(CHAR(36), ForeignKey("world_instance.world_id", ondelete="CASCADE"))
+    rescue_game_id: Mapped[str | None] = mapped_column(CHAR(36), ForeignKey("rescue_game.game_id", name="fk_memory_rescue_game", ondelete="CASCADE"))
     epoch: Mapped[int] = mapped_column(BigInteger)
     player_id: Mapped[str] = mapped_column(String(64))
     npc_id: Mapped[str] = mapped_column(String(64), ForeignKey("npc_persona_config.npc_id"))
@@ -93,6 +96,8 @@ class Memory(Base):
     importance_score: Mapped[float] = mapped_column(Numeric(3, 2))
     source_kind: Mapped[str] = mapped_column(String(16))
     source_request_id: Mapped[str] = mapped_column(CHAR(36))
+    source_event_id: Mapped[str | None] = mapped_column(CHAR(36))
+    event_kind: Mapped[str | None] = mapped_column(String(40))
     created_revision: Mapped[int] = mapped_column(BigInteger)
     created_at: Mapped[datetime] = mapped_column(DATETIME(fsp=6), default=utcnow)
 
@@ -124,6 +129,27 @@ class Audit(Base):
     triggered_mutations: Mapped[list] = mapped_column(JSON)
     response_json: Mapped[dict] = mapped_column(JSON)
     experiment: Mapped[str] = mapped_column(String(16))
+    created_at: Mapped[datetime] = mapped_column(DATETIME(fsp=6), default=utcnow)
+
+
+class RecallReceipt(Base):
+    __tablename__ = "memory_recall_receipt"
+    __table_args__ = (
+        UniqueConstraint("scope_kind", "scope_id", "epoch", "player_id", "request_id", name="uq_recall_request"),
+        UniqueConstraint("scope_kind", "scope_id", "epoch", "player_id", "npc_id", "turn_index", name="uq_recall_turn"),
+        CheckConstraint("scope_kind IN ('world','rescue') AND epoch >= 1 AND (turn_index IS NULL OR turn_index >= 1)", name="ck_recall_scope"),
+    )
+    receipt_id: Mapped[int] = mapped_column(BigInteger, primary_key=True, autoincrement=True)
+    scope_kind: Mapped[str] = mapped_column(String(8))
+    scope_id: Mapped[str] = mapped_column(CHAR(36))
+    epoch: Mapped[int] = mapped_column(BigInteger)
+    player_id: Mapped[str] = mapped_column(String(64))
+    npc_id: Mapped[str] = mapped_column(String(64), ForeignKey("npc_persona_config.npc_id"))
+    request_id: Mapped[str] = mapped_column(CHAR(36))
+    request_hash: Mapped[str] = mapped_column(CHAR(64))
+    turn_index: Mapped[int | None] = mapped_column(BigInteger)
+    question: Mapped[str] = mapped_column(String(1000))
+    response_json: Mapped[dict] = mapped_column(JSON)
     created_at: Mapped[datetime] = mapped_column(DATETIME(fsp=6), default=utcnow)
 
 
