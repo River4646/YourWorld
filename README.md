@@ -9,10 +9,9 @@ Windows 队友可下载[对话营救试玩分支 ZIP](https://github.com/River46
 | 玩法 | 页面 | 内容 |
 | --- | --- | --- |
 | 宵禁前救出证人（默认） | `/rescue` | 在三次交谈内争取担保、调开守卫或请角色护送。地图和事件记录显示已提交的结果。 |
-| 自由造物 | `/world` | 描述并制作物件，在地图上摆放以改变卫兵视线，再请薇拉带证人离开。 |
 | 酒馆徽章 | `/` | 在本地规则模式向巴隆出示徽章，观察八折交易和雷恩收到的转告。可对照无徽章情形。 |
 
-[酒馆规则验收](docs/evidence/20261123/酒馆验收说明.md)、[三回合营救验收](docs/evidence/20261124/营救关卡验收说明.md)和 [Windows 启动验收](docs/evidence/20261124/playtest/Windows试玩启动验收.md)各自记录对应版本和环境。后巷营救见 [MaaS 实测记录](docs/evidence/20261129/world/maas.json)、[浏览器与启动器验收](docs/evidence/20261129/world/ui-browser-and-launcher.md)及 [Issue #20](https://github.com/River4646/YourWorld/issues/20)。
+[酒馆规则验收](docs/evidence/20261123/酒馆验收说明.md)、[三回合营救验收](docs/evidence/20261124/营救关卡验收说明.md)和 [Windows 启动验收](docs/evidence/20261124/playtest/Windows试玩启动验收.md)各自记录对应版本和环境。
 
 ## 开发环境
 

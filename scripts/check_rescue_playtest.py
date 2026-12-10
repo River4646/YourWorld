@@ -12,7 +12,6 @@ from dotenv import dotenv_values
 
 PLAYER = "player_demo_01"
 RESCUE = "/api/v1/rescue"
-WORKSHOP = "/api/v1/world"
 BLACKSMITH = "npc_blacksmith"
 GUARD = "npc_guard_captain"
 VERA = "npc_informant"
@@ -89,15 +88,11 @@ def verify(rescue, ordinary):
         assert all(recovered[field] == game[field] for field in ("game_status", "revision", "state", "history"))
     results["rescue_readback"] = {"game_ids": [game["game_id"] for game in (front, alley, curfew, visit)]}
 
-    # Write the workshop save via an ordinary server, then read from the default-rescue build.
-    key = body()
-    read(ordinary.post(f"{WORKSHOP}/games", json=key), 201)
-    move = {**key, "request_id": str(uuid4()), "expected_revision": 0, "action": "move_player", "x": 6, "y": 6}
-    previous = read(ordinary.post(f"{WORKSHOP}/actions", json=move))
-    current = read(rescue.get(f"{WORKSHOP}/games/{key['game_id']}"))
-    assert current["revision"] == 1
-    assert current["state"] == previous["state"] and current["history"] == previous["history"]
-    results["workshop_readback"] = current
+    for path in ("/world", "/world.js", "/world.css", "/api/v1/world/config"):
+        assert rescue.get(path).status_code == 404
+    for path in ("/api/v1/world/games", "/api/v1/world/actions"):
+        assert rescue.post(path, json={}).status_code == 404
+    results["retired_routes"] = {"status": 404, "route_count": 6}
     return {"model": config["model"], "cases": results}
 
 

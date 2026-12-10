@@ -1,4 +1,4 @@
-"""Access for the two playtest pages on an explicitly enabled loopback server."""
+"""Access for the rescue playtest on an explicitly enabled loopback server."""
 
 from fastapi.responses import FileResponse, HTMLResponse
 

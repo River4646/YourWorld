@@ -15,7 +15,7 @@ def main():
     parser.add_argument("--mode", choices=("stub", "maas"), required=True)
     parser.add_argument("--port", type=int, default=8092)
     parser.add_argument("--env-file", type=Path, default=ROOT / ".env")
-    parser.add_argument("--local-play", action="store_true", help="Play /rescue and /world without the demo token via the exact local URL.")
+    parser.add_argument("--local-play", action="store_true", help="Play /rescue without the demo token via the exact local URL.")
     args = parser.parse_args()
     if not 1024 <= args.port <= 65535:
         raise SystemExit("Choose a local port between 1024 and 65535.")
@@ -36,7 +36,6 @@ def main():
     url = f"http://127.0.0.1:{args.port}"
     access = "local play" if args.local_play else "demo token required"
     print(f"YourWorld: {url}/rescue ({args.mode}, {access})", flush=True)
-    print(f"Workshop: {url}/world", flush=True)
     uvicorn.run(app, host="127.0.0.1", port=args.port, proxy_headers=False)
 
 
