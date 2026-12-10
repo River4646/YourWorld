@@ -82,8 +82,11 @@ def verify(local, shared, secrets):
     check("ordinary run serves no local marker", MARKER not in shared.get("/world").text)
     check("ordinary run rejects the local header", shared.get(f"{PREFIX}/config", headers=local_headers).status_code == 401)
     check("ordinary run still takes the demo token", shared.get(f"{PREFIX}/config", headers=token_headers).status_code == 200)
-    check("old rescue still requires demo token", local.get("/api/v1/rescue/config", headers=local_headers).status_code == 401)
-    check("old rescue accepts the demo token", local.get("/api/v1/rescue/config", headers=token_headers).status_code == 200)
+    check("explicit local play supports the default rescue page", MARKER in local.get("/rescue").text)
+    check("rescue accepts exact local access", local.get("/api/v1/rescue/config", headers=local_headers).status_code == 200)
+    check("ordinary rescue serves no local marker", MARKER not in shared.get("/rescue").text)
+    check("ordinary rescue rejects the local header", shared.get("/api/v1/rescue/config", headers=local_headers).status_code == 401)
+    check("ordinary rescue accepts the demo token", shared.get("/api/v1/rescue/config", headers=token_headers).status_code == 200)
     check("tavern still requires demo token", local.post("/api/v1/worlds", headers=post_headers, json={"world_id": str(uuid4()), "player_id": "player_demo_01", "seed_version": "demo_v1"}).status_code == 401)
     reset = {"world_id": str(uuid4()), "player_id": "player_demo_01", "request_id": str(uuid4()), "expected_epoch": 1}
     check("admin still requires its own token even with a valid demo token", local.post("/api/v1/reset", headers={**post_headers, **token_headers}, json=reset).status_code == 403)

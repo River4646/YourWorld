@@ -533,9 +533,9 @@ MaaS 依据角色、当前事实和玩家说的行动方向独立提出至多一
 
 ### 10.4 API 与错误
 
-所有专用 API 复用 `X-Demo-Token` 与严格请求/统一错误结构。无任意写状态接口，无营救夹具写入接口。完整响应模型与实际 OpenAPI 由 `backend/rescue_schemas.py` 生成。
+专用 API 使用 `X-Demo-Token`、严格请求和统一错误结构。Python 本机启动器可显式开启 §11.1 的回环试玩鉴权。无任意写状态接口，无营救夹具写入接口。完整响应模型与实际 OpenAPI 由 `backend/rescue_schemas.py` 生成。
 
-- `GET /api/v1/rescue/config`：公开给有演示口令的操作者当前 mode/label/model、scenario_version=rescue_v1、max_turns=3，不含密钥。
+- `GET /api/v1/rescue/config`：返回给通过试玩鉴权的操作者当前 mode/label/model、scenario_version=rescue_v1、max_turns=3，不含密钥。
 - `POST /api/v1/rescue/games`：请求 game_id UUID、player_id 固定值。首次201；同局同创建体200，返回当前状态，不重开。成功返回 game_id/player_id/revision/turns_used/turns_remaining/game_status/state/history。
 - `GET /api/v1/rescue/games/{game_id}?player_id=player_demo_01`：读取同一快照的局面和最多三次已提交交谈，供刷新、重连。未知局404 GAME_NOT_FOUND，玩家不匹配403。
 - `POST /api/v1/rescue/turns`：请求 game_id、player_id、request_id UUID、expected_revision 严格整数0–3、npc_id原三人枚举、player_input非空1–1000字符。成功200，返回上述完整局面及 request_id/npc_id/npc_dialogue/result/provider。
@@ -562,7 +562,7 @@ provider 回执包含 mode、provider、实际 model、所有已知 request_ids�
 
 接口复用 `X-Demo-Token`。请求、响应及候选输出类型见 [world_schemas.py](../backend/world_schemas.py)。
 
-Python 本机启动器显式传入 `--local-play` 时，可在 `local/demo` 模式通过启动器给出的 `http://127.0.0.1:<端口>/world` 免输口令。启动器只监听 IPv4 回环并关闭代理头解析。页面与接口检查连接、监听端口和精确 Host，拒绝带转发头或第三方 Origin 的本机试玩请求。页面发出 `X-YourWorld-Local-Play: 1`，POST 还必须带精确的同源 Origin。Docker、常规启动、旧关卡和管理员操作继续走原有鉴权。
+Python 本机启动器显式传入 `--local-play` 时，可在 `local/demo` 模式通过启动器给出的 `http://127.0.0.1:<端口>/rescue` 免输口令。同一服务的 `/world` 也支持该方式。启动器只监听 IPv4 回环并关闭代理头解析。页面与接口检查连接、监听端口和精确 Host，拒绝带转发头或第三方 Origin 的本机试玩请求。页面发出 `X-YourWorld-Local-Play: 1`，POST 还必须带精确的同源 Origin。Docker、常规启动、徽章演示和管理员操作继续使用各自的口令。
 
 | 方法与路径 | 请求与结果 |
 | --- | --- |

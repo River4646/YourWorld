@@ -5,6 +5,7 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 
 from backend.config import ROOT, settings
+from backend.local_play import playtest_page
 from backend import rescue_engine, rescue_service
 from backend.rescue_rules import visible_context
 from backend.rescue_schemas import CreateRescue, RescueConfigResponse, RescueGameResponse, RescueTurn, RescueTurnResponse
@@ -57,8 +58,8 @@ def install(app, access, errors):
     app.include_router(router)
 
     @app.get("/rescue", include_in_schema=False)
-    async def rescue_page():
-        return FileResponse(ROOT / "frontend" / "rescue.html")
+    def rescue_page(request: Request):
+        return playtest_page(request, "rescue.html")
 
     @app.get("/rescue.js", include_in_schema=False)
     async def rescue_script():

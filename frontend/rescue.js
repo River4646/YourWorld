@@ -1,6 +1,8 @@
 "use strict";
 const el = id => document.getElementById(id);
 const PLAYER = "player_demo_01";
+const localPlay = document.body.dataset.localPlay === "true";
+const missionBrief = el("mission-copy").textContent;
 const LAST_GAME = "yourworld.rescue.lastGame";
 const PENDING = "yourworld.rescue.pending";
 const names = {
@@ -45,8 +47,16 @@ function controls() {
 }
 function selectNpc(npc) {
   selectedNpc=npc;
-  document.querySelectorAll("[data-npc]").forEach(button=>button.classList.toggle("chosen",button.dataset.npc===npc));
-  document.querySelectorAll("[data-map-npc]").forEach(button=>button.classList.toggle("selected",button.dataset.mapNpc===npc));
+  for (const button of document.querySelectorAll("[data-npc]")) {
+    const selected = button.dataset.npc === npc;
+    button.classList.toggle("chosen", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  }
+  for (const button of document.querySelectorAll("[data-map-npc]")) {
+    const selected = button.dataset.mapNpc === npc;
+    button.classList.toggle("selected", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  }
   el("talk-title").textContent=`与${names[npc]}交谈`;
   el("npc-description").textContent=descriptions[npc]+(game?` 此刻在${places[game.state.positions[npc]]}。`:"");
 }
@@ -127,13 +137,13 @@ function render(result) {
   }
   else {
     el("mission-title").textContent="证人还藏在后房";
-    el("mission-copy").textContent="在宵禁前把证人送到安全处。找人谈谈，留意他们的职责、眼前的位置和刚刚发生的事。";
+    el("mission-copy").textContent=missionBrief;
   }
   drawMap(result.state);
   selectNpc(selectedNpc);
   drawHistory(result.history);
-  const {witness,npc_blacksmith,npc_guard_captain}=result.state.positions;
-  el("map-fact").textContent=`证人在${places[witness]}，巴隆在${places[npc_blacksmith]}，雷恩在${places[npc_guard_captain]}。`;
+  const {witness,npc_blacksmith,npc_guard_captain,npc_informant}=result.state.positions;
+  el("map-fact").textContent=`证人在${places[witness]}，巴隆在${places[npc_blacksmith]}，雷恩在${places[npc_guard_captain]}，薇拉在${places[npc_informant]}。`;
   el("events").replaceChildren();
   for(const event of result.state.events) {
     const item=document.createElement("li"),meta=document.createElement("small");
@@ -162,14 +172,14 @@ function accept(result,ticket,id) {
   return true;
 }
 async function api(path,body) {
-  const response=await fetch(path,{
-    method:body?"POST":"GET",headers:{
-      "X-Demo-Token":el("rescue-token").value,...(body?{
-        "Content-Type":"application/json"
-      }
-      :{
-      })
-    },body:body?JSON.stringify(body):undefined
+  const headers = localPlay
+    ? {"X-YourWorld-Local-Play": "1"}
+    : {"X-Demo-Token": el("rescue-token").value};
+  if (body) headers["Content-Type"] = "application/json";
+  const response = await fetch(path, {
+    method: body ? "POST" : "GET",
+    headers,
+    body: body ? JSON.stringify(body) : undefined,
   });
   let result;
   try{
@@ -300,7 +310,11 @@ drawMap({
 selectNpc(selectedNpc);
 controls();
 const saved=localStorage.getItem(LAST_GAME);
-if(saved){
-  el("game-id").value=saved;
-  say("发现上一局。输入演示口令后点“连接 / 继续本局”，可读回进度。");
+if (saved) el("game-id").value = saved;
+if (localPlay) {
+  el("connection-details").hidden = true;
+  say("正在连接本机试玩…");
+  el("reconnect").click();
+} else if (saved) {
+  say("发现上一局。输入演示口令后点「连接 / 继续本局」读回进度。");
 }

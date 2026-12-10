@@ -56,6 +56,7 @@ function environment(fetcher, saved = {}) {
   const sessionStorage = storage();
   const context = vm.createContext({
     document: {
+      body: {dataset: {}},
       getElementById: get,
       querySelector: selector => get(selector),
       querySelectorAll: selector => selector === "[data-npc]" ? choices : markers,
@@ -122,7 +123,7 @@ async function main() {
   assert.equal(guard.style.marginLeft, "24px");
   assert.match(blacksmith.attributes["aria-label"], /巴隆交谈，位于门岗/);
   assert.match(guard.attributes["aria-label"], /雷恩交谈，位于门岗/);
-  assert.equal(app.get("map-fact").textContent, "证人在后房，巴隆在门岗，雷恩在门岗。");
+  assert.equal(app.get("map-fact").textContent, "证人在后房，巴隆在门岗，雷恩在门岗，薇拉在后房。");
   assert.equal(app.get("alley-route").attributes["class:active"], false);
   assert.equal(app.get("front-route").attributes["class:active"], false);
   app.run("render(sample)");

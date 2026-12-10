@@ -1,16 +1,16 @@
 # YourWorld
 
-YourWorld 结合 AI NPC 服务与可交互的二维世界运行时原型。玩家可以交谈、移动、制作和摆放物件，改变角色所处的世界。模型提出物件或剧情动作，运行时核验库存、空间和角色条件后提交结果。
+YourWorld 面向中小游戏开发团队，初赛目标是提供可接入的 NPC 事件记忆库。酒馆用可玩的剧情展示游戏如何判定事件、记录谁知道什么，以及如何验证 NPC 回忆的依据。
 
 ## 本地试玩
 
-Windows 队友可下载[后巷营救试玩分支 ZIP](https://github.com/River4646/YourWorld/archive/refs/heads/codex/issue-20-world-runtime.zip)。解压后双击 `Start-YourWorld-Rules.cmd` 进入本地规则模式。要体验华为云 MaaS，双击 `Start-YourWorld.cmd` 并按提示输入自己的 MaaS Key。两个入口均需 Docker Desktop，默认打开后巷营救，详见 [Windows 双击试玩](PLAYTEST.md)。
+Windows 队友可下载[对话营救试玩分支 ZIP](https://github.com/River4646/YourWorld/archive/refs/heads/codex/issue-25-rescue-default.zip)。解压后双击 `Start-YourWorld-Rules.cmd` 进入本地规则模式。要体验华为云 MaaS，双击 `Start-YourWorld.cmd` 并按提示输入自己的 MaaS Key。两种入口都需 Docker Desktop，默认打开 [《宵禁前救出证人》](http://127.0.0.1:8094/rescue)。具体步骤见 [Windows 双击试玩](PLAYTEST.md)。
 
 | 玩法 | 页面 | 内容 |
 | --- | --- | --- |
+| 宵禁前救出证人（默认） | `/rescue` | 在三次交谈内争取担保、调开守卫或请角色护送。地图和事件记录显示已提交的结果。 |
+| 自由造物 | `/world` | 描述并制作物件，在地图上摆放以改变卫兵视线，再请薇拉带证人离开。 |
 | 酒馆徽章 | `/` | 在本地规则模式向巴隆出示徽章，观察八折交易和雷恩收到的转告。可对照无徽章情形。 |
-| 宵禁前救出证人 | `/rescue` | 在三次交谈内设法营救证人。可选本地规则或 MaaS。 |
-| 后巷营救 | `/world` | 描述并制作物件，在地图上摆放以改变卫兵视线，再请薇拉带证人离开。可选本地规则或 MaaS。 |
 
 [酒馆规则验收](docs/evidence/20261123/酒馆验收说明.md)、[三回合营救验收](docs/evidence/20261124/营救关卡验收说明.md)和 [Windows 启动验收](docs/evidence/20261124/playtest/Windows试玩启动验收.md)各自记录对应版本和环境。后巷营救见 [MaaS 实测记录](docs/evidence/20261129/world/maas.json)、[浏览器与启动器验收](docs/evidence/20261129/world/ui-browser-and-launcher.md)及 [Issue #20](https://github.com/River4646/YourWorld/issues/20)。
 
@@ -34,7 +34,7 @@ python3.12 -m venv .venv
 .venv/bin/python scripts/start_rescue.py --mode stub
 ```
 
-`start_local.py` 启动并检查 MySQL、Redis；迁移和应用由后两条命令启动。开发服务默认监听 `127.0.0.1:8092`，演示口令来自本机 `.env` 的 `DEMO_ACCESS_TOKEN`。
+`start_local.py` 启动并检查 MySQL、Redis，后两条命令执行迁移和启动应用。打开 [本机对话营救](http://127.0.0.1:8092/rescue)，使用本机 `.env` 的 `DEMO_ACCESS_TOKEN`。个人试玩可在启动命令加 `--local-play`，用输出的精确回环地址直接进入。
 
 ## 文档入口
 
