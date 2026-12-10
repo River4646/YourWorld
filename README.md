@@ -2,6 +2,8 @@
 
 YourWorld 面向中小游戏开发团队，初赛目标是提供可接入的 NPC 事件记忆库。酒馆用可玩的剧情展示游戏如何判定事件、记录谁知道什么，以及如何验证 NPC 回忆的依据。
 
+[初赛产品范围](chronoweaver_ai.md) · [记忆库开发交接](docs/npc_event_memory.md) · [验收清单](docs/acceptance_checklist.md)
+
 ## 本地试玩
 
 Windows 队友可下载[对话营救试玩分支 ZIP](https://github.com/River4646/YourWorld/archive/refs/heads/codex/issue-25-rescue-default.zip)。解压后双击 `Start-YourWorld-Rules.cmd` 进入本地规则模式。要体验华为云 MaaS，双击 `Start-YourWorld.cmd` 并按提示输入自己的 MaaS Key。两种入口都需 Docker Desktop，默认打开 [《宵禁前救出证人》](http://127.0.0.1:8094/rescue)。具体步骤见 [Windows 双击试玩](PLAYTEST.md)。
