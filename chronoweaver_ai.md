@@ -17,11 +17,11 @@
 | 真实模型对照 | 对同一模型输入保持其他条件一致，只切换长期记忆检索。分别记录查到了什么、模型如何回应，以及相应动作是否满足游戏规则。 |
 | 华为云上的独立复现 | 队友用同一部署版本从另一网络复现示例。材料能定位码道 CodeArts 的实际贡献、所用智能体及 Skills、云服务及应用部署结果。 |
 
-玩法扩展、公共台词缓存降本、向量检索、引擎插件及 ChronoBench-400 全量实验列入后续范围。现有徽章、营救、造物和本机启动入口作为示例与回归基线保存。初赛材料只引用已取得的证据，特别是区分本地固定回复、本地调用真实 MaaS 和云端部署。[验收清单](docs/acceptance_checklist.md) · [赛题来源登记 S07](docs/sources_and_evidence.md)
+玩法扩展、公共台词缓存降本、向量检索、引擎插件及 ChronoBench-400 全量实验列入后续范围。现有徽章、营救和本机启动入口作为示例与回归基线保存。初赛材料只引用已取得的证据，特别是区分本地固定回复、本地调用真实 MaaS 和云端部署。[验收清单](docs/acceptance_checklist.md) · [赛题来源登记 S07](docs/sources_and_evidence.md)
 
 ## 开发从哪里接
 
-2026-12-08 审查基准为主分支 `643265c` 和试玩分支 `b799461`。前者含本地环境与材料，后者含业务实现和工程验收。徽章原型已有 MySQL 归档、按 NPC 查询、Redis 近期窗口和固定回复。营救、造物有真实 MaaS 调用证据。接入第二种事件、跨窗口真实模型对照与云端独立复现是后续开发目标。[试玩 PR #21](https://github.com/River4646/YourWorld/pull/21)
+2026-12-08 审查基准为主分支 `643265c` 和试玩分支 `b799461`。前者含本地环境与材料，后者含业务实现和工程验收。徽章原型已有 MySQL 归档、按 NPC 查询、Redis 近期窗口和固定回复。营救有真实 MaaS 调用证据。接入第二种事件、跨窗口真实模型对照与云端独立复现是后续开发目标。[试玩 PR #21](https://github.com/River4646/YourWorld/pull/21)
 
 沿用 Python、FastAPI、SQLAlchemy/Alembic、MySQL 和 Redis。云端目标使用华为云 MaaS、RDS MySQL 和 DCS Redis。具体代码起点、营救存档与记忆世界如何关联、对照方法及兼容要求见[记忆库开发交接](docs/npc_event_memory.md)。既有接口、字段和错误语义查[技术契约](docs/technical_contract.md)与[模型输出 Schema](docs/llm_output.schema.json)。字段或迁移变更随单独的实现任务同步评审。
 

@@ -11,7 +11,7 @@
 | `backend/db_rds.py` 的 `Memory`，`backend/service.py` 的 `commit_interaction` | 记忆行含世界、每次重置递增的 epoch、玩家、NPC、来源请求、摘要和关键词。徽章规则为铁匠及卫兵各写一条固定记忆，与状态在一个事务内提交。 | 抽取接受事件和知情角色的公共写入逻辑，保留原有徽章键和旧记录。 |
 | `backend/service.py` 的 `read_snapshot`，`backend/cache_redis.py` | 按世界、epoch、玩家、NPC 筛选，关键词命中后按命中数、重要度及新旧排序，最多取三条。Redis 保存最近六轮。 | 从有效窗口读取正文，把近期对话和召回条目交给实际模型调用，保留实际使用的记忆 ID。 |
 | `backend/main.py`、`backend/maas_engine.py` | 徽章路径检查窗口可用性，固定回复逻辑读取召回条目。该路径不发真实模型请求。 | 复用已有真实 MaaS 请求和错误处理，在普通回忆问答中验证召回内容进入提示上下文。 |
-| `backend/rescue_service.py`、`backend/rescue_engine.py`，以及 `backend/world_service.py` | 三回合营救有独立存档和已提交的事件；后巷造物也有独立存档。营救和造物的真实调用分别有记录。 | 从已提交的护送结果接入第二种事件。模型只应收到该角色有权知道、且与问题相关的记录。 |
+| `backend/rescue_service.py`、`backend/rescue_engine.py` | 三回合营救有独立存档和已提交的事件，并有真实 MaaS 实测记录。 | 从已提交的护送结果接入第二种事件。模型只应收到该角色有权知道、且与问题相关的记录。 |
 
 证据按版本引用。[徽章本地固定回复验收](https://github.com/River4646/YourWorld/blob/ae89699fac6fb043be9d9063609c77d098781e93/docs/evidence/20261123/acceptance/tavern_stub.json) · [营救真实调用轨迹](https://github.com/River4646/YourWorld/blob/74e666492799784d552df80a190b522fa2622b94/docs/evidence/20261124/rescue/real_model_trace.jsonl) · [造物真实调用记录](https://github.com/River4646/YourWorld/blob/797b8034c4584a147e5061aa78712a147a3f03bb/docs/evidence/20261129/world/maas.json)
 

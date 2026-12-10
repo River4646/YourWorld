@@ -163,8 +163,6 @@ async def stylesheet():
 
 from backend.recall_routes import install as install_recall
 from backend.rescue_routes import install as install_rescue
-from backend.world_routes import install as install_world
 
 install_recall(app, access, experiment, ERRORS)
 install_rescue(app, playtest_access, ERRORS)
-install_world(app, playtest_access, ERRORS)
