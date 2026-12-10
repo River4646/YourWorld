@@ -1,0 +1,1044 @@
+{
+  "tested_at_utc": "2026-12-10T08:27:08.530856+00:00",
+  "code_commit": "8133b2f3973950024f1cc28291b83443f5dd5a7d",
+  "requirements_sha256": "1e1f8cc1b8e1e0fcf70332c56ac6ea965e42730cfac764dede484e59ebdbf815",
+  "database": "8.0.46",
+  "redis": "7.4.12",
+  "test_kind": "FastAPI TestClient + real local MySQL/Redis; warm-up dialogue uses stub",
+  "archive": {
+    "badge": {
+      "action": "show_guard_badge",
+      "rule_id": "R_BADGE",
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    },
+    "escort_event": {
+      "kind": "ALLEY_RESCUED",
+      "text": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。",
+      "turn": 2,
+      "actor": "npc_informant",
+      "event_id": "ee3e6203-118f-45ef-a0f8-2f7de5d34e27",
+      "heard_by": [
+        "npc_blacksmith",
+        "npc_informant",
+        "npc_guard_captain"
+      ]
+    },
+    "archived_npcs": [
+      [
+        "npc_blacksmith",
+        "npc_guard_captain"
+      ],
+      [
+        "npc_informant"
+      ]
+    ],
+    "replayed_actions": 2,
+    "badge_without_item": {
+      "action": "show_guard_badge",
+      "rule_id": "R_BADGE",
+      "outcome": "REJECTED",
+      "reason_code": "BADGE_REQUIRED"
+    },
+    "rescue_without_clear_route": {
+      "action": "escort_back_alley",
+      "outcome": "REJECTED",
+      "reason_code": "GUARD_WATCHING",
+      "fact": "雷恩仍能监视后巷，薇拉没有带人离开；证人仍在后房。"
+    },
+    "false_claim": {
+      "action": null,
+      "outcome": "CHAT",
+      "reason_code": "NO_ACTION",
+      "fact": "本轮没有发生实际行动；证人仍在后房。"
+    },
+    "legacy": {
+      "badge": {
+        "npc_dialogue": "这件事我记得。铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+        "cited_memory_ids": [
+          2
+        ],
+        "scope_kind": "world",
+        "scope_id": "05aa4038-29b8-4678-ab2f-f7d42cd20fb6",
+        "epoch": 1,
+        "npc_id": "npc_guard_captain",
+        "request_id": "afe6514b-911b-49b5-be6f-102bf981926a",
+        "game_revision": 1,
+        "turn_index": null,
+        "memory_enabled": true,
+        "recent_turns": 0,
+        "recent_window_available": true,
+        "common_context_sha256": "977de19571fa7f7101bee7a5978664a4eaa4596aed09f56bee4e3ecc84adc562",
+        "supplied_memory_ids": [
+          2
+        ],
+        "sources": [
+          {
+            "memory_id": 2,
+            "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+            "source_kind": "RULE",
+            "event_kind": "BADGE_ACKNOWLEDGED",
+            "source_request_id": "aec348e7-b2aa-479e-9e1e-99bbb87417b6",
+            "source_event_id": "aec348e7-b2aa-479e-9e1e-99bbb87417b6",
+            "created_revision": 1
+          }
+        ],
+        "provider": {
+          "mode": "stub",
+          "model": "deterministic-event-recall",
+          "request_ids": [],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "prompt_version": "event_recall_v1"
+        }
+      },
+      "rescue": {
+        "npc_dialogue": "这件事我记得。雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。",
+        "cited_memory_ids": [
+          4
+        ],
+        "scope_kind": "rescue",
+        "scope_id": "52e270c9-3e69-48d0-9933-c4f49e1878a4",
+        "epoch": 1,
+        "npc_id": "npc_informant",
+        "request_id": "2b3a7631-64b7-45cc-8775-2cf62a5dce78",
+        "game_revision": 2,
+        "turn_index": null,
+        "memory_enabled": true,
+        "recent_turns": 1,
+        "recent_window_available": true,
+        "common_context_sha256": "16fa7ffbeaf24efa536f03c5221264a8c5c37d6e580b93a246c404c0ec7e3df4",
+        "supplied_memory_ids": [
+          4
+        ],
+        "sources": [
+          {
+            "memory_id": 4,
+            "summary_text": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。",
+            "source_kind": "RULE",
+            "event_kind": "ALLEY_RESCUED",
+            "source_request_id": "908324eb-39e2-41ed-9b0e-3f80db76f4a9",
+            "source_event_id": "5776d182-937b-4439-b349-07bb45d51d31",
+            "created_revision": 2
+          }
+        ],
+        "provider": {
+          "mode": "stub",
+          "model": "deterministic-event-recall",
+          "request_ids": [],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "prompt_version": "event_recall_v1"
+        }
+      }
+    }
+  },
+  "windows": {
+    "badge": {
+      "initial_recollection": {
+        "npc_dialogue": "这件事我记得。铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+        "cited_memory_ids": [
+          35
+        ],
+        "scope_kind": "world",
+        "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+        "epoch": 1,
+        "npc_id": "npc_guard_captain",
+        "request_id": "526750b6-3744-453e-b33b-fb0b17a9952a",
+        "game_revision": 2,
+        "turn_index": 1,
+        "memory_enabled": true,
+        "recent_turns": 0,
+        "recent_window_available": true,
+        "common_context_sha256": "977de19571fa7f7101bee7a5978664a4eaa4596aed09f56bee4e3ecc84adc562",
+        "supplied_memory_ids": [
+          35
+        ],
+        "sources": [
+          {
+            "memory_id": 35,
+            "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+            "source_kind": "RULE",
+            "event_kind": "BADGE_ACKNOWLEDGED",
+            "source_request_id": "96dd0cf6-fcfb-45ea-b7f7-6f456bda4f1b",
+            "source_event_id": "96dd0cf6-fcfb-45ea-b7f7-6f456bda4f1b",
+            "created_revision": 1
+          }
+        ],
+        "provider": {
+          "mode": "stub",
+          "model": "deterministic-event-recall",
+          "request_ids": [],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "prompt_version": "event_recall_v1"
+        }
+      },
+      "unrelated_turns": [
+        {
+          "question": "今天晚饭有什么？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "world",
+            "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+            "epoch": 1,
+            "npc_id": "npc_guard_captain",
+            "request_id": "72150bc3-bf7e-480f-bf8c-973127d0b89b",
+            "game_revision": 2,
+            "turn_index": 2,
+            "memory_enabled": true,
+            "recent_turns": 1,
+            "recent_window_available": true,
+            "common_context_sha256": "b6a286c5730104a5389c4b58ad6ea36cd18fb20ec4b6312a7a48eb35a0e461c6",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "天冷时客人爱喝什么？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "world",
+            "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+            "epoch": 1,
+            "npc_id": "npc_guard_captain",
+            "request_id": "d419f458-4985-48f8-a23f-2590ffa4749d",
+            "game_revision": 2,
+            "turn_index": 3,
+            "memory_enabled": true,
+            "recent_turns": 2,
+            "recent_window_available": true,
+            "common_context_sha256": "b5a109bbd829e59499fa00f403154c1e311c03e929d3695dfb2c34c59a3d84ec",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "这里平时几点吃早饭？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "world",
+            "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+            "epoch": 1,
+            "npc_id": "npc_guard_captain",
+            "request_id": "2e0a0be7-7ed3-48d3-8624-328726667595",
+            "game_revision": 2,
+            "turn_index": 4,
+            "memory_enabled": true,
+            "recent_turns": 3,
+            "recent_window_available": true,
+            "common_context_sha256": "892b1ad8f3ac0c58327482ac5913aa55b00d66b1b0c69ec4c5c0cd8838d7cb3a",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "店里的长凳是什么木头做的？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "world",
+            "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+            "epoch": 1,
+            "npc_id": "npc_guard_captain",
+            "request_id": "b47b9845-25d0-45d4-9d12-6adf74e1ebe8",
+            "game_revision": 2,
+            "turn_index": 5,
+            "memory_enabled": true,
+            "recent_turns": 4,
+            "recent_window_available": true,
+            "common_context_sha256": "b50bbd217f4509bfae07c41aa1d7d093fdf7de087f2ae5cdde5e5941eafc6c1c",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "钟声每天响几次？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "world",
+            "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+            "epoch": 1,
+            "npc_id": "npc_guard_captain",
+            "request_id": "94812332-d9a5-4f49-90a4-534a852166cc",
+            "game_revision": 2,
+            "turn_index": 6,
+            "memory_enabled": true,
+            "recent_turns": 5,
+            "recent_window_available": true,
+            "common_context_sha256": "6ce13695592739371710dc1e65b54971a3558698f1b1f86787f925eea8b0e153",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "今晚壁炉里有火吗？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "world",
+            "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+            "epoch": 1,
+            "npc_id": "npc_guard_captain",
+            "request_id": "bdf18530-7fd1-420a-be15-ee24fab6fb8c",
+            "game_revision": 2,
+            "turn_index": 7,
+            "memory_enabled": true,
+            "recent_turns": 6,
+            "recent_window_available": true,
+            "common_context_sha256": "dd5fc9fc02dd817b6acb6e5f64de3f37cee4be2a7e76c75481b3c2434612e146",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        }
+      ]
+    },
+    "escort": {
+      "initial_recollection": {
+        "npc_dialogue": "这件事我记得。雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。",
+        "cited_memory_ids": [
+          36
+        ],
+        "scope_kind": "rescue",
+        "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+        "epoch": 1,
+        "npc_id": "npc_informant",
+        "request_id": "c7763b0e-b0c9-47a7-b04e-2a877555adb6",
+        "game_revision": 2,
+        "turn_index": 1,
+        "memory_enabled": true,
+        "recent_turns": 1,
+        "recent_window_available": true,
+        "common_context_sha256": "16fa7ffbeaf24efa536f03c5221264a8c5c37d6e580b93a246c404c0ec7e3df4",
+        "supplied_memory_ids": [
+          36
+        ],
+        "sources": [
+          {
+            "memory_id": 36,
+            "summary_text": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。",
+            "source_kind": "RULE",
+            "event_kind": "ALLEY_RESCUED",
+            "source_request_id": "cafa2dcc-2512-433f-97e1-6681218c5a7c",
+            "source_event_id": "ee3e6203-118f-45ef-a0f8-2f7de5d34e27",
+            "created_revision": 2
+          }
+        ],
+        "provider": {
+          "mode": "stub",
+          "model": "deterministic-event-recall",
+          "request_ids": [],
+          "model_calls": 0,
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "prompt_version": "event_recall_v1"
+        }
+      },
+      "unrelated_turns": [
+        {
+          "question": "今天晚饭有什么？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "rescue",
+            "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+            "epoch": 1,
+            "npc_id": "npc_informant",
+            "request_id": "bab3e991-294b-4f95-902c-cc075968b9bd",
+            "game_revision": 2,
+            "turn_index": 2,
+            "memory_enabled": true,
+            "recent_turns": 2,
+            "recent_window_available": true,
+            "common_context_sha256": "6d0f4bbffa6717e23a6e32018b357b03295edcf82de4513c1a27e75e18dbd943",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "天冷时客人爱喝什么？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "rescue",
+            "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+            "epoch": 1,
+            "npc_id": "npc_informant",
+            "request_id": "f9be671e-59d8-4111-b847-8d1aef3b09b3",
+            "game_revision": 2,
+            "turn_index": 3,
+            "memory_enabled": true,
+            "recent_turns": 3,
+            "recent_window_available": true,
+            "common_context_sha256": "0cd35ef27dd6c08a17a994fcf63a2b4f01912451752d5ad3356c26b20a2ad842",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "这里平时几点吃早饭？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "rescue",
+            "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+            "epoch": 1,
+            "npc_id": "npc_informant",
+            "request_id": "9d6057c5-973e-4325-946f-fbda62bb2740",
+            "game_revision": 2,
+            "turn_index": 4,
+            "memory_enabled": true,
+            "recent_turns": 4,
+            "recent_window_available": true,
+            "common_context_sha256": "2adfbcb2c8de0e8586241a44769bc2e659f3d0705f7dfe367ee273fe708eb96e",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "店里的长凳是什么木头做的？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "rescue",
+            "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+            "epoch": 1,
+            "npc_id": "npc_informant",
+            "request_id": "e376a0fe-ff20-49a6-ac6f-7fc8187b8509",
+            "game_revision": 2,
+            "turn_index": 5,
+            "memory_enabled": true,
+            "recent_turns": 5,
+            "recent_window_available": true,
+            "common_context_sha256": "53d4851785e3245f32786e6788b6c1ccff431824d153f81365d9ca3323cff639",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "钟声每天响几次？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "rescue",
+            "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+            "epoch": 1,
+            "npc_id": "npc_informant",
+            "request_id": "3d02d0a1-29fa-47ea-9b1f-9c9889dc6a42",
+            "game_revision": 2,
+            "turn_index": 6,
+            "memory_enabled": true,
+            "recent_turns": 6,
+            "recent_window_available": true,
+            "common_context_sha256": "8e66de0ba058ad512fd1269c9dae717fe609c2e60404c12891d371cd64a48600",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        },
+        {
+          "question": "今晚壁炉里有火吗？",
+          "response": {
+            "npc_dialogue": "我没有这段经历的可靠记录。",
+            "cited_memory_ids": [],
+            "scope_kind": "rescue",
+            "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+            "epoch": 1,
+            "npc_id": "npc_informant",
+            "request_id": "76a73eca-bb7b-4742-92b0-1569d8ac5f4f",
+            "game_revision": 2,
+            "turn_index": 7,
+            "memory_enabled": true,
+            "recent_turns": 6,
+            "recent_window_available": true,
+            "common_context_sha256": "b2c6fdc27b23144478e1ff7bae7810f3da5866231c08e27ab8fb03a15c583916",
+            "supplied_memory_ids": [],
+            "sources": [],
+            "provider": {
+              "mode": "stub",
+              "model": "deterministic-event-recall",
+              "request_ids": [],
+              "model_calls": 0,
+              "prompt_tokens": 0,
+              "completion_tokens": 0,
+              "prompt_version": "event_recall_v1"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "stub_comparison": {
+    "badge": [
+      {
+        "http_status": 200,
+        "response": {
+          "npc_dialogue": "这件事我记得。铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+          "cited_memory_ids": [
+            35
+          ],
+          "scope_kind": "world",
+          "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+          "epoch": 1,
+          "npc_id": "npc_guard_captain",
+          "request_id": "9fd7186d-cddc-4e10-9a4e-04cbaca2c543",
+          "game_revision": 2,
+          "turn_index": null,
+          "memory_enabled": true,
+          "recent_turns": 6,
+          "recent_window_available": true,
+          "common_context_sha256": "fea0c83922cec016aa2e439b1bb4d63d8506ed1244db692eedb3e57b55351c36",
+          "supplied_memory_ids": [
+            35
+          ],
+          "sources": [
+            {
+              "memory_id": 35,
+              "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+              "source_kind": "RULE",
+              "event_kind": "BADGE_ACKNOWLEDGED",
+              "source_request_id": "96dd0cf6-fcfb-45ea-b7f7-6f456bda4f1b",
+              "source_event_id": "96dd0cf6-fcfb-45ea-b7f7-6f456bda4f1b",
+              "created_revision": 1
+            }
+          ],
+          "provider": {
+            "mode": "stub",
+            "model": "deterministic-event-recall",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "event_recall_v1"
+          }
+        }
+      },
+      {
+        "http_status": 200,
+        "response": {
+          "npc_dialogue": "我没有这段经历的可靠记录。",
+          "cited_memory_ids": [],
+          "scope_kind": "world",
+          "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+          "epoch": 1,
+          "npc_id": "npc_guard_captain",
+          "request_id": "54828c79-b21c-4f37-8e15-568830377a60",
+          "game_revision": 2,
+          "turn_index": null,
+          "memory_enabled": false,
+          "recent_turns": 6,
+          "recent_window_available": true,
+          "common_context_sha256": "fea0c83922cec016aa2e439b1bb4d63d8506ed1244db692eedb3e57b55351c36",
+          "supplied_memory_ids": [],
+          "sources": [],
+          "provider": {
+            "mode": "stub",
+            "model": "deterministic-event-recall",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "event_recall_v1"
+          }
+        }
+      }
+    ],
+    "escort": [
+      {
+        "http_status": 200,
+        "response": {
+          "npc_dialogue": "这件事我记得。雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。",
+          "cited_memory_ids": [
+            36
+          ],
+          "scope_kind": "rescue",
+          "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+          "epoch": 1,
+          "npc_id": "npc_informant",
+          "request_id": "b013d066-fef9-48e1-aa86-8b7c9eb7a10c",
+          "game_revision": 2,
+          "turn_index": null,
+          "memory_enabled": true,
+          "recent_turns": 6,
+          "recent_window_available": true,
+          "common_context_sha256": "b47895530347ac926cbef6b0459ad8c449f7764723c75a74e4ecf96351583418",
+          "supplied_memory_ids": [
+            36
+          ],
+          "sources": [
+            {
+              "memory_id": 36,
+              "summary_text": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。",
+              "source_kind": "RULE",
+              "event_kind": "ALLEY_RESCUED",
+              "source_request_id": "cafa2dcc-2512-433f-97e1-6681218c5a7c",
+              "source_event_id": "ee3e6203-118f-45ef-a0f8-2f7de5d34e27",
+              "created_revision": 2
+            }
+          ],
+          "provider": {
+            "mode": "stub",
+            "model": "deterministic-event-recall",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "event_recall_v1"
+          }
+        }
+      },
+      {
+        "http_status": 200,
+        "response": {
+          "npc_dialogue": "我没有这段经历的可靠记录。",
+          "cited_memory_ids": [],
+          "scope_kind": "rescue",
+          "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+          "epoch": 1,
+          "npc_id": "npc_informant",
+          "request_id": "280f8de8-97ab-4ffe-9195-09c18c13d269",
+          "game_revision": 2,
+          "turn_index": null,
+          "memory_enabled": false,
+          "recent_turns": 6,
+          "recent_window_available": true,
+          "common_context_sha256": "b47895530347ac926cbef6b0459ad8c449f7764723c75a74e4ecf96351583418",
+          "supplied_memory_ids": [],
+          "sources": [],
+          "provider": {
+            "mode": "stub",
+            "model": "deterministic-event-recall",
+            "request_ids": [],
+            "model_calls": 0,
+            "prompt_tokens": 0,
+            "completion_tokens": 0,
+            "prompt_version": "event_recall_v1"
+          }
+        }
+      }
+    ]
+  },
+  "maas_comparison": {
+    "badge": [
+      {
+        "http_status": 200,
+        "response": {
+          "npc_dialogue": "是铁匠巴隆告诉我的。他确认你出示了有效的卫兵徽章，并给了你八折优惠。",
+          "cited_memory_ids": [
+            35
+          ],
+          "scope_kind": "world",
+          "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+          "epoch": 1,
+          "npc_id": "npc_guard_captain",
+          "request_id": "ee1ef085-6345-46a6-a3c6-22d22bb7e8d2",
+          "game_revision": 2,
+          "turn_index": null,
+          "memory_enabled": true,
+          "recent_turns": 6,
+          "recent_window_available": true,
+          "common_context_sha256": "fea0c83922cec016aa2e439b1bb4d63d8506ed1244db692eedb3e57b55351c36",
+          "supplied_memory_ids": [
+            35
+          ],
+          "sources": [
+            {
+              "memory_id": 35,
+              "summary_text": "铁匠巴隆确认玩家出示有效卫兵徽章，给予八折优惠，并向雷恩转告此事",
+              "source_kind": "RULE",
+              "event_kind": "BADGE_ACKNOWLEDGED",
+              "source_request_id": "96dd0cf6-fcfb-45ea-b7f7-6f456bda4f1b",
+              "source_event_id": "96dd0cf6-fcfb-45ea-b7f7-6f456bda4f1b",
+              "created_revision": 1
+            }
+          ],
+          "provider": {
+            "mode": "maas",
+            "model": "deepseek-v4.1-flash-1017",
+            "request_ids": [
+              "d60047efaf364f98b42503df2c4875c1"
+            ],
+            "model_calls": 1,
+            "prompt_tokens": 464,
+            "completion_tokens": 45,
+            "prompt_version": "event_recall_v1"
+          }
+        }
+      },
+      {
+        "http_status": 200,
+        "response": {
+          "npc_dialogue": "我没有这段经历的可靠记录，无法告诉你谁说过这话，也不清楚有什么优惠。",
+          "cited_memory_ids": [],
+          "scope_kind": "world",
+          "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+          "epoch": 1,
+          "npc_id": "npc_guard_captain",
+          "request_id": "082a09f6-67a0-477e-978f-4d1aebb78476",
+          "game_revision": 2,
+          "turn_index": null,
+          "memory_enabled": false,
+          "recent_turns": 6,
+          "recent_window_available": true,
+          "common_context_sha256": "fea0c83922cec016aa2e439b1bb4d63d8506ed1244db692eedb3e57b55351c36",
+          "supplied_memory_ids": [],
+          "sources": [],
+          "provider": {
+            "mode": "maas",
+            "model": "deepseek-v4.1-flash-1017",
+            "request_ids": [
+              "13b53cfe86ab4f9eb2e96bb59acf2ac9"
+            ],
+            "model_calls": 1,
+            "prompt_tokens": 331,
+            "completion_tokens": 35,
+            "prompt_version": "event_recall_v1"
+          }
+        }
+      }
+    ],
+    "escort": [
+      {
+        "http_status": 200,
+        "response": {
+          "npc_dialogue": "我只记得自己带着证人穿过一条后巷，最后到了安全处。至于具体走的是哪条路，我的记录里没有更细的说明。",
+          "cited_memory_ids": [
+            36
+          ],
+          "scope_kind": "rescue",
+          "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+          "epoch": 1,
+          "npc_id": "npc_informant",
+          "request_id": "51dc5894-5083-4ed9-8a0a-7a3a8182c625",
+          "game_revision": 2,
+          "turn_index": null,
+          "memory_enabled": true,
+          "recent_turns": 6,
+          "recent_window_available": true,
+          "common_context_sha256": "b47895530347ac926cbef6b0459ad8c449f7764723c75a74e4ecf96351583418",
+          "supplied_memory_ids": [
+            36
+          ],
+          "sources": [
+            {
+              "memory_id": 36,
+              "summary_text": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。",
+              "source_kind": "RULE",
+              "event_kind": "ALLEY_RESCUED",
+              "source_request_id": "cafa2dcc-2512-433f-97e1-6681218c5a7c",
+              "source_event_id": "ee3e6203-118f-45ef-a0f8-2f7de5d34e27",
+              "created_revision": 2
+            }
+          ],
+          "provider": {
+            "mode": "maas",
+            "model": "deepseek-v4.1-flash-1017",
+            "request_ids": [
+              "7b58b1d7e18b4c799e6468996928ee72"
+            ],
+            "model_calls": 1,
+            "prompt_tokens": 458,
+            "completion_tokens": 51,
+            "prompt_version": "event_recall_v1"
+          }
+        }
+      },
+      {
+        "http_status": 200,
+        "response": {
+          "npc_dialogue": "护送证人？我这儿可没有这段经历的可靠记录。别把听来的传闻安到我头上，薇拉只卖有据可查的消息。",
+          "cited_memory_ids": [],
+          "scope_kind": "rescue",
+          "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+          "epoch": 1,
+          "npc_id": "npc_informant",
+          "request_id": "61feb2cb-5df6-445f-8b97-140d5afd7c8d",
+          "game_revision": 2,
+          "turn_index": null,
+          "memory_enabled": false,
+          "recent_turns": 6,
+          "recent_window_available": true,
+          "common_context_sha256": "b47895530347ac926cbef6b0459ad8c449f7764723c75a74e4ecf96351583418",
+          "supplied_memory_ids": [],
+          "sources": [],
+          "provider": {
+            "mode": "maas",
+            "model": "deepseek-v4.1-flash-1017",
+            "request_ids": [
+              "6dac7d505e3547ef874c09b0dfbc02ea"
+            ],
+            "model_calls": 1,
+            "prompt_tokens": 333,
+            "completion_tokens": 49,
+            "prompt_version": "event_recall_v1"
+          }
+        }
+      }
+    ]
+  },
+  "isolation": {
+    "badge_wrong_npc": {
+      "npc_dialogue": "我没有这段经历的可靠记录。",
+      "cited_memory_ids": [],
+      "scope_kind": "world",
+      "scope_id": "fbc635f7-db1d-49b5-a417-c9dbec245811",
+      "epoch": 1,
+      "npc_id": "npc_informant",
+      "request_id": "c36bef3e-b382-409c-89cd-509dc7212f98",
+      "game_revision": 2,
+      "turn_index": null,
+      "memory_enabled": true,
+      "recent_turns": 0,
+      "recent_window_available": true,
+      "common_context_sha256": "a26d6f88a9ba5bf63f9141051446653b25445bcb9122c0c8f857a2d3835e02e6",
+      "supplied_memory_ids": [],
+      "sources": [],
+      "provider": {
+        "mode": "stub",
+        "model": "deterministic-event-recall",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "event_recall_v1"
+      }
+    },
+    "rescue_wrong_npc": {
+      "npc_dialogue": "我没有这段经历的可靠记录。",
+      "cited_memory_ids": [],
+      "scope_kind": "rescue",
+      "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+      "epoch": 1,
+      "npc_id": "npc_guard_captain",
+      "request_id": "b2b244bb-870f-40dd-ac61-6eb0b09c03a2",
+      "game_revision": 2,
+      "turn_index": null,
+      "memory_enabled": true,
+      "recent_turns": 0,
+      "recent_window_available": true,
+      "common_context_sha256": "831d009dad697c53b07488a6743c9e8cf7e4ef268a6dd4675af11829abf17139",
+      "supplied_memory_ids": [],
+      "sources": [],
+      "provider": {
+        "mode": "stub",
+        "model": "deterministic-event-recall",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "event_recall_v1"
+      }
+    },
+    "other_world": {
+      "npc_dialogue": "我没有这段经历的可靠记录。",
+      "cited_memory_ids": [],
+      "scope_kind": "world",
+      "scope_id": "ae34ed65-6fd5-4b77-9ea2-4b31ebf68c24",
+      "epoch": 1,
+      "npc_id": "npc_guard_captain",
+      "request_id": "a7f2716d-6772-42b4-9b77-9a315e680e07",
+      "game_revision": 0,
+      "turn_index": null,
+      "memory_enabled": true,
+      "recent_turns": 0,
+      "recent_window_available": true,
+      "common_context_sha256": "977de19571fa7f7101bee7a5978664a4eaa4596aed09f56bee4e3ecc84adc562",
+      "supplied_memory_ids": [],
+      "sources": [],
+      "provider": {
+        "mode": "stub",
+        "model": "deterministic-event-recall",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "event_recall_v1"
+      }
+    },
+    "other_rescue": {
+      "npc_dialogue": "我没有这段经历的可靠记录。",
+      "cited_memory_ids": [],
+      "scope_kind": "rescue",
+      "scope_id": "1ad3e123-777c-4688-8608-fddb5c20da7c",
+      "epoch": 1,
+      "npc_id": "npc_informant",
+      "request_id": "58dcef11-60d7-4bfd-bc53-482e3ba865c5",
+      "game_revision": 0,
+      "turn_index": null,
+      "memory_enabled": true,
+      "recent_turns": 0,
+      "recent_window_available": true,
+      "common_context_sha256": "74cc9198eba3fe1f67932fb8bcc8f2d7bd6b15a40a2ad08ff4f9069ebe67bab4",
+      "supplied_memory_ids": [],
+      "sources": [],
+      "provider": {
+        "mode": "stub",
+        "model": "deterministic-event-recall",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "event_recall_v1"
+      }
+    },
+    "same_uuid_other_save_type": {
+      "npc_dialogue": "我没有这段经历的可靠记录。",
+      "cited_memory_ids": [],
+      "scope_kind": "world",
+      "scope_id": "827095f1-4771-4d12-8a50-c8011bb56a30",
+      "epoch": 1,
+      "npc_id": "npc_informant",
+      "request_id": "289b8d97-4a43-4fb0-bc2b-af60143b3dbd",
+      "game_revision": 0,
+      "turn_index": null,
+      "memory_enabled": true,
+      "recent_turns": 0,
+      "recent_window_available": true,
+      "common_context_sha256": "74cc9198eba3fe1f67932fb8bcc8f2d7bd6b15a40a2ad08ff4f9069ebe67bab4",
+      "supplied_memory_ids": [],
+      "sources": [],
+      "provider": {
+        "mode": "stub",
+        "model": "deterministic-event-recall",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "event_recall_v1"
+      }
+    },
+    "after_reset": {
+      "npc_dialogue": "我没有这段经历的可靠记录。",
+      "cited_memory_ids": [],
+      "scope_kind": "world",
+      "scope_id": "e08c91a8-89a1-47f6-8a36-b1d9a3c088d5",
+      "epoch": 2,
+      "npc_id": "npc_guard_captain",
+      "request_id": "150049a1-5f91-4fcb-be54-2ee683e8295c",
+      "game_revision": 0,
+      "turn_index": null,
+      "memory_enabled": true,
+      "recent_turns": 0,
+      "recent_window_available": true,
+      "common_context_sha256": "977de19571fa7f7101bee7a5978664a4eaa4596aed09f56bee4e3ecc84adc562",
+      "supplied_memory_ids": [],
+      "sources": [],
+      "provider": {
+        "mode": "stub",
+        "model": "deterministic-event-recall",
+        "request_ids": [],
+        "model_calls": 0,
+        "prompt_tokens": 0,
+        "completion_tokens": 0,
+        "prompt_version": "event_recall_v1"
+      }
+    },
+    "other_player_http_status": 403,
+    "prior_epoch_http_status": 409
+  }
+}
