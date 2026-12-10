@@ -6,7 +6,7 @@ from pydantic import Field, StrictBool, StrictInt, field_validator
 
 from backend.schemas import NPC, StrictModel
 
-RescueAction = Literal["vouch_for_witness", "create_diversion", "escort_back_alley", "escort_front_gate", "return_to_post"]
+RescueAction = Literal["vouch_for_witness", "go_to_guard", "create_diversion", "escort_back_alley", "escort_front_gate", "return_to_post"]
 Place = Literal["forge", "lobby", "gate_post", "back_room", "back_alley", "safe_front", "safe_alley"]
 Status = Literal["ACTIVE", "WON", "LOST"]
 
@@ -62,7 +62,7 @@ class Positions(StrictModel):
 class RescueEvent(StrictModel):
     event_id: str
     turn: Annotated[StrictInt, Field(ge=1, le=3)]
-    kind: Literal["GUARANTEE_DELIVERED", "GUARD_DIVERTED", "GUARD_RETURNED", "FRONT_RESCUED", "ALLEY_RESCUED", "CURFEW"]
+    kind: Literal["GUARANTEE_DELIVERED", "BLACKSMITH_VISITED_GUARD", "GUARD_DIVERTED", "GUARD_RETURNED", "FRONT_RESCUED", "ALLEY_RESCUED", "CURFEW"]
     actor: NPC | Literal["SYSTEM"]
     heard_by: list[NPC]
     text: Annotated[str, Field(min_length=1, max_length=300)]
@@ -83,8 +83,8 @@ class ProviderMetadata(StrictModel):
     model_calls: Annotated[StrictInt, Field(ge=0)]
     prompt_tokens: Annotated[StrictInt, Field(ge=0)] | None
     completion_tokens: Annotated[StrictInt, Field(ge=0)] | None
-    prompt_version: Literal["rescue_prompt_v1"] = "rescue_prompt_v1"
-    rule_version: Literal["rescue_rule_v1"] = "rescue_rule_v1"
+    prompt_version: Literal["rescue_prompt_v1", "rescue_prompt_v2"] = "rescue_prompt_v1"
+    rule_version: Literal["rescue_rule_v1", "rescue_rule_v2"] = "rescue_rule_v1"
 
 
 class RescueResult(StrictModel):

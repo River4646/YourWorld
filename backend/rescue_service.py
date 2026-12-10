@@ -61,19 +61,19 @@ def get(game_id, player_id):
         return RescueGameResponse.model_validate(describe(game, history_for(session, game_id))).model_dump(mode="json")
 
 
-def replay(session, request, request_hash):
+def replay(session, request, request_hashes):
     row = session.scalar(select(RescueReceipt).where(RescueReceipt.game_id == request.game_id, RescueReceipt.request_id == request.request_id))
     if row is None:
         return None
-    if row.request_hash != request_hash:
+    if row.request_hash not in request_hashes:
         raise ApiError(409, "IDEMPOTENCY_CONFLICT", "同一请求标识不能用于不同内容或配置。", request.request_id)
     return deepcopy(row.response_json)
 
 
-def snapshot(request, request_hash):
+def snapshot(request, request_hashes):
     with Session() as session, session.begin():
         game = require_game(session, request.game_id, request.player_id, request.request_id)
-        previous = replay(session, request, request_hash)
+        previous = replay(session, request, request_hashes)
         if previous:
             return None, previous
         if game.revision != request.expected_revision:
@@ -83,14 +83,14 @@ def snapshot(request, request_hash):
         return describe(game, history_for(session, game.game_id)), None
 
 
-def commit(request, request_hash, prior, decision: Decision):
+def commit(request, request_hashes, prior, decision: Decision):
     try:
         validate_candidate(decision.candidate.model_dump(), request.npc_id)
     except ValueError:
         raise ApiError(502, "MODEL_OUTPUT_INVALID", "角色动作不合法，本轮没有消耗。", request.request_id) from None
     with Session.begin() as session:
         game = require_game(session, request.game_id, request.player_id, request.request_id, lock=True)
-        previous = replay(session, request, request_hash)
+        previous = replay(session, request, request_hashes)
         if previous:
             return previous, True
         if game.revision != prior["revision"] or game.revision != request.expected_revision:
@@ -103,7 +103,7 @@ def commit(request, request_hash, prior, decision: Decision):
         game.revision, game.turns_used, game.updated_at = turn, turn, utcnow()
         history = [*deepcopy(prior["history"]), {"request_id": request.request_id, "revision": turn, "npc_id": request.npc_id, "player_input": request.player_input, "npc_dialogue": dialogue, "result": result, "provider": decision.metadata}]
         response = RescueTurnResponse.model_validate({**describe(game, history), "request_id": request.request_id, "npc_id": request.npc_id, "npc_dialogue": dialogue, "result": result, "provider": decision.metadata}).model_dump(mode="json")
-        session.add(RescueReceipt(game_id=game.game_id, request_id=request.request_id, request_hash=request_hash, revision=turn, npc_id=request.npc_id, player_input=request.player_input, response_json=response))
+        session.add(RescueReceipt(game_id=game.game_id, request_id=request.request_id, request_hash=request_hashes[0], revision=turn, npc_id=request.npc_id, player_input=request.player_input, response_json=response))
     try:
         trace({"event": "rescue_turn_committed", "game_id": request.game_id, "request_id": request.request_id, "revision": response["revision"], "mode": decision.metadata["mode"], "outcome": result["outcome"], "game_status": status})
     except ApiError:

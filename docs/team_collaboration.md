@@ -73,4 +73,4 @@ cd YourWorld
 
 2026-11-10，guo-yanying 提交的 [PR #1](https://github.com/River4646/YourWorld/pull/1) 已审阅并合并，仅新增独立 Hello World 页面。这验证了该账号的分支提交、提 PR 与集成流程，不代表业务程序、数据库或云部署通过验证，也不代表另一账号的机器完成验证。
 
-首次填写模板的工作要求见 [填表说明](documentation_assignment.md)，实际负责人、时限和交付状态以分配的 Issue 为准。历史 [启动会清单](kickoff_meeting.md) 只作参考。
+首次填写模板的工作要求见 [填表说明](documentation_assignment.md)，实际负责人、时限和交付状态以分配的 Issue 为准。

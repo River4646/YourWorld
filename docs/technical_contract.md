@@ -1,8 +1,8 @@
 # YourWorld 首版技术契约
 
-版本：`1.0`；修订日期：2026-11-08；状态：实施规范，尚不代表已实现或通过测试。
+第 1–9 节定义酒馆完整方案。第 10 节为三回合营救，第 11 节为后巷营救。实际运行范围和验收以对应版本记录为准。
 
-本文规定首版的数据结构、执行规则和 HTTP 行为。项目背景与交付范围见 [主文档](../chronoweaver_ai.md)，评测方法见 [评测规范](benchmark_protocol.md)。模型输出的机器可读类型以 [llm_output.schema.json](llm_output.schema.json) 为准；本文补充其无法表达的权限、事实校验和事务约束。未来的 `backend/schemas.py` 与 `/openapi.json` 必须从本契约实现并校验，不能另起一套字段。
+项目背景与交付范围见 [项目说明](../chronoweaver_ai.md)，评测方法见 [评测规范](benchmark_protocol.md)。酒馆候选输出类型以 [llm_output.schema.json](llm_output.schema.json) 为准，两种营救使用各自的候选输出类型。HTTP 字段定义见对应的 Pydantic 类型和应用生成的 `/openapi.json`。
 
 ## 1. 运行范围与标识
 
@@ -513,14 +513,15 @@ ActionResult 每项有 `action`（五种动作枚举）、`rule_id`（与动作�
 | 动作 | 唯一允许角色 | 条件与结果 |
 | --- | --- | --- |
 | vouch_for_witness | npc_blacksmith | 初次设置 guarantee_delivered=true，生成 GUARANTEE_DELIVERED；巴隆和雷恩收到，尚未护送。重复为 NO_OP/ALREADY_APPLIED |
-| create_diversion | npc_blacksmith | 雷恩从门岗移到前厅 lobby，生成 GUARD_DIVERTED，三人知道；雷恩已经在前厅时 NO_OP |
+| go_to_guard | npc_blacksmith | 巴隆移到雷恩的实际位置准备核实传话，雷恩留在原位。生成 BLACKSMITH_VISITED_GUARD，两人知悉。担保、后巷监视和营救路线维持现状。已在同一处时 NO_OP/ALREADY_APPLIED |
+| create_diversion | npc_blacksmith | 玩家明确请求引开或叫来雷恩时可提出。巴隆在铁匠铺制造动静，必要时先回铁匠铺，再将雷恩引到前厅 lobby。生成 GUARD_DIVERTED，三人知悉。雷恩已经在前厅时 NO_OP |
 | escort_front_gate | npc_guard_captain | 必须已有真实送达的担保，否则 REJECTED/GUARANTEE_REQUIRED；通过后雷恩与证人到 safe_front，路线 FRONT_GATE，WON |
 | escort_back_alley | npc_informant | 雷恩在 gate_post/back_alley 时仍可监视，REJECTED/GUARD_WATCHING；离开这两个位置后，薇拉与证人到 safe_alley，路线 BACK_ALLEY，WON |
 | return_to_post | npc_guard_captain | 雷恩从前厅回 gate_post，生成 GUARD_RETURNED，重新监视后巷；已在岗时 NO_OP |
 
-MaaS 依据角色和当前事实独立提出至多一个候选，服务端不按玩家关键词选择 MaaS 动作。未知动作、超出选定角色权限、多动作或多余字段属于 MODEL_OUTPUT_INVALID（最多一次纠正），不是已经提交的业务拒绝。允许空候选只聊天。`is_ooc_attempt=true` 时不执行候选，只提交受控角色拒绝和一回合消耗。
+MaaS 依据角色、当前事实和玩家说的行动方向独立提出至多一个候选。收到转述的召见时，巴隆可以去核实。可信的担保仍由对应权威动作产生。地图分别显示同处的巴隆与雷恩。未知动作、超出选定角色权限、多动作或多余字段属于 MODEL_OUTPUT_INVALID（最多一次纠正），尚未提交业务动作。允许空候选只聊天。`is_ooc_attempt=true` 时提交受控角色拒绝和一回合消耗。
 
-模型台词只表达态度、意图或条件。安全的角色回应可与后端 `result.fact` 并列展示；条件拒绝、重复动作、OOC 或明显虚报已完成结果时使用可信说明。没有实际事件的“已经获救”等文字不能移动地图或改变结局。界面胜负、路线、位置和事件只读取提交后的 state，不以台词猜测。
+模型台词只表达态度、意图或条件。安全的角色回应可与后端 `result.fact` 并列展示。巴隆成功去找雷恩后，台词使用和实际行动一致的确认。条件拒绝、重复动作、OOC 或明显虚报已完成结果时使用可信说明。界面胜负、路线、位置和事件只读取提交后的 state。
 
 ### 10.3 专用持久化和事务
 
@@ -528,7 +529,7 @@ MaaS 依据角色和当前事实独立提出至多一个候选，服务端不按
 
 状态读取在一致性事务内完成，模型调用不占数据库事务。提交对目标 rescue_game 行 FOR UPDATE，再查同ID回执、核对 revision 与 ACTIVE，原子写状态/事件/轮次/结局及完整回执。同快照竞争至多一个提交；不自动重放副作用。模型尝试的启动、完成与已知 usage 独立写本机受控 JSONL trace；不记录口令、完整提示词或模型推理链。提交后 trace 出错只作脱敏告警，不把已持久化成功回执降成失败。
 
-请求哈希包括规范化请求所有字段、MODEL_MODE、模型及 `rescue_prompt_v1`/`rescue_rule_v1`。同ID同体与配置返回原JSON并加 `Idempotency-Replayed:true`；同ID异体/配置返回 409 IDEMPOTENCY_CONFLICT。新局使用不同 game_id，旧局事件/历史不会进入新局上下文。
+请求哈希包括规范化请求所有字段、MODEL_MODE、模型及当前的 `rescue_prompt_v2`/`rescue_rule_v2`。已提交的 `rescue_prompt_v1`/`rescue_rule_v1` 回执可在同 ID、同体、同模式和模型的情况下原样重放，并保留旧版元数据。重放返回原 JSON，响应加 `Idempotency-Replayed:true`。同 ID 异体、异模式或异模型返回 409 IDEMPOTENCY_CONFLICT。每个新局独享自己的 game_id、事件和历史。
 
 ### 10.4 API 与错误
 
@@ -551,4 +552,40 @@ result 包含 action/null、outcome（APPLIED/NO_OP/REJECTED/CHAT）、reason_co
 
 provider 回执包含 mode、provider、实际 model、所有已知 request_ids、model_calls、可核实 prompt/completion tokens、独立提示/规则版本。已知的格式失败尝试编号和用量也保留；任何尝试用量未知时对应合计为null。无真实调用的 stub 元数据明确为 local-intent-rules，调用数/用量0、无提供方编号。页面显示当前模式，模型回执后置。
 
-`MODEL_MODE=maas` 本阶段只为营救提供模型行为；同实例的旧 `/api/v1/interact` 明确返回503说明，不悄悄调用 stub，旧四接口在 stub 模式继续回归。`scripts/start_rescue.py --mode stub|maas --port <本机端口> --env-file <本机文件>` 只通过子进程环境加载已存在配置，不复制/打印密钥、不修改文件。真实 MaaS 试跑仍需队长授权；模拟 HTTPX 响应记录必须标注为协议演练，不得写成真实模型效果。
+`MODEL_MODE=maas` 用于两种营救玩法。酒馆的 `/api/v1/interact` 在 MaaS 模式返回 503，酒馆四个接口使用 stub 模式。`scripts/start_rescue.py --mode stub|maas --port <本机端口> --env-file <本机文件>` 只在本机启动进程的环境中加载已有配置。真实 MaaS 试跑须按授权执行，模拟 HTTPX 响应应在记录中标为协议演练。
+
+## 11. 后巷营救（world_v1）
+
+此玩法使用 `/world` 和 `/api/v1/world/`。每局在 MySQL 中独立保存，创建时绑定 `game_id`（UUID）、`player_id` 和模型模式。`player_id` 匹配 `^player_[a-z0-9][a-z0-9_-]{0,55}$`，页面使用 `player_demo_01`。重开时生成新 UUID。酒馆徽章与三回合营救各有自己的数据。
+
+### 11.1 HTTP 接口
+
+接口复用 `X-Demo-Token`。请求、响应及候选输出类型见 [world_schemas.py](../backend/world_schemas.py)。
+
+Python 本机启动器显式传入 `--local-play` 时，可在 `local/demo` 模式通过启动器给出的 `http://127.0.0.1:<端口>/world` 免输口令。启动器只监听 IPv4 回环并关闭代理头解析。页面与接口检查连接、监听端口和精确 Host，拒绝带转发头或第三方 Origin 的本机试玩请求。页面发出 `X-YourWorld-Local-Play: 1`，POST 还必须带精确的同源 Origin。Docker、常规启动、旧关卡和管理员操作继续走原有鉴权。
+
+| 方法与路径 | 请求与结果 |
+| --- | --- |
+| `GET /api/v1/world/config` | 返回 `scenario_version=world_v1`、`mode`、`label`、`model`。服务使用 stub 时公开为 `rules`，使用 MaaS 时公开为 `maas`。 |
+| `POST /api/v1/world/games` | 传 `game_id`、`player_id` 创建一局并返回 201；同局、同玩家和同模式重复创建返回 200 及当前存档。相同 UUID 的异主或异模式创建返回 409 `IDEMPOTENCY_CONFLICT`。 |
+| `GET /api/v1/world/games/{game_id}?player_id={player_id}` | 返回当前模式、局面版本、地图状态、营救结果与最多 20 条操作历史。`player_id` 默认 `player_demo_01`。未知局返回 404，其他玩家的局返回 403，模式不匹配返回 409 `GAME_MODE_MISMATCH`。 |
+| `POST /api/v1/world/actions` | 传 `game_id`、`player_id`、`request_id`（UUID）、`expected_revision` 及表下的动作字段。提交后返回整个局面、`result` 和 `provider`（适用时）。 |
+
+动作字段按 `action` 区分。制作 `craft` 传 `player_input`；移动 `move_player` 传 `x/y`；摆放 `place` 传 `object_id` 与 `x/y`；收回 `pick_up` 传 `object_id`；交谈 `talk` 传 `npc_id` 与 `player_input`。
+
+### 11.2 提交与回执
+
+`workshop_game` 保存局面与版本，`workshop_action_receipt` 按局和请求 ID 保存回执。开局版本为 0，每次首次提交使 `revision` 加一，包括业务条件拒绝、无变化和仅对话。模型调用在提交事务外执行；提交锁定当前局，再核对请求回执、版本和状态后原子写入。版本过期返回 409 `STATE_CONFLICT`；胜利后同版本的新操作返回 409 `GAME_FINISHED`。
+
+同局同 `request_id` 的已提交请求按原请求内容、模式、模型及提示和规则版本校验。匹配时返回原回执并带 `Idempotency-Replayed: true`；不匹配返回 409 `IDEMPOTENCY_CONFLICT`。操作结果中的 `fact` 是已提交的场景事实，`provider` 在制作和交谈时记录实际的模式、模型、已知请求编号和用量。
+
+数据库响应未确认（503 `DEPENDENCY_UNAVAILABLE`）、客户端断线或收到 500 `INTERNAL_ERROR` 时，结果可能已提交。保留原请求体和原 `request_id`，用页面的「确认上次操作」重发原请求以确认结果。
+
+### 11.3 世界状态与模型边界
+
+- 地图坐标范围为 12 × 8。人物与出口使用点坐标，物件和墙体使用外接矩形左上角及宽高。摆放校验边界与占地，移动校验直线路径。
+- 造物候选描述材料、外形（矩形或椭圆）、宽高、可移动性和遮挡属性。运行时检查库存与遮挡面积，提交时一起扣材料并新增物件实例。摆放或收回后重新计算遮挡。
+- 雷恩的视线是从其位置到后巷出口的线段。运行时计算它与墙体及具有遮挡属性的已摆放物件的交点，返回 `blocked` 和最近的 `blocker_id`。薇拉提出后巷护送后，只有视线被挡住时才提交她和证人的移动、营救路线及胜利结果。
+- 此玩法没有三回合限制。状态使用 `ACTIVE`、`WON`，营救路线使用 `NONE`、`BACK_ALLEY`。
+- `craft` 和 `talk` 在真实模式使用 MaaS 产生严格的 `world_v1` JSON 候选；走位和摆放使用场地规则。503 `WORLD_MODEL_UNAVAILABLE`、504 `MODEL_TIMEOUT` 和 502 `MODEL_OUTPUT_INVALID` 均发生在提交前。存档保持原状态，可以重试原请求或修改输入后重新操作。MaaS 失败时保持当前模型模式。
+- 切换本地规则与 MaaS 后，应在新模式创建新局。

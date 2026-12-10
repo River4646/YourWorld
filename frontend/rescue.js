@@ -50,7 +50,7 @@ function selectNpc(npc) {
   el("talk-title").textContent=`与${names[npc]}交谈`;
   el("npc-description").textContent=descriptions[npc]+(game?` 此刻在${places[game.state.positions[npc]]}。`:"");
 }
-function positionMarker(marker,place,witness=false) {
+function positionMarker(marker,place,witness=false,horizontalOffset=0) {
   const point=[...spots[place]];
   if(witness) {
     if(place==="back_room"){
@@ -60,11 +60,18 @@ function positionMarker(marker,place,witness=false) {
     else if(place==="safe_front"||place==="safe_alley")point[1]+=52;
   }
   marker.style.left=`${point[0]/9}%`;
+  marker.style.marginLeft=`${horizontalOffset}px`;
   marker.style.top=`${point[1]/4.4}%`;
   marker.setAttribute("aria-label",witness?`证人在${places[place]}`:`与${names[marker.dataset.mapNpc]}交谈，位于${places[place]}`);
 }
 function drawMap(state) {
-  document.querySelectorAll("[data-map-npc]").forEach(marker=>positionMarker(marker,state.positions[marker.dataset.mapNpc]));
+  const positions=state.positions;
+  const samePlace=positions.npc_blacksmith===positions.npc_guard_captain;
+  document.querySelectorAll("[data-map-npc]").forEach(marker=>{
+    const npc=marker.dataset.mapNpc;
+    const offset=samePlace?({npc_blacksmith:-24,npc_guard_captain:24}[npc]||0):0;
+    positionMarker(marker,positions[npc],false,offset);
+  });
   positionMarker(el("witness-marker"),state.positions.witness,true);
   el("front-route").classList.toggle("active",state.route==="FRONT_GATE");
   el("alley-route").classList.toggle("active",state.route==="BACK_ALLEY");
@@ -125,7 +132,8 @@ function render(result) {
   drawMap(result.state);
   selectNpc(selectedNpc);
   drawHistory(result.history);
-  el("map-fact").textContent=`证人在${places[result.state.positions.witness]}；雷恩在${places[result.state.positions.npc_guard_captain]}。`;
+  const {witness,npc_blacksmith,npc_guard_captain}=result.state.positions;
+  el("map-fact").textContent=`证人在${places[witness]}，巴隆在${places[npc_blacksmith]}，雷恩在${places[npc_guard_captain]}。`;
   el("events").replaceChildren();
   for(const event of result.state.events) {
     const item=document.createElement("li"),meta=document.createElement("small");

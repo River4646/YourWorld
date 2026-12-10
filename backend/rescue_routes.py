@@ -1,4 +1,3 @@
-import time
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Request, Response
@@ -37,14 +36,20 @@ def install(app, access, errors):
     @router.post("/turns", response_model=RescueTurnResponse, responses=errors)
     async def turn(body: RescueTurn, request: Request, response: Response):
         request.state.request_id = body.request_id
-        request_hash = digest({**body.model_dump(), "mode": settings().model_mode, "model": settings().maas_model if settings().model_mode == "maas" else "stub", "prompt_version": rescue_engine.PROMPT_VERSION, "rule_version": rescue_engine.RULE_VERSION})
-        snapshot, replay = await run_in_threadpool(rescue_service.snapshot, body, request_hash)
+        config = settings()
+        identity = {**body.model_dump(), "mode": config.model_mode, "model": config.maas_model if config.model_mode == "maas" else "stub"}
+        # A request already committed in v1 keeps its original result after upgrade.
+        request_hashes = (
+            digest({**identity, "prompt_version": rescue_engine.PROMPT_VERSION, "rule_version": rescue_engine.RULE_VERSION}),
+            digest({**identity, "prompt_version": "rescue_prompt_v1", "rule_version": "rescue_rule_v1"}),
+        )
+        snapshot, replay = await run_in_threadpool(rescue_service.snapshot, body, request_hashes)
         if replay:
             response.headers["Idempotency-Replayed"] = "true"
             return replay
         context = visible_context(snapshot, body.npc_id)
         decision = await rescue_engine.decide(body, context)
-        result, replayed = await run_in_threadpool(rescue_service.commit, body, request_hash, snapshot, decision)
+        result, replayed = await run_in_threadpool(rescue_service.commit, body, request_hashes, snapshot, decision)
         if replayed:
             response.headers["Idempotency-Replayed"] = "true"
         return result

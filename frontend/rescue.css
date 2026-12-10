@@ -129,6 +129,13 @@ h2{
   color:var(--muted);
   white-space:nowrap
 }
+.world-link{
+  display:inline-block;
+  margin-top:10px;
+  color:var(--gold);
+  font-weight:700;
+  text-underline-offset:4px
+}
 button{
   font:inherit;
   font-size:14px;
