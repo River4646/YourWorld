@@ -1,0 +1,38 @@
+Browser tab: 1755968908, Title: "YourWorld · 铁与暗影", URL: "http://127.0.0.1:8091/".
+The following is a diff from the previous accessibility tree with ~ and + representing changed and added elements, respectively. Removed elements are summarized by ID range.
+Removed element IDs: 239-272
++		274 text 4a76ba60-b13d-4d69-ae3a-f4dc6b3f9f57 · 代际 1 / 版本 4
++			275 container 讨价还价已完成
++				276 text 讨价还价已完成
++			277 text 否
++			278 container 黑市通行证
++				279 text 黑市通行证
++			280 text NONE
++			281 container 铁匠铺折扣率
++				282 text 铁匠铺折扣率
++			283 text 原价
++			284 container 卫兵态度
++				285 text 卫兵态度
++			286 text NEUTRAL
++			287 container 玩家金币
++				288 text 玩家金币
++			289 text 20
++			290 container 持有卫兵徽章
++				291 text 持有卫兵徽章
++			292 text 否
++			293 container 玩家被通缉
++				294 text 玩家被通缉
++			295 text 否
++			296 container 后院暗门已解锁
++				297 text 后院暗门已解锁
++			298 text 否
++			299 container 城镇警戒等级
++				300 text 城镇警戒等级
++			301 text LOW
++			302 text 铁匠·巴隆
++			303 text 信任 50 · 愤怒 10 · 恐惧 10 · 喜悦 30
++			304 text 卫兵队长·雷恩
++			305 text 信任 50 · 愤怒 10 · 恐惧 10 · 喜悦 30
++			306 text 情报贩子·薇拉
++			307 text 信任 50 · 愤怒 10 · 恐惧 10 · 喜悦 30
+The focused UI element is 1 AXWebArea YourWorld · 铁与暗影, URL: 127.0.0.1:8091/

@@ -9,6 +9,9 @@
 *.yaml text eol=lf
 *.txt text eol=lf
 *.in text eol=lf
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
 *.docx binary
 *.png binary
 *.zip binary

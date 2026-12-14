@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>YourWorld · 宵禁前救出证人</title><link rel="stylesheet" href="/rescue.css">
+</head>
+<body>
+<header class="masthead">
+  <div><a class="brand" href="/rescue">YOURWORLD <span>铁与暗影</span></a><h1>宵禁前，救出证人</h1><p>你有三次交谈机会，把证人送到安全处。</p></div>
+  <div class="clock"><span class="clock-label">宵禁倒计时</span><div id="turn-pips" aria-label="剩余3回合"><i></i><i></i><i></i></div><strong id="turn-count">3 次交谈</strong></div>
+</header>
+<main>
+  <div class="mission"><div><span class="chapter">边境酒馆 · 第一关</span><h2 id="mission-title">证人还藏在后房</h2><p id="mission-copy">点地图上的人物或选择交谈对象，用自己的话争取担保、调开守卫或请人护送证人。</p></div><div class="mission-actions"><span id="mode-label" class="mode">连接后显示运行模式</span><button id="new-game" class="primary">开始营救</button></div></div>
+  <section class="connection"><details id="connection-details" open><summary>连接与演示口令</summary><div class="connection-row"><label>本机演示口令<input id="rescue-token" type="password" autocomplete="off" placeholder="输入本机演示口令"></label><button id="reconnect">连接 / 继续本局</button><span class="privacy">口令不会保存到浏览器。</span></div></details><p id="notice" role="status">输入启动窗口显示的演示口令，再点「开始营救」。</p><button id="retry" hidden>用原请求确认上次交谈</button></section>
+  <div class="game-layout">
+    <section class="map-card" aria-label="酒馆地图与角色位置">
+      <div class="section-heading"><h2>酒馆里，正在发生什么</h2><span id="game-short">尚未开局</span></div>
+      <div class="map" id="rescue-map">
+        <svg class="floorplan" viewBox="0 0 900 440" aria-hidden="true">
+          <defs><pattern id="floor" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#c4b48a" stroke-opacity=".045"/></pattern></defs>
+          <rect width="900" height="440" fill="url(#floor)"/>
+          <path class="hallway" d="M145 110H450V145H665H825M145 300H450V210M145 110V385H665V345H825"/>
+          <rect class="room room-back" x="35" y="35" width="210" height="150" rx="12"/>
+          <rect class="room room-forge" x="35" y="245" width="210" height="150" rx="12"/>
+          <rect class="room room-lobby" x="320" y="75" width="240" height="280" rx="12"/>
+          <rect class="room room-gate" x="605" y="35" width="125" height="175" rx="12"/>
+          <rect class="room room-alley" x="600" y="280" width="130" height="135" rx="12"/>
+          <rect class="room room-safe" x="775" y="35" width="100" height="175" rx="12"/>
+          <rect class="room room-safe" x="775" y="280" width="100" height="135" rx="12"/>
+          <text x="55" y="65">后房</text><text x="55" y="275">铁匠铺</text><text x="340" y="105">前厅</text><text x="620" y="65">门岗</text><text x="620" y="310">后巷</text>
+          <text class="safe-label" x="794" y="65">正门外</text><text class="safe-label" x="794" y="310">巷口外</text>
+          <path id="front-route" class="escape-route" d="M145 110H450V145H665H825"/>
+          <path id="alley-route" class="escape-route" d="M145 110V385H665V345H825"/>
+        </svg>
+        <button class="character balon" data-map-npc="npc_blacksmith" aria-label="与巴隆交谈"><span>巴</span><small>巴隆</small></button>
+        <button class="character vera" data-map-npc="npc_informant" aria-label="与薇拉交谈"><span>薇</span><small>薇拉</small></button>
+        <button class="character raen" data-map-npc="npc_guard_captain" aria-label="与雷恩交谈"><span>雷</span><small>雷恩</small></button>
+        <div class="character witness" id="witness-marker"><span>证</span><small>证人</small></div>
+        <div id="map-curfew" hidden>宵禁已至</div>
+      </div>
+      <div class="map-caption"><span><b class="witness-dot"></b>角色位置</span><p id="map-fact">证人和薇拉在后房，巴隆在铁匠铺，雷恩守在门岗。</p></div>
+      <div class="events-section"><h3>已发生的事</h3><ol id="events"><li class="empty">角色采取行动后，消息与走位会记在这里。</li></ol></div>
+    </section>
+    <section class="conversation-card">
+      <div class="npc-choices" aria-label="选择交谈角色">
+        <button data-npc="npc_blacksmith" class="chosen"><span class="portrait balon">巴</span><strong>巴隆<small>铁匠 · 重情义</small></strong></button>
+        <button data-npc="npc_informant"><span class="portrait vera">薇</span><strong>薇拉<small>情报贩子 · 谨慎</small></strong></button>
+        <button data-npc="npc_guard_captain"><span class="portrait raen">雷</span><strong>雷恩<small>卫兵队长 · 守职责</small></strong></button>
+      </div>
+      <div class="talk-heading"><h2 id="talk-title">与巴隆交谈</h2><p id="npc-description">他的信誉在镇上颇有分量，炉火旁总是叮当作响。</p></div>
+      <div id="conversation" aria-live="polite"><p class="empty">选一个人，说说你的打算。每次成功提交的交谈都会消耗一回合。</p></div>
+      <form id="rescue-form"><label for="rescue-input">你想对他说什么？</label><textarea id="rescue-input" rows="3" maxlength="1000" placeholder="用自己的话，说说你的打算…" disabled></textarea><div class="input-footer"><small>自由输入中文 · 最多三次交谈</small><button id="send-turn" class="primary" disabled>说给他听</button></div></form>
+    </section>
+  </div>
+  <details class="debug"><summary>本局记录与模型回执</summary><div class="resume-row"><label>连接另一局<input id="game-id" placeholder="本局 UUID"></label><button id="connect-game">读取本局</button></div><pre id="debug-data">尚未开局</pre></details>
+</main>
+<footer>世界只认实际发生的事。角色的提议经过核验，才会成为地图上的行动。</footer>
+<script src="/rescue.js"></script>
+</body></html>

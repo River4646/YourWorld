@@ -1,0 +1,1641 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "YourWorld · 本地固定回复酒馆",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/worlds": {
+      "post": {
+        "summary": "Create World",
+        "operationId": "create_world_api_v1_worlds_post",
+        "parameters": [
+          {
+            "name": "x-demo-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Token"
+            }
+          },
+          {
+            "name": "x-cw-experiment",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Cw-Experiment"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateWorld"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateResponse"
+                }
+              }
+            }
+          },
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateResponse"
+                }
+              }
+            },
+            "description": "Created"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    },
+    "/api/v1/interact": {
+      "post": {
+        "summary": "Interact",
+        "operationId": "interact_api_v1_interact_post",
+        "parameters": [
+          {
+            "name": "x-demo-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Token"
+            }
+          },
+          {
+            "name": "x-cw-experiment",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Cw-Experiment"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Interact"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InteractResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    },
+    "/api/v1/telemetry": {
+      "get": {
+        "summary": "Telemetry",
+        "operationId": "telemetry_api_v1_telemetry_get",
+        "parameters": [
+          {
+            "name": "world_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "World Id"
+            }
+          },
+          {
+            "name": "player_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Player Id"
+            }
+          },
+          {
+            "name": "x-demo-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Token"
+            }
+          },
+          {
+            "name": "x-cw-experiment",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Cw-Experiment"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TelemetryResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    },
+    "/api/v1/reset": {
+      "post": {
+        "summary": "Reset",
+        "operationId": "reset_api_v1_reset_post",
+        "parameters": [
+          {
+            "name": "x-demo-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Demo-Token"
+            }
+          },
+          {
+            "name": "x-cw-experiment",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Cw-Experiment"
+            }
+          },
+          {
+            "name": "x-admin-token",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "X-Admin-Token"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Reset"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResetResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "500": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Internal Server Error"
+          },
+          "502": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Gateway"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          },
+          "504": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Gateway Timeout"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionResult": {
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "show_guard_badge",
+              "bargain",
+              "unlock_forge",
+              "buy_blackmarket_pass",
+              "threaten"
+            ],
+            "title": "Action"
+          },
+          "rule_id": {
+            "type": "string",
+            "enum": [
+              "R_BADGE",
+              "R_BARGAIN",
+              "R_FORGE",
+              "R_PASS",
+              "R_THREAT"
+            ],
+            "title": "Rule Id"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "APPLIED",
+              "NO_OP",
+              "REJECTED"
+            ],
+            "title": "Outcome"
+          },
+          "reason_code": {
+            "type": "string",
+            "enum": [
+              "APPLIED",
+              "ALREADY_APPLIED",
+              "WRONG_NPC",
+              "BADGE_REQUIRED",
+              "PLAYER_WANTED",
+              "INSUFFICIENT_TRUST",
+              "INSUFFICIENT_GOLD",
+              "OOC_BLOCKED"
+            ],
+            "title": "Reason Code"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "action",
+          "rule_id",
+          "outcome",
+          "reason_code"
+        ],
+        "title": "ActionResult"
+      },
+      "AuditDisplay": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Revision"
+          },
+          "npc_id": {
+            "type": "string",
+            "enum": [
+              "npc_blacksmith",
+              "npc_informant",
+              "npc_guard_captain"
+            ],
+            "title": "Npc Id"
+          },
+          "is_ooc_blocked": {
+            "type": "boolean",
+            "title": "Is Ooc Blocked"
+          },
+          "cache_hit": {
+            "type": "boolean",
+            "title": "Cache Hit"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Latency Ms"
+          },
+          "world_mutations": {
+            "items": {
+              "$ref": "#/components/schemas/Mutation"
+            },
+            "type": "array",
+            "title": "World Mutations"
+          },
+          "created_at": {
+            "type": "string",
+            "title": "Created At"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "revision",
+          "npc_id",
+          "is_ooc_blocked",
+          "cache_hit",
+          "latency_ms",
+          "world_mutations",
+          "created_at"
+        ],
+        "title": "AuditDisplay"
+      },
+      "CreateResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success",
+            "title": "Status",
+            "default": "success"
+          },
+          "world_id": {
+            "type": "string",
+            "title": "World Id"
+          },
+          "player_id": {
+            "type": "string",
+            "title": "Player Id"
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Epoch"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "seed_version": {
+            "type": "string",
+            "const": "demo_v1",
+            "title": "Seed Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "world_id",
+          "player_id",
+          "epoch",
+          "revision",
+          "seed_version"
+        ],
+        "title": "CreateResponse"
+      },
+      "CreateWorld": {
+        "properties": {
+          "world_id": {
+            "type": "string",
+            "title": "World Id"
+          },
+          "player_id": {
+            "type": "string",
+            "title": "Player Id"
+          },
+          "seed_version": {
+            "type": "string",
+            "title": "Seed Version"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "world_id",
+          "player_id",
+          "seed_version"
+        ],
+        "title": "CreateWorld"
+      },
+      "Emotion": {
+        "properties": {
+          "trust": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Trust"
+          },
+          "anger": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Anger"
+          },
+          "fear": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Fear"
+          },
+          "joy": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Joy"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "trust",
+          "anger",
+          "fear",
+          "joy"
+        ],
+        "title": "Emotion"
+      },
+      "ErrorDetail": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "retryable": {
+            "type": "boolean",
+            "title": "Retryable"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "code",
+          "message",
+          "retryable"
+        ],
+        "title": "ErrorDetail"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "error",
+            "title": "Status",
+            "default": "error"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "error": {
+            "$ref": "#/components/schemas/ErrorDetail"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "request_id",
+          "error"
+        ],
+        "title": "ErrorResponse"
+      },
+      "Interact": {
+        "properties": {
+          "world_id": {
+            "type": "string",
+            "title": "World Id"
+          },
+          "player_id": {
+            "type": "string",
+            "title": "Player Id"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Epoch"
+          },
+          "npc_id": {
+            "type": "string",
+            "enum": [
+              "npc_blacksmith",
+              "npc_informant",
+              "npc_guard_captain"
+            ],
+            "title": "Npc Id"
+          },
+          "player_input": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Player Input"
+          },
+          "bypass_cache": {
+            "type": "boolean",
+            "title": "Bypass Cache"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "world_id",
+          "player_id",
+          "request_id",
+          "epoch",
+          "npc_id",
+          "player_input",
+          "bypass_cache"
+        ],
+        "title": "Interact"
+      },
+      "InteractResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success",
+            "title": "Status",
+            "default": "success"
+          },
+          "world_id": {
+            "type": "string",
+            "title": "World Id"
+          },
+          "player_id": {
+            "type": "string",
+            "title": "Player Id"
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Epoch"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "npc_id": {
+            "type": "string",
+            "enum": [
+              "npc_blacksmith",
+              "npc_informant",
+              "npc_guard_captain"
+            ],
+            "title": "Npc Id"
+          },
+          "npc_name": {
+            "type": "string",
+            "maxLength": 64,
+            "minLength": 1,
+            "title": "Npc Name"
+          },
+          "npc_dialogue": {
+            "type": "string",
+            "maxLength": 600,
+            "minLength": 1,
+            "title": "Npc Dialogue"
+          },
+          "is_ooc_blocked": {
+            "type": "boolean",
+            "title": "Is Ooc Blocked"
+          },
+          "current_emotion": {
+            "$ref": "#/components/schemas/Emotion"
+          },
+          "world_mutations": {
+            "items": {
+              "$ref": "#/components/schemas/Mutation"
+            },
+            "type": "array",
+            "title": "World Mutations"
+          },
+          "action_results": {
+            "items": {
+              "$ref": "#/components/schemas/ActionResult"
+            },
+            "type": "array",
+            "maxItems": 1,
+            "title": "Action Results"
+          },
+          "telemetry": {
+            "$ref": "#/components/schemas/InteractionTelemetry"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "world_id",
+          "player_id",
+          "epoch",
+          "revision",
+          "request_id",
+          "npc_id",
+          "npc_name",
+          "npc_dialogue",
+          "is_ooc_blocked",
+          "current_emotion",
+          "world_mutations",
+          "action_results",
+          "telemetry"
+        ],
+        "title": "InteractResponse"
+      },
+      "InteractionTelemetry": {
+        "properties": {
+          "cache_hit": {
+            "type": "boolean",
+            "title": "Cache Hit"
+          },
+          "cache_eligible": {
+            "type": "boolean",
+            "title": "Cache Eligible"
+          },
+          "model_calls": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Model Calls"
+          },
+          "prompt_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Tokens"
+          },
+          "completion_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completion Tokens"
+          },
+          "tokens_saved_estimate": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tokens Saved Estimate"
+          },
+          "latency_ms": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Latency Ms"
+          },
+          "recalled_memories": {
+            "items": {
+              "$ref": "#/components/schemas/RecalledMemory"
+            },
+            "type": "array",
+            "maxItems": 3,
+            "title": "Recalled Memories"
+          },
+          "window_available": {
+            "type": "boolean",
+            "title": "Window Available"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "cache_hit",
+          "cache_eligible",
+          "model_calls",
+          "prompt_tokens",
+          "completion_tokens",
+          "tokens_saved_estimate",
+          "latency_ms",
+          "recalled_memories",
+          "window_available"
+        ],
+        "title": "InteractionTelemetry"
+      },
+      "MemoryDisplay": {
+        "properties": {
+          "memory_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Memory Id"
+          },
+          "summary_text": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Summary Text"
+          },
+          "importance_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Importance Score"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "RULE",
+              "REPORTED"
+            ],
+            "title": "Source Kind"
+          },
+          "created_revision": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Created Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "memory_id",
+          "summary_text",
+          "importance_score",
+          "source_kind",
+          "created_revision"
+        ],
+        "title": "MemoryDisplay"
+      },
+      "Metrics": {
+        "properties": {
+          "completed_requests": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Completed Requests"
+          },
+          "cache_eligible_requests": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Cache Eligible Requests"
+          },
+          "cache_hits": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Cache Hits"
+          },
+          "cache_hit_rate": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cache Hit Rate"
+          },
+          "avg_latency_ms": {
+            "anyOf": [
+              {
+                "type": "number",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Avg Latency Ms"
+          },
+          "model_calls": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Model Calls"
+          },
+          "prompt_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt Tokens"
+          },
+          "completion_tokens": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Completion Tokens"
+          },
+          "ooc_blocked_count": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Ooc Blocked Count"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "completed_requests",
+          "cache_eligible_requests",
+          "cache_hits",
+          "cache_hit_rate",
+          "avg_latency_ms",
+          "model_calls",
+          "prompt_tokens",
+          "completion_tokens",
+          "ooc_blocked_count"
+        ],
+        "title": "Metrics"
+      },
+      "Mutation": {
+        "properties": {
+          "state_key": {
+            "type": "string",
+            "enum": [
+              "player_has_guard_badge",
+              "player_gold",
+              "blacksmith_discount_rate",
+              "secret_forge_unlocked",
+              "blackmarket_pass_status",
+              "town_alert_level",
+              "player_wanted_status",
+              "guard_attitude",
+              "bargain_completed"
+            ],
+            "title": "State Key"
+          },
+          "old_value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "Old Value"
+          },
+          "new_value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "New Value"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 255,
+            "minLength": 1,
+            "title": "Reason"
+          },
+          "source_npc_id": {
+            "type": "string",
+            "enum": [
+              "npc_blacksmith",
+              "npc_informant",
+              "npc_guard_captain"
+            ],
+            "title": "Source Npc Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state_key",
+          "old_value",
+          "new_value",
+          "reason",
+          "source_npc_id"
+        ],
+        "title": "Mutation"
+      },
+      "NpcStatus": {
+        "properties": {
+          "npc_name": {
+            "type": "string",
+            "title": "Npc Name"
+          },
+          "current_emotion": {
+            "$ref": "#/components/schemas/Emotion"
+          },
+          "memory_anchors": {
+            "items": {
+              "$ref": "#/components/schemas/MemoryDisplay"
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Memory Anchors"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "npc_name",
+          "current_emotion",
+          "memory_anchors"
+        ],
+        "title": "NpcStatus"
+      },
+      "RecalledMemory": {
+        "properties": {
+          "memory_id": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Memory Id"
+          },
+          "summary_text": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 1,
+            "title": "Summary Text"
+          },
+          "importance_score": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Importance Score"
+          },
+          "source_kind": {
+            "type": "string",
+            "enum": [
+              "RULE",
+              "REPORTED"
+            ],
+            "title": "Source Kind"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "memory_id",
+          "summary_text",
+          "importance_score",
+          "source_kind"
+        ],
+        "title": "RecalledMemory"
+      },
+      "Reset": {
+        "properties": {
+          "world_id": {
+            "type": "string",
+            "title": "World Id"
+          },
+          "player_id": {
+            "type": "string",
+            "title": "Player Id"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "expected_epoch": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Expected Epoch"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "world_id",
+          "player_id",
+          "request_id",
+          "expected_epoch"
+        ],
+        "title": "Reset"
+      },
+      "ResetResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success",
+            "title": "Status",
+            "default": "success"
+          },
+          "world_id": {
+            "type": "string",
+            "title": "World Id"
+          },
+          "player_id": {
+            "type": "string",
+            "title": "Player Id"
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Epoch"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "world_id",
+          "player_id",
+          "epoch",
+          "revision",
+          "request_id"
+        ],
+        "title": "ResetResponse"
+      },
+      "TelemetryResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "success",
+            "title": "Status",
+            "default": "success"
+          },
+          "world_id": {
+            "type": "string",
+            "title": "World Id"
+          },
+          "player_id": {
+            "type": "string",
+            "title": "Player Id"
+          },
+          "epoch": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Epoch"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "world_states": {
+            "items": {
+              "$ref": "#/components/schemas/WorldState"
+            },
+            "type": "array",
+            "title": "World States"
+          },
+          "npc_status_map": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/NpcStatus"
+            },
+            "propertyNames": {
+              "enum": [
+                "npc_blacksmith",
+                "npc_informant",
+                "npc_guard_captain"
+              ]
+            },
+            "type": "object",
+            "title": "Npc Status Map"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/Metrics"
+          },
+          "recent_audit_logs": {
+            "items": {
+              "$ref": "#/components/schemas/AuditDisplay"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Recent Audit Logs"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "world_id",
+          "player_id",
+          "epoch",
+          "revision",
+          "world_states",
+          "npc_status_map",
+          "metrics",
+          "recent_audit_logs"
+        ],
+        "title": "TelemetryResponse"
+      },
+      "WorldState": {
+        "properties": {
+          "state_key": {
+            "type": "string",
+            "enum": [
+              "player_has_guard_badge",
+              "player_gold",
+              "blacksmith_discount_rate",
+              "secret_forge_unlocked",
+              "blackmarket_pass_status",
+              "town_alert_level",
+              "player_wanted_status",
+              "guard_attitude",
+              "bargain_completed"
+            ],
+            "title": "State Key"
+          },
+          "state_name": {
+            "type": "string",
+            "title": "State Name"
+          },
+          "state_value": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "integer"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ],
+            "title": "State Value"
+          },
+          "updated_revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Updated Revision"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "state_key",
+          "state_name",
+          "state_value",
+          "updated_revision"
+        ],
+        "title": "WorldState"
+      }
+    }
+  }
+}

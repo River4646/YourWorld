@@ -1,8 +1,8 @@
 # 本地开发环境配置与接续步骤
 
-适用机器为当前 Windows 开发电脑。第 2 节给出启动命令，第 7 节记录 2026-11-21 核验通过后的本机端口与数据卷。
+第 2、4 节用于 Windows 源码开发，第 1、7 节保存早期环境和本机存储核验。只需试玩时可使用 [Windows 双击试玩](../PLAYTEST.md)。
 
-本次配置的是开发工具、Python 依赖与本地数据库运行方式，尚未实现项目业务程序。完整功能与字段继续遵循 [技术契约](technical_contract.md)。
+当前初赛接入设计见[记忆库开发交接](npc_event_memory.md)。
 
 ## 1. 2026-11-09 的配置记录
 
@@ -22,17 +22,25 @@
 
 系统提示重启后才能启用虚拟化运行组件。重启由操作者在保存工作后执行，本次没有自动重启。
 
-## 2. 重启后在当前电脑继续
+## 2. 启动开发服务
 
 1. 打开 Docker Desktop，等待引擎启动。如果仍提示系统组件或 WSL 错误，保留提示原文后继续排查。
 2. 在项目目录运行下列命令，只启动本地 MySQL/Redis 并验证连接：
 
 ```powershell
-cd C:\Files\programs\huaweiICT
 .\.venv\Scripts\python.exe scripts\start_local.py
 ```
 
-脚本会检查 Docker Engine、验证 Compose 配置、等待两个数据库健康，再进行 MySQL SELECT 和 Redis PING。只有数据库与依赖都通过时才返回成功；不会创建业务表或声称业务功能完成。
+脚本会检查 Docker Engine、验证 Compose 配置、等待两个数据库健康，再进行 MySQL SELECT 和 Redis PING。完成后执行迁移并启动应用：
+
+```powershell
+.\.venv\Scripts\python.exe -m alembic upgrade head
+.\.venv\Scripts\python.exe scripts\start_rescue.py --mode stub
+```
+
+本机开发服务默认使用端口 `8092`。默认试玩地址为 [三回合营救](http://127.0.0.1:8092/rescue)，也可从同一服务进入[酒馆徽章](http://127.0.0.1:8092/)。演示口令存于本机 `.env` 的 `DEMO_ACCESS_TOKEN`。使用已配置的 MaaS Key 时，可在营救玩法上选 `--mode maas`。
+
+个人试玩可给 Python 启动命令加上 `--local-play`，用窗口给出的 `http://127.0.0.1:<端口>/rescue` 直接开局或读回上一次营救。常规启动、酒馆徽章和 Docker 试玩包使用各自的演示口令。
 
 只检查 Python 与依赖时运行：
 
@@ -46,7 +54,7 @@ cd C:\Files\programs\huaweiICT
 .\.venv\Scripts\python.exe scripts\check_env.py --services
 ```
 
-当前数据库只绑定本机地址：MySQL 为 `127.0.0.1:13306`，Redis 为 `127.0.0.1:16379`。连接配置保存在本地 `.env`，不要复制进截图或提交仓库。开发环境使用 Docker 命名卷保存数据；普通启动和停止不会主动删除这些卷。
+默认数据库只绑定本机地址：MySQL 为 `127.0.0.1:13306`，Redis 为 `127.0.0.1:16379`。第 7 节记录原开发电脑的本机端口例外。连接配置保存在本地 `.env`，不要复制进截图或提交仓库。开发环境使用 Docker 命名卷保存数据；普通启动和停止不会主动删除这些卷。
 
 ## 3. 码道打开项目
 

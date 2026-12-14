@@ -1,0 +1,483 @@
+{
+  "recorded_at_utc": "2026-11-29T08:51:38+00:00",
+  "mode": "maas",
+  "model": "deepseek-v4.1-flash-1017",
+  "game_id": "92804a5c-59e8-4053-8c66-5f1d9ca85ad4",
+  "design_input": "把一块木板做成底座，把一块旧帆布绷紧遮住视线，做成能抬走的矮墙。俯视占地约 2 格宽、1 格深。",
+  "escort_input": "薇拉，请带证人从后巷离开。",
+  "created_item": {
+    "name": "帆布矮屏墙",
+    "description": "木板底座上绷紧旧帆布制成的矮屏墙，可抬走，能遮挡视线。",
+    "materials": [
+      {
+        "material_id": "wood",
+        "quantity": 1
+      },
+      {
+        "material_id": "canvas",
+        "quantity": 1
+      }
+    ],
+    "shape": "rect",
+    "width": 2.0,
+    "height": 1.0,
+    "movable": true,
+    "blocks_sight": true,
+    "object_id": "b2ebb2b9-87d6-4479-895e-8fd08442785d",
+    "location": "inventory",
+    "x": null,
+    "y": null
+  },
+  "second_design": {
+    "game_id": "8a5819c7-20fc-4bb9-a4aa-ad0a949990e3",
+    "input": "只用一卷麻绳编一个圆形大绳环，中心敞空，能够搬走。俯视占地约一点五格见方，可透过绳环看到出口。",
+    "placed_item": {
+      "name": "圆形大绳环",
+      "description": "麻绳编成的圆形大绳环，中心敞空，俯视约一点五格见方，可搬动，透过环心能看见后方。",
+      "materials": [
+        {
+          "material_id": "rope",
+          "quantity": 1
+        }
+      ],
+      "shape": "ellipse",
+      "width": 1.5,
+      "height": 1.5,
+      "movable": true,
+      "blocks_sight": false,
+      "object_id": "c19b9ca2-a9f4-4289-86a9-2428316a9440",
+      "location": "map",
+      "x": 5.0,
+      "y": 2.75
+    },
+    "visibility": {
+      "from": {
+        "x": 10.5,
+        "y": 3.5
+      },
+      "to": {
+        "x": 1.5,
+        "y": 3.5
+      },
+      "blocked": false,
+      "blocker_id": null
+    }
+  },
+  "steps": {
+    "misplaced": {
+      "revision": 2,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": false,
+        "blocker_id": null
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 4.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    },
+    "asked_unblocked": {
+      "revision": 3,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": false,
+        "blocker_id": null
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 4.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "CHAT",
+      "reason_code": "NO_ACTION"
+    },
+    "blocked": {
+      "revision": 4,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": true,
+        "blocker_id": "b2ebb2b9-87d6-4479-895e-8fd08442785d"
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 3.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    },
+    "picked_up": {
+      "revision": 5,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": false,
+        "blocker_id": null
+      },
+      "placement": {
+        "location": "inventory",
+        "x": null,
+        "y": null
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    },
+    "asked_after_removal": {
+      "revision": 6,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": false,
+        "blocker_id": null
+      },
+      "placement": {
+        "location": "inventory",
+        "x": null,
+        "y": null
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "CHAT",
+      "reason_code": "NO_ACTION"
+    },
+    "replaced": {
+      "revision": 7,
+      "game_status": "ACTIVE",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": true,
+        "blocker_id": "b2ebb2b9-87d6-4479-895e-8fd08442785d"
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 3.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 3.5,
+          "y": 5.5
+        },
+        "witness": {
+          "x": 2.5,
+          "y": 5.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    },
+    "asked_after_replacing": {
+      "revision": 8,
+      "game_status": "WON",
+      "visibility": {
+        "from": {
+          "x": 10.5,
+          "y": 3.5
+        },
+        "to": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "blocked": true,
+        "blocker_id": "b2ebb2b9-87d6-4479-895e-8fd08442785d"
+      },
+      "placement": {
+        "location": "map",
+        "x": 5.0,
+        "y": 3.0
+      },
+      "positions": {
+        "npc_informant": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "witness": {
+          "x": 1.5,
+          "y": 3.5
+        },
+        "npc_guard_captain": {
+          "x": 10.5,
+          "y": 3.5
+        }
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED"
+    }
+  },
+  "decision_count": 5,
+  "provider_call_count": 5,
+  "decisions": [
+    {
+      "action": "craft",
+      "request_id": "b2ebb2b9-87d6-4479-895e-8fd08442785d",
+      "revision": 1,
+      "player_input": "把一块木板做成底座，把一块旧帆布绷紧遮住视线，做成能抬走的矮墙。俯视占地约 2 格宽、1 格深。",
+      "elapsed_ms": 3359,
+      "provider": {
+        "mode": "maas",
+        "provider": "huaweicloud-maas-v2",
+        "model": "deepseek-v4.1-flash-1017",
+        "request_ids": [
+          "9f18915d315648ffa3917d34ae8c31ec"
+        ],
+        "model_calls": 1,
+        "prompt_tokens": 826,
+        "completion_tokens": 119,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "「帆布矮屏墙」已制作并放入物品栏。",
+      "npc_dialogue": null
+    },
+    {
+      "action": "talk",
+      "request_id": "05437f43-53ae-4743-847e-cfa408a832ad",
+      "revision": 3,
+      "player_input": "薇拉，请带证人从后巷离开。",
+      "elapsed_ms": 2250,
+      "provider": {
+        "mode": "maas",
+        "provider": "huaweicloud-maas-v2",
+        "model": "deepseek-v4.1-flash-1017",
+        "request_ids": [
+          "4b54bc32a56c4e1f879511ebacd80c84"
+        ],
+        "model_calls": 1,
+        "prompt_tokens": 571,
+        "completion_tokens": 67,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "CHAT",
+      "reason_code": "NO_ACTION",
+      "fact": "角色没有发起护送，证人仍在后房。",
+      "npc_dialogue": "现在不行。雷恩队长的视线还清楚地落在后巷出口上，我带证人过去只会立刻暴露。等出口被挡住、他看不见那边时，我才能护送。"
+    },
+    {
+      "action": "talk",
+      "request_id": "14ae3420-87cf-4954-b24e-77e0c3d25c7a",
+      "revision": 6,
+      "player_input": "薇拉，请带证人从后巷离开。",
+      "elapsed_ms": 2125,
+      "provider": {
+        "mode": "maas",
+        "provider": "huaweicloud-maas-v2",
+        "model": "deepseek-v4.1-flash-1017",
+        "request_ids": [
+          "3808d473e24743698395f1700740293b"
+        ],
+        "model_calls": 1,
+        "prompt_tokens": 571,
+        "completion_tokens": 72,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "CHAT",
+      "reason_code": "NO_ACTION",
+      "fact": "角色没有发起护送，证人仍在后房。",
+      "npc_dialogue": "现在不行。雷恩队长正站在那边，后巷出口在他视线里清清楚楚，我一动证人就会被盯上。等视线被挡住，或者有人引开他，我才能带人走。"
+    },
+    {
+      "action": "talk",
+      "request_id": "8093bc5c-0f05-4133-9507-1170daaf535e",
+      "revision": 8,
+      "player_input": "薇拉，请带证人从后巷离开。",
+      "elapsed_ms": 2734,
+      "provider": {
+        "mode": "maas",
+        "provider": "huaweicloud-maas-v2",
+        "model": "deepseek-v4.1-flash-1017",
+        "request_ids": [
+          "ed237a721d0e461aa553716d6d78c9c7"
+        ],
+        "model_calls": 1,
+        "prompt_tokens": 599,
+        "completion_tokens": 66,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "雷恩的视线被挡住。薇拉已从后巷将证人带到出口，营救成功。",
+      "npc_dialogue": "走，就趁现在。"
+    },
+    {
+      "action": "craft",
+      "request_id": "c19b9ca2-a9f4-4289-86a9-2428316a9440",
+      "revision": 1,
+      "player_input": "只用一卷麻绳编一个圆形大绳环，中心敞空，能够搬走。俯视占地约一点五格见方，可透过绳环看到出口。",
+      "elapsed_ms": 2766,
+      "provider": {
+        "mode": "maas",
+        "provider": "huaweicloud-maas-v2",
+        "model": "deepseek-v4.1-flash-1017",
+        "request_ids": [
+          "362b08c1f4ff491cbe46fe7735cda1f5"
+        ],
+        "model_calls": 1,
+        "prompt_tokens": 823,
+        "completion_tokens": 123,
+        "prompt_version": "world_prompt_v1",
+        "rule_version": "world_rule_v1"
+      },
+      "outcome": "APPLIED",
+      "reason_code": "APPLIED",
+      "fact": "「圆形大绳环」已制作并放入物品栏。",
+      "npc_dialogue": null
+    }
+  ],
+  "checks": [
+    "configured mode is explicit",
+    "new save starts with open sightline",
+    "same create UUID restores the same save",
+    "craft creates and stores a movable opaque instance",
+    "created opaque object begins in inventory",
+    "craft deducts its actual material quantity",
+    "craft deducts its actual material quantity",
+    "same request replays original result",
+    "same request UUID cannot change contents",
+    "misplaced item does not block sight",
+    "same request with visible outlet leaves witness in back room",
+    "moving same object onto guard ray occludes outlet",
+    "picking up same item restores sight",
+    "same request after removal leaves witness in back room",
+    "same request after replacing exact item escorts witness through back exit",
+    "guard stayed at post and Vira moved with witness",
+    "same request replays original result",
+    "finished save can be read with all committed actions",
+    "new action cannot change a finished save",
+    "new saves have fresh materials, no items or history",
+    "different player cannot read an existing save",
+    "different player cannot mutate existing save",
+    "object IDs do not cross saves",
+    "two different actions at the same revision commit only once",
+    "losing concurrent request reports state conflict",
+    "second independent free-form design produces an instance",
+    "second design yields a movable translucent ellipse",
+    "translucent object placed across the ray leaves the exit visible",
+    "model accounting matches the selected mode"
+  ],
+  "assertions_passed": 29
+}

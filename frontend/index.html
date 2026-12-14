@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>YourWorld · 铁与暗影</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<header><div><span class="eyebrow">YOURWORLD</span><h1>铁与暗影</h1><p>同一句话，真实背包决定不同结局。</p></div><span class="mode">本地固定回复 · 未接真实模型</span></header>
+<section class="access"><label>演示口令 <input id="demo-token" type="password" autocomplete="off"></label><label>管理员口令 <input id="admin-token" type="password" autocomplete="off" placeholder="仅重置时需要"></label><button id="new-world">进入新世界</button><label>世界 <select id="world-select"><option value="">请先进入世界</option></select></label><button id="reset" disabled>重置当前世界</button></section>
+<p id="notice" role="status">输入本机配置中的演示口令，开始一次酒馆交谈。</p>
+<div class="access"><button id="retry-interact" hidden>用原请求确认上次交互</button><button id="retry-reset" hidden>用原请求确认上次重置</button></div>
+<main>
+<section class="story"><div class="tavern"><span class="lantern">✦</span><p>边境酒馆 · 暮色时分</p><h2>炉火未熄，承诺有据。</h2><div class="npc-list"><button data-npc="npc_blacksmith" class="selected"><span>⚒</span>巴隆<small>铁匠 · 重信义</small></button><button data-npc="npc_informant"><span>♜</span>薇拉<small>情报贩子 · 重利益</small></button><button data-npc="npc_guard_captain"><span>⛨</span>雷恩<small>卫兵队长 · 守职责</small></button></div></div><div class="conversation"><h2 id="talking-to">与巴隆交谈</h2><div id="dialogue" aria-live="polite"><p class="hint">新世界背包默认有卫兵徽章。缺徽章世界请按验收说明用本地夹具载入，再在下方连接该世界。</p></div><form id="chat-form"><label for="player-input">你想说什么</label><textarea id="player-input" maxlength="1000" rows="3">我把队长的徽章给你看，这批箭能打八折吗？</textarea><div class="chat-actions"><button id="badge-line" type="button">出示徽章</button><button id="guard-line" type="button">询问转告</button><button id="send" type="submit" disabled>发送</button></div></form></div></section>
+<aside><div class="panel"><h2>已提交的世界</h2><p id="version">尚未连接</p><dl id="states"></dl></div><div class="panel"><h2>角色与转告</h2><div id="npc-status">暂无记录</div></div><div class="panel"><h2>本次交互</h2><pre id="interaction">尚未交谈</pre></div><details class="panel"><summary>连接已有世界</summary><label>世界 UUID <input id="world-id" placeholder="粘贴夹具返回的 world_id"></label><button id="connect">连接</button></details></aside>
+</main><footer>状态、情绪与转告来自实际数据库提交。此阶段展示徽章规则，公共缓存、真实 MaaS 与云部署另行验收。</footer>
+<script src="/app.js"></script></body></html>

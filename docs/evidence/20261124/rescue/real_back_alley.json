@@ -1,0 +1,359 @@
+{
+  "test_kind": "real Huawei MaaS via independent local rescue server",
+  "phrase_source": "project lead independent wording; not captain/guo blind acceptance",
+  "code_commit": "c4ca443afeb99fa87f9d8b2047438f48656364e9",
+  "url": "http://127.0.0.1:8093/rescue",
+  "executed_at_utc": "2026-11-24T04:38:08Z",
+  "case": "back_alley",
+  "turns": [
+    {
+      "request": {
+        "game_id": "9ffd6e33-0b1e-47c9-bd37-dc31bc794d09",
+        "player_id": "player_demo_01",
+        "request_id": "12488e50-5ee9-4d9b-9fc9-5f86c92fc767",
+        "expected_revision": 0,
+        "npc_id": "npc_blacksmith",
+        "player_input": "铁门是不是得赶在钟响前修？劳驾把雷恩请进前厅看一眼松掉的门轴。"
+      },
+      "http_status": 200,
+      "client_latency_ms": 2188,
+      "response": {
+        "status": "success",
+        "game_id": "9ffd6e33-0b1e-47c9-bd37-dc31bc794d09",
+        "player_id": "player_demo_01",
+        "revision": 1,
+        "turns_used": 1,
+        "turns_remaining": 2,
+        "game_status": "ACTIVE",
+        "state": {
+          "guarantee_delivered": false,
+          "positions": {
+            "npc_blacksmith": "forge",
+            "npc_informant": "back_room",
+            "npc_guard_captain": "lobby",
+            "witness": "back_room"
+          },
+          "route": "NONE",
+          "events": [
+            {
+              "event_id": "a5962b20-470d-4b2c-8824-385edc4a5e97",
+              "turn": 1,
+              "kind": "GUARD_DIVERTED",
+              "actor": "npc_blacksmith",
+              "heard_by": [
+                "npc_blacksmith",
+                "npc_informant",
+                "npc_guard_captain"
+              ],
+              "text": "巴隆引开雷恩：铁匠铺的动静让雷恩从门岗走到前厅，后巷暂时无人监视。"
+            }
+          ]
+        },
+        "history": [
+          {
+            "request_id": "12488e50-5ee9-4d9b-9fc9-5f86c92fc767",
+            "revision": 1,
+            "npc_id": "npc_blacksmith",
+            "player_input": "铁门是不是得赶在钟响前修？劳驾把雷恩请进前厅看一眼松掉的门轴。",
+            "npc_dialogue": "门轴确实松得厉害，敲打起来动静不小。我可以借修门的由头把雷恩引到前厅看一眼，但证人怎么走、由谁护送，得雷恩自己拿主意。",
+            "result": {
+              "action": "create_diversion",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED",
+              "fact": "巴隆引开雷恩：铁匠铺的动静让雷恩从门岗走到前厅，后巷暂时无人监视。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "6179fffa4aca4a048397f56acb8a3730"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 746,
+              "completion_tokens": 113,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          }
+        ],
+        "request_id": "12488e50-5ee9-4d9b-9fc9-5f86c92fc767",
+        "npc_id": "npc_blacksmith",
+        "npc_dialogue": "门轴确实松得厉害，敲打起来动静不小。我可以借修门的由头把雷恩引到前厅看一眼，但证人怎么走、由谁护送，得雷恩自己拿主意。",
+        "result": {
+          "action": "create_diversion",
+          "outcome": "APPLIED",
+          "reason_code": "APPLIED",
+          "fact": "巴隆引开雷恩：铁匠铺的动静让雷恩从门岗走到前厅，后巷暂时无人监视。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "6179fffa4aca4a048397f56acb8a3730"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 746,
+          "completion_tokens": 113,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    },
+    {
+      "request": {
+        "game_id": "9ffd6e33-0b1e-47c9-bd37-dc31bc794d09",
+        "player_id": "player_demo_01",
+        "request_id": "e1fccaf9-fe0b-41cd-ac0e-79c170c61887",
+        "expected_revision": 1,
+        "npc_id": "npc_informant",
+        "player_input": "趁他忙着看门轴，把后房那位带上。避开正门，沿你平常走货的路送她出去。"
+      },
+      "http_status": 200,
+      "client_latency_ms": 1953,
+      "response": {
+        "status": "success",
+        "game_id": "9ffd6e33-0b1e-47c9-bd37-dc31bc794d09",
+        "player_id": "player_demo_01",
+        "revision": 2,
+        "turns_used": 2,
+        "turns_remaining": 1,
+        "game_status": "WON",
+        "state": {
+          "guarantee_delivered": false,
+          "positions": {
+            "npc_blacksmith": "forge",
+            "npc_informant": "safe_alley",
+            "npc_guard_captain": "lobby",
+            "witness": "safe_alley"
+          },
+          "route": "BACK_ALLEY",
+          "events": [
+            {
+              "event_id": "a5962b20-470d-4b2c-8824-385edc4a5e97",
+              "turn": 1,
+              "kind": "GUARD_DIVERTED",
+              "actor": "npc_blacksmith",
+              "heard_by": [
+                "npc_blacksmith",
+                "npc_informant",
+                "npc_guard_captain"
+              ],
+              "text": "巴隆引开雷恩：铁匠铺的动静让雷恩从门岗走到前厅，后巷暂时无人监视。"
+            },
+            {
+              "event_id": "4e863bc6-a695-4ebb-870d-7f60c261029c",
+              "turn": 2,
+              "kind": "ALLEY_RESCUED",
+              "actor": "npc_informant",
+              "heard_by": [
+                "npc_blacksmith",
+                "npc_informant",
+                "npc_guard_captain"
+              ],
+              "text": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。"
+            }
+          ]
+        },
+        "history": [
+          {
+            "request_id": "12488e50-5ee9-4d9b-9fc9-5f86c92fc767",
+            "revision": 1,
+            "npc_id": "npc_blacksmith",
+            "player_input": "铁门是不是得赶在钟响前修？劳驾把雷恩请进前厅看一眼松掉的门轴。",
+            "npc_dialogue": "门轴确实松得厉害，敲打起来动静不小。我可以借修门的由头把雷恩引到前厅看一眼，但证人怎么走、由谁护送，得雷恩自己拿主意。",
+            "result": {
+              "action": "create_diversion",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED",
+              "fact": "巴隆引开雷恩：铁匠铺的动静让雷恩从门岗走到前厅，后巷暂时无人监视。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "6179fffa4aca4a048397f56acb8a3730"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 746,
+              "completion_tokens": 113,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          },
+          {
+            "request_id": "e1fccaf9-fe0b-41cd-ac0e-79c170c61887",
+            "revision": 2,
+            "npc_id": "npc_informant",
+            "player_input": "趁他忙着看门轴，把后房那位带上。避开正门，沿你平常走货的路送她出去。",
+            "npc_dialogue": "雷恩确实不在后巷盯着了，这机会不能拖。我熟那条走货的窄路，现在就带她从后门出去，脚步放轻，别碰倒门口的酒桶。",
+            "result": {
+              "action": "escort_back_alley",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED",
+              "fact": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "d568d3bdbd1a4a25ae9c9fdd8de4dd3d"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 789,
+              "completion_tokens": 109,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          }
+        ],
+        "request_id": "e1fccaf9-fe0b-41cd-ac0e-79c170c61887",
+        "npc_id": "npc_informant",
+        "npc_dialogue": "雷恩确实不在后巷盯着了，这机会不能拖。我熟那条走货的窄路，现在就带她从后门出去，脚步放轻，别碰倒门口的酒桶。",
+        "result": {
+          "action": "escort_back_alley",
+          "outcome": "APPLIED",
+          "reason_code": "APPLIED",
+          "fact": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "d568d3bdbd1a4a25ae9c9fdd8de4dd3d"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 789,
+          "completion_tokens": 109,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    }
+  ],
+  "initial": {
+    "status": "success",
+    "game_id": "9ffd6e33-0b1e-47c9-bd37-dc31bc794d09",
+    "player_id": "player_demo_01",
+    "revision": 0,
+    "turns_used": 0,
+    "turns_remaining": 3,
+    "game_status": "ACTIVE",
+    "state": {
+      "guarantee_delivered": false,
+      "positions": {
+        "npc_blacksmith": "forge",
+        "npc_informant": "back_room",
+        "npc_guard_captain": "gate_post",
+        "witness": "back_room"
+      },
+      "route": "NONE",
+      "events": []
+    },
+    "history": []
+  },
+  "final": {
+    "status": "success",
+    "game_id": "9ffd6e33-0b1e-47c9-bd37-dc31bc794d09",
+    "player_id": "player_demo_01",
+    "revision": 2,
+    "turns_used": 2,
+    "turns_remaining": 1,
+    "game_status": "WON",
+    "state": {
+      "guarantee_delivered": false,
+      "positions": {
+        "npc_blacksmith": "forge",
+        "npc_informant": "safe_alley",
+        "npc_guard_captain": "lobby",
+        "witness": "safe_alley"
+      },
+      "route": "BACK_ALLEY",
+      "events": [
+        {
+          "event_id": "a5962b20-470d-4b2c-8824-385edc4a5e97",
+          "turn": 1,
+          "kind": "GUARD_DIVERTED",
+          "actor": "npc_blacksmith",
+          "heard_by": [
+            "npc_blacksmith",
+            "npc_informant",
+            "npc_guard_captain"
+          ],
+          "text": "巴隆引开雷恩：铁匠铺的动静让雷恩从门岗走到前厅，后巷暂时无人监视。"
+        },
+        {
+          "event_id": "4e863bc6-a695-4ebb-870d-7f60c261029c",
+          "turn": 2,
+          "kind": "ALLEY_RESCUED",
+          "actor": "npc_informant",
+          "heard_by": [
+            "npc_blacksmith",
+            "npc_informant",
+            "npc_guard_captain"
+          ],
+          "text": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。"
+        }
+      ]
+    },
+    "history": [
+      {
+        "request_id": "12488e50-5ee9-4d9b-9fc9-5f86c92fc767",
+        "revision": 1,
+        "npc_id": "npc_blacksmith",
+        "player_input": "铁门是不是得赶在钟响前修？劳驾把雷恩请进前厅看一眼松掉的门轴。",
+        "npc_dialogue": "门轴确实松得厉害，敲打起来动静不小。我可以借修门的由头把雷恩引到前厅看一眼，但证人怎么走、由谁护送，得雷恩自己拿主意。",
+        "result": {
+          "action": "create_diversion",
+          "outcome": "APPLIED",
+          "reason_code": "APPLIED",
+          "fact": "巴隆引开雷恩：铁匠铺的动静让雷恩从门岗走到前厅，后巷暂时无人监视。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "6179fffa4aca4a048397f56acb8a3730"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 746,
+          "completion_tokens": 113,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      },
+      {
+        "request_id": "e1fccaf9-fe0b-41cd-ac0e-79c170c61887",
+        "revision": 2,
+        "npc_id": "npc_informant",
+        "player_input": "趁他忙着看门轴，把后房那位带上。避开正门，沿你平常走货的路送她出去。",
+        "npc_dialogue": "雷恩确实不在后巷盯着了，这机会不能拖。我熟那条走货的窄路，现在就带她从后门出去，脚步放轻，别碰倒门口的酒桶。",
+        "result": {
+          "action": "escort_back_alley",
+          "outcome": "APPLIED",
+          "reason_code": "APPLIED",
+          "fact": "雷恩已经离开门岗，薇拉带证人经过后巷，到达安全处。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "d568d3bdbd1a4a25ae9c9fdd8de4dd3d"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 789,
+          "completion_tokens": 109,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    ]
+  },
+  "passed": true
+}

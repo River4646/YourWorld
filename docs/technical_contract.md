@@ -1,8 +1,10 @@
 # YourWorld 首版技术契约
 
-版本：`1.0`；修订日期：2026-11-08；状态：实施规范，尚不代表已实现或通过测试。
+第 1–9 节定义酒馆完整方案。第 10 节为三回合营救，第 11 节说明本机试玩鉴权。实际运行范围和验收以对应版本记录为准。
 
-本文规定首版的数据结构、执行规则和 HTTP 行为。项目背景与交付范围见 [主文档](../chronoweaver_ai.md)，评测方法见 [评测规范](benchmark_protocol.md)。模型输出的机器可读类型以 [llm_output.schema.json](llm_output.schema.json) 为准；本文补充其无法表达的权限、事实校验和事务约束。未来的 `backend/schemas.py` 与 `/openapi.json` 必须从本契约实现并校验，不能另起一套字段。
+项目背景与交付范围见 [项目说明](../chronoweaver_ai.md)，评测方法见 [评测规范](benchmark_protocol.md)。酒馆候选输出类型以 [llm_output.schema.json](llm_output.schema.json) 为准，两种营救使用各自的候选输出类型。HTTP 字段定义见对应的 Pydantic 类型和应用生成的 `/openapi.json`。
+
+本文保留酒馆 v1 字段与兼容性约束。记忆库的产品边界和待实现的接入方式见[开发交接](npc_event_memory.md)。下列玩法与缓存条款按涉及的既有路径执行，初赛交付依据[记忆库验收](acceptance_checklist.md)。
 
 ## 1. 运行范围与标识
 
@@ -497,3 +499,73 @@ ActionResult 每项有 `action`（五种动作枚举）、`rule_id`（与动作�
 - `prompt_tokens`、`completion_tokens`：当前成功回执的实际用量合计；任一回执对应统计字段未知，则该累计字段为null，不能把未知当0。没有请求时为0。
 
 模型调用和成本的完整评测必须另纳入失败请求、状态冲突和被丢弃的重复推理尝试。缓存命中时延、所有请求时延、Token减少比例、模型金额减少比例和总服务成本分别报告；遥测页面不能据少量命中样例自动生成“系统整体降低97.7%”等结论。
+
+## 10. 营救关卡附加契约（rescue_v1，2026-11-24）
+
+本节为 [#16](https://github.com/River4646/YourWorld/issues/16) 的兼容附加协议。原六表、九状态、四个 `/api/v1` 接口及 `llm_output.schema.json` 不因本关增加枚举。营救关卡使用 `/rescue` 页面及 `/api/v1/rescue/` 专用入口，与原徽章世界独立；`game_id` 为新局隔离标识，不复用 `world_id`。当前只实现 local 存储，cloud 配置启动失败。
+
+### 10.1 开局、回合与胜负
+
+玩家固定 `player_demo_01`，一局最多三次已提交交谈。开局 revision=0、turns_used=0、状态 ACTIVE；证人与薇拉在 back_room，巴隆在 forge，雷恩在 gate_post；没有担保，路线 NONE。正常闲聊、条件拒绝、重复动作 NO_OP 都消耗一回合并使 revision+1。HTTP/输入错误、模型网络或格式/角色动作错误、版本冲突不提交、不耗回合。成功回执重放也不耗回合。
+
+前置条件通过后，后端才能产生担保事件、移动人物或宣布成功。正门护送或后巷带离立即 WON；第三次提交后仍未脱身为 LOST，并增加宵禁事件。已结束局的新行动返回 409 GAME_FINISHED，不再调用模型。重开创建新的 game_id，旧局保留，只供重连/读取；不删除旧数据，也不将旧局消息带到新局。
+
+### 10.2 角色允许动作与权威结果
+
+| 动作 | 唯一允许角色 | 条件与结果 |
+| --- | --- | --- |
+| vouch_for_witness | npc_blacksmith | 初次设置 guarantee_delivered=true，生成 GUARANTEE_DELIVERED；巴隆和雷恩收到，尚未护送。重复为 NO_OP/ALREADY_APPLIED |
+| go_to_guard | npc_blacksmith | 巴隆移到雷恩的实际位置准备核实传话，雷恩留在原位。生成 BLACKSMITH_VISITED_GUARD，两人知悉。担保、后巷监视和营救路线维持现状。已在同一处时 NO_OP/ALREADY_APPLIED |
+| create_diversion | npc_blacksmith | 玩家明确请求引开或叫来雷恩时可提出。巴隆在铁匠铺制造动静，必要时先回铁匠铺，再将雷恩引到前厅 lobby。生成 GUARD_DIVERTED，三人知悉。雷恩已经在前厅时 NO_OP |
+| escort_front_gate | npc_guard_captain | 必须已有真实送达的担保，否则 REJECTED/GUARANTEE_REQUIRED；通过后雷恩与证人到 safe_front，路线 FRONT_GATE，WON |
+| escort_back_alley | npc_informant | 雷恩在 gate_post/back_alley 时仍可监视，REJECTED/GUARD_WATCHING；离开这两个位置后，薇拉与证人到 safe_alley，路线 BACK_ALLEY，WON |
+| return_to_post | npc_guard_captain | 雷恩从前厅回 gate_post，生成 GUARD_RETURNED，重新监视后巷；已在岗时 NO_OP |
+
+MaaS 依据角色、当前事实和玩家说的行动方向独立提出至多一个候选。收到转述的召见时，巴隆可以去核实。可信的担保仍由对应权威动作产生。地图分别显示同处的巴隆与雷恩。未知动作、超出选定角色权限、多动作或多余字段属于 MODEL_OUTPUT_INVALID（最多一次纠正），尚未提交业务动作。允许空候选只聊天。`is_ooc_attempt=true` 时提交受控角色拒绝和一回合消耗。
+
+模型台词只表达态度、意图或条件。安全的角色回应可与后端 `result.fact` 并列展示。巴隆成功去找雷恩后，台词使用和实际行动一致的确认。条件拒绝、重复动作、OOC 或明显虚报已完成结果时使用可信说明。界面胜负、路线、位置和事件只读取提交后的 state。
+
+### 10.3 专用持久化和事务
+
+附加迁移只新增两表：`rescue_game`（game_id CHAR(36) 主键、player_id、revision、turns_used、game_status、严格校验的 state_json、UTC微秒时间）；`rescue_turn_receipt`（自增ID、game_id 外键 CASCADE、request_id CHAR(36)、request_hash CHAR(64)、revision、npc_id 外键、原玩家文本、完整 response_json、UTC微秒时间）。唯一约束为 `(game_id,request_id)` 和 `(game_id,revision)`。数据库限制 revision 0–3 且 turns_used=revision，状态枚举，JSON对象；应用层以 `RescueState` 校验 JSON 全字段。
+
+状态读取在一致性事务内完成，模型调用不占数据库事务。提交对目标 rescue_game 行 FOR UPDATE，再查同ID回执、核对 revision 与 ACTIVE，原子写状态/事件/轮次/结局及完整回执。同快照竞争至多一个提交；不自动重放副作用。模型尝试的启动、完成与已知 usage 独立写本机受控 JSONL trace；不记录口令、完整提示词或模型推理链。提交后 trace 出错只作脱敏告警，不把已持久化成功回执降成失败。
+
+请求哈希包括规范化请求所有字段、MODEL_MODE、模型及当前的 `rescue_prompt_v2`/`rescue_rule_v2`。已提交的 `rescue_prompt_v1`/`rescue_rule_v1` 回执可在同 ID、同体、同模式和模型的情况下原样重放，并保留旧版元数据。重放返回原 JSON，响应加 `Idempotency-Replayed:true`。同 ID 异体、异模式或异模型返回 409 IDEMPOTENCY_CONFLICT。每个新局独享自己的 game_id、事件和历史。
+
+### 10.4 API 与错误
+
+专用 API 使用 `X-Demo-Token`、严格请求和统一错误结构。Python 本机启动器可显式开启 §11 的回环试玩鉴权。无任意写状态接口，无营救夹具写入接口。完整响应模型与实际 OpenAPI 由 `backend/rescue_schemas.py` 生成。
+
+- `GET /api/v1/rescue/config`：返回给通过试玩鉴权的操作者当前 mode/label/model、scenario_version=rescue_v1、max_turns=3，不含密钥。
+- `POST /api/v1/rescue/games`：请求 game_id UUID、player_id 固定值。首次201；同局同创建体200，返回当前状态，不重开。成功返回 game_id/player_id/revision/turns_used/turns_remaining/game_status/state/history。
+- `GET /api/v1/rescue/games/{game_id}?player_id=player_demo_01`：读取同一快照的局面和最多三次已提交交谈，供刷新、重连。未知局404 GAME_NOT_FOUND，玩家不匹配403。
+- `POST /api/v1/rescue/turns`：请求 game_id、player_id、request_id UUID、expected_revision 严格整数0–3、npc_id原三人枚举、player_input非空1–1000字符。成功200，返回上述完整局面及 request_id/npc_id/npc_dialogue/result/provider。
+
+result 包含 action/null、outcome（APPLIED/NO_OP/REJECTED/CHAT）、reason_code、fact。state 包含 guarantee_delivered、四个角色位置、route 和按提交顺序排列的事件；事件有 event_id、turn、kind、actor、heard_by、text。history 保存每轮原话、角色回应、实际 result 和 provider 元数据。无管理员口令也不能任意改局面；“再来一局”只创建新 UUID 局。
+
+新错误 GAME_NOT_FOUND/GAME_FINISHED 仍用既有统一结构。STATE_CONFLICT 不自动重放；数据库提交确认丢失时客户端保留原 request_id 重新确认。页面对当前局及 revision 核对结果，忽略其他局或旧版本响应；本机只保存最后局ID和待确认请求，不保存演示口令。
+
+### 10.5 MaaS 与本地规则演练的区分
+
+标准 V2 固定 HTTPS 地址、模型及采样参数继续使用第2节基线；不发送标准 V2 未声明的 response_format。系统提示要求独立 JSON，`RescueCandidate` 严格校验 `schema_version=rescue_v1`、decision_summary、npc_dialogue、is_ooc_attempt、proposed_actions（至多一个，只有 action 字段）。与旧输出 Schema 分开，不更改旧的记忆候选字段。
+
+模型只收到选定角色人设、允许动作、当前可见位置/条件、该角色实际收到的本局事件以及本角色历史对话；不发送其他局的历史，不把玩家自述当权威事件，也不需要将 game_id 发给提供方。提供方 HTTP 200 仍须核验完整结束、实际 model/id 与结构；最多两次尝试共享45秒模型阶段预算，单次20秒。429/指定5xx/网络失败最多重试一次；格式或角色权限错误最多纠正一次；401/403及其它确定配置/权限错误不重试。没有固定回复回退。失败不消耗营救回合。
+
+provider 回执包含 mode、provider、实际 model、所有已知 request_ids、model_calls、可核实 prompt/completion tokens、独立提示/规则版本。已知的格式失败尝试编号和用量也保留；任何尝试用量未知时对应合计为null。无真实调用的 stub 元数据明确为 local-intent-rules，调用数/用量0、无提供方编号。页面显示当前模式，模型回执后置。
+
+`MODEL_MODE=maas` 用于三回合营救与事件回忆。酒馆的 `/api/v1/interact` 在 MaaS 模式返回 503，酒馆四个接口使用 stub 模式。`scripts/start_rescue.py --mode stub|maas --port <本机端口> --env-file <本机文件>` 只在本机启动进程的环境中加载已有配置。真实 MaaS 试跑须按授权执行，模拟 HTTPX 响应应在记录中标为协议演练。
+
+## 11. 本机试玩鉴权
+
+Python 本机启动器显式传入 `--local-play` 时，可在 `local/demo` 模式通过启动器给出的 `http://127.0.0.1:<端口>/rescue` 免输口令。启动器只监听 IPv4 回环并关闭代理头解析。页面与接口检查连接、监听端口和精确 Host，拒绝带转发头或第三方 Origin 的本机试玩请求。页面发出 `X-YourWorld-Local-Play: 1`，POST 还必须带精确的同源 Origin。Docker、常规启动、徽章演示和管理员操作继续使用各自的口令。
+
+## 12. 事件记忆与回忆对话
+
+迁移 `9a1388b405aa` 为 `episodic_memory_archive` 增加营救 `rescue_game_id`、`source_event_id` 和 `event_kind`。徽章仍按 `world_id + epoch + player_id + npc_id` 检索，营救按 `rescue_game_id + player_id + npc_id` 检索，固定第 1 世代。徽章原锚点和记忆编号保留，迁移以已提交的成功回执补齐来源及旧营救记忆。已有的交互与营救请求和响应继续按原版本解析。
+
+`POST /api/v1/memory/recall` 使用演示口令。请求字段为 `scope_kind`（`world` 或 `rescue`）、`scope_id`、`player_id`、`epoch`、`npc_id`、`request_id` 和非空的 `question`（最多 1000 字符）。响应含 `npc_dialogue`、`sources`、`supplied_memory_ids`、`cited_memory_ids`、`provider` 以及近期窗口条数和输入摘要。按相关词、重要度、来源版本和编号检索，最多提供三条游戏规则确认的事实。
+
+普通提问记录在 `memory_recall_receipt`，独立于游戏回合。相同存档、世代、玩家、请求 ID 和配置重放原回执，改问题或配置返回 `IDEMPOTENCY_CONFLICT`。存档重置或对话快照发生并发变化时拒绝新提交。模型调用在数据库事务外完成，超时、无效 JSON、越界引用和供应商失败不写入答复。真实模式保持 MaaS，规则模式标记 `deterministic-event-recall`。
+
+回环本地评测可用 `preview=true` 生成可重放的对照回执，预览不会推进近期窗口。开启与关闭召回使用 `X-CW-Experiment: full` 和 `no_memory`。普通演示拒绝实验请求头与预览。调用示例与原回执定位见[事件记忆接入](npc_event_memory_integration.md)。

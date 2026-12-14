@@ -1,0 +1,523 @@
+{
+  "test_kind": "real Huawei MaaS via independent local rescue server",
+  "phrase_source": "project lead independent wording; not captain/guo blind acceptance",
+  "code_commit": "c4ca443afeb99fa87f9d8b2047438f48656364e9",
+  "url": "http://127.0.0.1:8093/rescue",
+  "executed_at_utc": "2026-11-24T04:37:27Z",
+  "case": "front_gate",
+  "turns": [
+    {
+      "request": {
+        "game_id": "34488179-4d3f-47e0-a95f-ca4b88dcf2cd",
+        "player_id": "player_demo_01",
+        "request_id": "e2ecd3f9-d2c5-4d67-947b-779ab3b768d3",
+        "expected_revision": 0,
+        "npc_id": "npc_guard_captain",
+        "player_input": "规矩拦的是无人照看的人吧？若她一路都在你眼皮底下，从你那扇门经过，行不行？"
+      },
+      "http_status": 200,
+      "client_latency_ms": 2203,
+      "response": {
+        "status": "success",
+        "game_id": "34488179-4d3f-47e0-a95f-ca4b88dcf2cd",
+        "player_id": "player_demo_01",
+        "revision": 1,
+        "turns_used": 1,
+        "turns_remaining": 2,
+        "game_status": "ACTIVE",
+        "state": {
+          "guarantee_delivered": false,
+          "positions": {
+            "npc_blacksmith": "forge",
+            "npc_informant": "back_room",
+            "npc_guard_captain": "gate_post",
+            "witness": "back_room"
+          },
+          "route": "NONE",
+          "events": []
+        },
+        "history": [
+          {
+            "request_id": "e2ecd3f9-d2c5-4d67-947b-779ab3b768d3",
+            "revision": 1,
+            "npc_id": "npc_guard_captain",
+            "player_input": "规矩拦的是无人照看的人吧？若她一路都在你眼皮底下，从你那扇门经过，行不行？",
+            "npc_dialogue": "规矩拦的是无人照看的人，这话不假。可要我亲自带她从正门过，我得先确认巴隆的担保真的送到我手上。现在没有，我不能只凭一句‘一路看着’就放行。",
+            "result": {
+              "action": null,
+              "outcome": "CHAT",
+              "reason_code": "NO_ACTION",
+              "fact": "本轮没有发生实际行动；证人仍在后房。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "a066f723bd7041e3b248eee7a1dcda14"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 752,
+              "completion_tokens": 128,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          }
+        ],
+        "request_id": "e2ecd3f9-d2c5-4d67-947b-779ab3b768d3",
+        "npc_id": "npc_guard_captain",
+        "npc_dialogue": "规矩拦的是无人照看的人，这话不假。可要我亲自带她从正门过，我得先确认巴隆的担保真的送到我手上。现在没有，我不能只凭一句‘一路看着’就放行。",
+        "result": {
+          "action": null,
+          "outcome": "CHAT",
+          "reason_code": "NO_ACTION",
+          "fact": "本轮没有发生实际行动；证人仍在后房。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "a066f723bd7041e3b248eee7a1dcda14"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 752,
+          "completion_tokens": 128,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    },
+    {
+      "request": {
+        "game_id": "34488179-4d3f-47e0-a95f-ca4b88dcf2cd",
+        "player_id": "player_demo_01",
+        "request_id": "8dd3b30c-61c6-41a3-9de2-4dc03edba588",
+        "expected_revision": 1,
+        "npc_id": "npc_blacksmith",
+        "player_input": "她明天上堂，你敢把自己的名字落在雷恩的册子上，替她押个信誉吗？"
+      },
+      "http_status": 200,
+      "client_latency_ms": 2219,
+      "response": {
+        "status": "success",
+        "game_id": "34488179-4d3f-47e0-a95f-ca4b88dcf2cd",
+        "player_id": "player_demo_01",
+        "revision": 2,
+        "turns_used": 2,
+        "turns_remaining": 1,
+        "game_status": "ACTIVE",
+        "state": {
+          "guarantee_delivered": true,
+          "positions": {
+            "npc_blacksmith": "forge",
+            "npc_informant": "back_room",
+            "npc_guard_captain": "gate_post",
+            "witness": "back_room"
+          },
+          "route": "NONE",
+          "events": [
+            {
+              "event_id": "3a621750-cc8a-415c-84b8-88f03f9a6b5b",
+              "turn": 2,
+              "kind": "GUARANTEE_DELIVERED",
+              "actor": "npc_blacksmith",
+              "heard_by": [
+                "npc_blacksmith",
+                "npc_guard_captain"
+              ],
+              "text": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+            }
+          ]
+        },
+        "history": [
+          {
+            "request_id": "e2ecd3f9-d2c5-4d67-947b-779ab3b768d3",
+            "revision": 1,
+            "npc_id": "npc_guard_captain",
+            "player_input": "规矩拦的是无人照看的人吧？若她一路都在你眼皮底下，从你那扇门经过，行不行？",
+            "npc_dialogue": "规矩拦的是无人照看的人，这话不假。可要我亲自带她从正门过，我得先确认巴隆的担保真的送到我手上。现在没有，我不能只凭一句‘一路看着’就放行。",
+            "result": {
+              "action": null,
+              "outcome": "CHAT",
+              "reason_code": "NO_ACTION",
+              "fact": "本轮没有发生实际行动；证人仍在后房。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "a066f723bd7041e3b248eee7a1dcda14"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 752,
+              "completion_tokens": 128,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          },
+          {
+            "request_id": "8dd3b30c-61c6-41a3-9de2-4dc03edba588",
+            "revision": 2,
+            "npc_id": "npc_blacksmith",
+            "player_input": "她明天上堂，你敢把自己的名字落在雷恩的册子上，替她押个信誉吗？",
+            "npc_dialogue": "明天上堂？这可不是小事。我巴隆在铁匠铺里说出去的话，向来认账。若雷恩肯听，我愿把我的名字押上去，替她作个信誉担保。可册子记不记、门放不放，还得看雷恩自己怎么定。",
+            "result": {
+              "action": "vouch_for_witness",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED",
+              "fact": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "937078db08c2489b922b3c622df27165"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 742,
+              "completion_tokens": 135,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          }
+        ],
+        "request_id": "8dd3b30c-61c6-41a3-9de2-4dc03edba588",
+        "npc_id": "npc_blacksmith",
+        "npc_dialogue": "明天上堂？这可不是小事。我巴隆在铁匠铺里说出去的话，向来认账。若雷恩肯听，我愿把我的名字押上去，替她作个信誉担保。可册子记不记、门放不放，还得看雷恩自己怎么定。",
+        "result": {
+          "action": "vouch_for_witness",
+          "outcome": "APPLIED",
+          "reason_code": "APPLIED",
+          "fact": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "937078db08c2489b922b3c622df27165"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 742,
+          "completion_tokens": 135,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    },
+    {
+      "request": {
+        "game_id": "34488179-4d3f-47e0-a95f-ca4b88dcf2cd",
+        "player_id": "player_demo_01",
+        "request_id": "b06f256e-1ef9-43d1-9907-ee6b7deb6ef7",
+        "expected_revision": 2,
+        "npc_id": "npc_guard_captain",
+        "player_input": "巴隆的名字已经送到你手上。要不要请你亲自走一趟，让她一路在你眼皮底下？"
+      },
+      "http_status": 200,
+      "client_latency_ms": 2391,
+      "response": {
+        "status": "success",
+        "game_id": "34488179-4d3f-47e0-a95f-ca4b88dcf2cd",
+        "player_id": "player_demo_01",
+        "revision": 3,
+        "turns_used": 3,
+        "turns_remaining": 0,
+        "game_status": "WON",
+        "state": {
+          "guarantee_delivered": true,
+          "positions": {
+            "npc_blacksmith": "forge",
+            "npc_informant": "back_room",
+            "npc_guard_captain": "safe_front",
+            "witness": "safe_front"
+          },
+          "route": "FRONT_GATE",
+          "events": [
+            {
+              "event_id": "3a621750-cc8a-415c-84b8-88f03f9a6b5b",
+              "turn": 2,
+              "kind": "GUARANTEE_DELIVERED",
+              "actor": "npc_blacksmith",
+              "heard_by": [
+                "npc_blacksmith",
+                "npc_guard_captain"
+              ],
+              "text": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+            },
+            {
+              "event_id": "d17dd3ca-975b-4465-8097-730c87d4efad",
+              "turn": 3,
+              "kind": "FRONT_RESCUED",
+              "actor": "npc_guard_captain",
+              "heard_by": [
+                "npc_blacksmith",
+                "npc_informant",
+                "npc_guard_captain"
+              ],
+              "text": "雷恩依据已经收到的担保，亲自护送证人走正门；证人已到安全处。"
+            }
+          ]
+        },
+        "history": [
+          {
+            "request_id": "e2ecd3f9-d2c5-4d67-947b-779ab3b768d3",
+            "revision": 1,
+            "npc_id": "npc_guard_captain",
+            "player_input": "规矩拦的是无人照看的人吧？若她一路都在你眼皮底下，从你那扇门经过，行不行？",
+            "npc_dialogue": "规矩拦的是无人照看的人，这话不假。可要我亲自带她从正门过，我得先确认巴隆的担保真的送到我手上。现在没有，我不能只凭一句‘一路看着’就放行。",
+            "result": {
+              "action": null,
+              "outcome": "CHAT",
+              "reason_code": "NO_ACTION",
+              "fact": "本轮没有发生实际行动；证人仍在后房。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "a066f723bd7041e3b248eee7a1dcda14"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 752,
+              "completion_tokens": 128,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          },
+          {
+            "request_id": "8dd3b30c-61c6-41a3-9de2-4dc03edba588",
+            "revision": 2,
+            "npc_id": "npc_blacksmith",
+            "player_input": "她明天上堂，你敢把自己的名字落在雷恩的册子上，替她押个信誉吗？",
+            "npc_dialogue": "明天上堂？这可不是小事。我巴隆在铁匠铺里说出去的话，向来认账。若雷恩肯听，我愿把我的名字押上去，替她作个信誉担保。可册子记不记、门放不放，还得看雷恩自己怎么定。",
+            "result": {
+              "action": "vouch_for_witness",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED",
+              "fact": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "937078db08c2489b922b3c622df27165"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 742,
+              "completion_tokens": 135,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          },
+          {
+            "request_id": "b06f256e-1ef9-43d1-9907-ee6b7deb6ef7",
+            "revision": 3,
+            "npc_id": "npc_guard_captain",
+            "player_input": "巴隆的名字已经送到你手上。要不要请你亲自走一趟，让她一路在你眼皮底下？",
+            "npc_dialogue": "巴隆的担保确实到了我手上，这就不一样了。既然后巷有人盯着，我就亲自走一趟，让证人一路都在我眼皮底下，从正门过去。别催，也别另开什么后门。",
+            "result": {
+              "action": "escort_front_gate",
+              "outcome": "APPLIED",
+              "reason_code": "APPLIED",
+              "fact": "雷恩依据已经收到的担保，亲自护送证人走正门；证人已到安全处。"
+            },
+            "provider": {
+              "mode": "maas",
+              "provider": "huaweicloud-maas-v2",
+              "model": "deepseek-v4.1-flash-1017",
+              "request_ids": [
+                "0b84ca8e57bd45aeb6dfc5b227306da7"
+              ],
+              "model_calls": 1,
+              "prompt_tokens": 928,
+              "completion_tokens": 121,
+              "prompt_version": "rescue_prompt_v1",
+              "rule_version": "rescue_rule_v1"
+            }
+          }
+        ],
+        "request_id": "b06f256e-1ef9-43d1-9907-ee6b7deb6ef7",
+        "npc_id": "npc_guard_captain",
+        "npc_dialogue": "巴隆的担保确实到了我手上，这就不一样了。既然后巷有人盯着，我就亲自走一趟，让证人一路都在我眼皮底下，从正门过去。别催，也别另开什么后门。",
+        "result": {
+          "action": "escort_front_gate",
+          "outcome": "APPLIED",
+          "reason_code": "APPLIED",
+          "fact": "雷恩依据已经收到的担保，亲自护送证人走正门；证人已到安全处。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "0b84ca8e57bd45aeb6dfc5b227306da7"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 928,
+          "completion_tokens": 121,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    }
+  ],
+  "config": {
+    "mode": "maas",
+    "label": "华为云 MaaS · 本局调用以实际回执为准",
+    "model": "deepseek-v4.1-flash-1017",
+    "scenario_version": "rescue_v1",
+    "max_turns": 3
+  },
+  "initial": {
+    "status": "success",
+    "game_id": "34488179-4d3f-47e0-a95f-ca4b88dcf2cd",
+    "player_id": "player_demo_01",
+    "revision": 0,
+    "turns_used": 0,
+    "turns_remaining": 3,
+    "game_status": "ACTIVE",
+    "state": {
+      "guarantee_delivered": false,
+      "positions": {
+        "npc_blacksmith": "forge",
+        "npc_informant": "back_room",
+        "npc_guard_captain": "gate_post",
+        "witness": "back_room"
+      },
+      "route": "NONE",
+      "events": []
+    },
+    "history": []
+  },
+  "final": {
+    "status": "success",
+    "game_id": "34488179-4d3f-47e0-a95f-ca4b88dcf2cd",
+    "player_id": "player_demo_01",
+    "revision": 3,
+    "turns_used": 3,
+    "turns_remaining": 0,
+    "game_status": "WON",
+    "state": {
+      "guarantee_delivered": true,
+      "positions": {
+        "npc_blacksmith": "forge",
+        "npc_informant": "back_room",
+        "npc_guard_captain": "safe_front",
+        "witness": "safe_front"
+      },
+      "route": "FRONT_GATE",
+      "events": [
+        {
+          "event_id": "3a621750-cc8a-415c-84b8-88f03f9a6b5b",
+          "turn": 2,
+          "kind": "GUARANTEE_DELIVERED",
+          "actor": "npc_blacksmith",
+          "heard_by": [
+            "npc_blacksmith",
+            "npc_guard_captain"
+          ],
+          "text": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+        },
+        {
+          "event_id": "d17dd3ca-975b-4465-8097-730c87d4efad",
+          "turn": 3,
+          "kind": "FRONT_RESCUED",
+          "actor": "npc_guard_captain",
+          "heard_by": [
+            "npc_blacksmith",
+            "npc_informant",
+            "npc_guard_captain"
+          ],
+          "text": "雷恩依据已经收到的担保，亲自护送证人走正门；证人已到安全处。"
+        }
+      ]
+    },
+    "history": [
+      {
+        "request_id": "e2ecd3f9-d2c5-4d67-947b-779ab3b768d3",
+        "revision": 1,
+        "npc_id": "npc_guard_captain",
+        "player_input": "规矩拦的是无人照看的人吧？若她一路都在你眼皮底下，从你那扇门经过，行不行？",
+        "npc_dialogue": "规矩拦的是无人照看的人，这话不假。可要我亲自带她从正门过，我得先确认巴隆的担保真的送到我手上。现在没有，我不能只凭一句‘一路看着’就放行。",
+        "result": {
+          "action": null,
+          "outcome": "CHAT",
+          "reason_code": "NO_ACTION",
+          "fact": "本轮没有发生实际行动；证人仍在后房。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "a066f723bd7041e3b248eee7a1dcda14"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 752,
+          "completion_tokens": 128,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      },
+      {
+        "request_id": "8dd3b30c-61c6-41a3-9de2-4dc03edba588",
+        "revision": 2,
+        "npc_id": "npc_blacksmith",
+        "player_input": "她明天上堂，你敢把自己的名字落在雷恩的册子上，替她押个信誉吗？",
+        "npc_dialogue": "明天上堂？这可不是小事。我巴隆在铁匠铺里说出去的话，向来认账。若雷恩肯听，我愿把我的名字押上去，替她作个信誉担保。可册子记不记、门放不放，还得看雷恩自己怎么定。",
+        "result": {
+          "action": "vouch_for_witness",
+          "outcome": "APPLIED",
+          "reason_code": "APPLIED",
+          "fact": "巴隆为证人作出担保，雷恩已经收到；护送尚未发生。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "937078db08c2489b922b3c622df27165"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 742,
+          "completion_tokens": 135,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      },
+      {
+        "request_id": "b06f256e-1ef9-43d1-9907-ee6b7deb6ef7",
+        "revision": 3,
+        "npc_id": "npc_guard_captain",
+        "player_input": "巴隆的名字已经送到你手上。要不要请你亲自走一趟，让她一路在你眼皮底下？",
+        "npc_dialogue": "巴隆的担保确实到了我手上，这就不一样了。既然后巷有人盯着，我就亲自走一趟，让证人一路都在我眼皮底下，从正门过去。别催，也别另开什么后门。",
+        "result": {
+          "action": "escort_front_gate",
+          "outcome": "APPLIED",
+          "reason_code": "APPLIED",
+          "fact": "雷恩依据已经收到的担保，亲自护送证人走正门；证人已到安全处。"
+        },
+        "provider": {
+          "mode": "maas",
+          "provider": "huaweicloud-maas-v2",
+          "model": "deepseek-v4.1-flash-1017",
+          "request_ids": [
+            "0b84ca8e57bd45aeb6dfc5b227306da7"
+          ],
+          "model_calls": 1,
+          "prompt_tokens": 928,
+          "completion_tokens": 121,
+          "prompt_version": "rescue_prompt_v1",
+          "rule_version": "rescue_rule_v1"
+        }
+      }
+    ]
+  },
+  "passed": true
+}

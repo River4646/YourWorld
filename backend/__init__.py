@@ -1,0 +1,1 @@
+"""YourWorld local tavern service."""

@@ -1,0 +1,36 @@
+{
+  "test_kind": "actual rescue.js executed in isolated Node VM with DOM/fetch test doubles; not a browser/network/model run",
+  "code_commit": "e95d6ddea45486710aa504e1bbb9f72db57e45e9",
+  "script_sha256": "57c2ec4aad80472f9ec62811d94b80e93ee19b60b34f026e5198945af40e3108",
+  "frontend_sha256": "5858cc310a2f1e9a577bed16a86e9e8deb3539e8ba7c05a47c2b9355f84a4940",
+  "passed": true,
+  "cases": [
+    {
+      "case_id": "OLD_GAME_RESPONSE",
+      "passed": true,
+      "expected": "A delayed WON response cannot replace current game B",
+      "actual_game_id": "55d1c2c7-62ee-4d8a-9a0b-9387ae4c7f9d"
+    },
+    {
+      "case_id": "OLD_REVISION_RESPONSE",
+      "passed": true,
+      "expected": "Old revision cannot move guard back or increase available turns",
+      "actual_revision": 2
+    },
+    {
+      "case_id": "LOST_RESPONSE_RETRY",
+      "passed": true,
+      "expected": "Only an explicit retry reuses the exact original ID/body; one submitted turn",
+      "observed_request_ids": [
+        "5c24e0dc-da01-4017-a5a9-287e05a2c556",
+        "5c24e0dc-da01-4017-a5a9-287e05a2c556"
+      ]
+    },
+    {
+      "case_id": "CONFLICT_NO_AUTO_REPLAY",
+      "passed": true,
+      "expected": "Conflict refreshes latest state, does not send another action",
+      "actual_turn_requests": 1
+    }
+  ]
+}
